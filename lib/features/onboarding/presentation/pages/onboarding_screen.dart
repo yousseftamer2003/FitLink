@@ -1,3 +1,5 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/onboarding_page_indicator.dart';
@@ -54,7 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       listenWhen: (prev, curr) => prev.isCompleted != curr.isCompleted,
       listener: (context, state) {
         if (state.isCompleted) {
-          Navigator.of(context).pushReplacementNamed('/role-selection');
+          context.pushReplacementNamed(Routes.roleSelection);
         }
       },
       child: Scaffold(

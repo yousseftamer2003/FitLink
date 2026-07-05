@@ -1,3 +1,5 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
@@ -47,7 +49,7 @@ class RoleSelectionScreen extends StatelessWidget {
               const Spacer(),
               PrimaryButton(
                 onPressed: () {
-                  Navigator.of(context).pushNamed('/login');
+                  context.pushNamed(Routes.login);
                 },
                 label: 'Continue',
                 icon: Icons.arrow_forward_ios_rounded,

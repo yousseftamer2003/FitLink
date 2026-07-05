@@ -1,9 +1,9 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
+import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class OtpInputRow extends StatelessWidget {
   const OtpInputRow({super.key, this.focusedIndex = 0});
@@ -87,14 +87,11 @@ class _GuidelineRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SvgPicture.asset(
-          iconPath,
+        AuthIcon(
+          assetPath: iconPath,
           width: 13.w,
           height: 13.w,
-          colorFilter: ColorFilter.mode(
-            isMet ? AppColors.primary : AppColors.outline,
-            BlendMode.srcIn,
-          ),
+          color: isMet ? AppColors.primary : AppColors.outline,
         ),
         SizedBox(width: 8.w),
         Text(
@@ -144,14 +141,11 @@ class AuthIllustrationIcon extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: SvgPicture.asset(
-                  iconPath,
+                child: AuthIcon(
+                  assetPath: iconPath,
                   width: iconSize.w,
                   height: iconSize.w,
-                  colorFilter: const ColorFilter.mode(
-                    AppColors.primary,
-                    BlendMode.srcIn,
-                  ),
+                  color: AppColors.primary,
                 ),
               ),
             ),

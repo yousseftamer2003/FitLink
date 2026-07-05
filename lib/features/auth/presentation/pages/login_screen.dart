@@ -1,3 +1,5 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
@@ -20,6 +22,7 @@ class LoginScreen extends StatelessWidget {
         child: Column(
           children: [
             const AuthTopBar(),
+            SizedBox(height: 48.h),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
@@ -40,20 +43,17 @@ class LoginScreen extends StatelessWidget {
                           AuthTextField(
                             label: 'Email Address',
                             hint: 'name@example.com',
-                            prefixIconPath: AuthAssets.mail,
                             keyboardType: TextInputType.emailAddress,
                           ),
                           SizedBox(height: 24.h),
                           AuthTextField(
                             label: 'Password',
                             hint: '••••••••',
-                            prefixIconPath: AuthAssets.lock,
                             suffixIconPath: AuthAssets.eye,
                             obscureText: true,
                             labelTrailing: GestureDetector(
                               onTap: () {
-                                Navigator.of(context)
-                                    .pushNamed('/forgot-password');
+                                context.pushNamed(Routes.forgotPassword);
                               },
                               child: Text(
                                 'Forgot Password?',
@@ -62,10 +62,7 @@ class LoginScreen extends StatelessWidget {
                             ),
                           ),
                           SizedBox(height: 24.h),
-                          AuthPrimaryButton(
-                            label: 'Sign In',
-                            onPressed: () {},
-                          ),
+                          AuthPrimaryButton(label: 'Sign In', onPressed: () {}),
                           SizedBox(height: 32.h),
                           const AuthDivider(),
                           SizedBox(height: 32.h),
@@ -75,7 +72,7 @@ class LoginScreen extends StatelessWidget {
                             prefix: "Don't have an account? ",
                             link: 'Register',
                             onLinkTap: () {
-                              Navigator.of(context).pushNamed('/register');
+                              context.pushNamed(Routes.register);
                             },
                           ),
                         ],

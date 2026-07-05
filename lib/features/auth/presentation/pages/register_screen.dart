@@ -1,3 +1,5 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/widgets/auth_background.dart';
@@ -22,7 +24,7 @@ class RegisterScreen extends StatelessWidget {
             AuthTopBar(
               showBackButton: true,
               showLanguage: false,
-              onBack: () => Navigator.maybePop(context),
+              onBack: () => context.pop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -90,18 +92,19 @@ class RegisterScreen extends StatelessWidget {
                       AuthPrimaryButton(
                         label: 'Register',
                         onPressed: () {
-                          Navigator.of(context)
-                              .pushNamed('/otp-verification');
+                          context.pushNamed(Routes.verifyCode);
                         },
                       ),
                       SizedBox(height: 24.h),
-                      Divider(color: AppColors.outlineVariant.withValues(alpha: 0.3)),
+                      Divider(
+                        color: AppColors.outlineVariant.withValues(alpha: 0.3),
+                      ),
                       SizedBox(height: 24.h),
                       AuthLinkText(
                         prefix: 'Already have an account? ',
                         link: 'Login',
                         onLinkTap: () {
-                          Navigator.of(context).pushReplacementNamed('/login');
+                          context.pushReplacementNamed(Routes.login);
                         },
                       ),
                     ],
@@ -109,7 +112,7 @@ class RegisterScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const AuthLanguageFooter(),
+            // const AuthLanguageFooter(),
           ],
         ),
       ),

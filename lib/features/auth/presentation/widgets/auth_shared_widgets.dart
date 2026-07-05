@@ -2,9 +2,9 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
+import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class AuthCard extends StatelessWidget {
   const AuthCard({
@@ -111,7 +111,11 @@ class SocialLoginButton extends StatelessWidget {
             border: Border.all(color: AppColors.outlineVariant),
           ),
           child: Center(
-            child: SvgPicture.asset(AuthAssets.google, width: 24.w, height: 24.w),
+            child: AuthIcon(
+              assetPath: AuthAssets.google,
+              width: 24.w,
+              height: 24.w,
+            ),
           ),
         ),
       ),
@@ -224,14 +228,11 @@ class _LanguageOption extends StatelessWidget {
             ),
             child: Column(
               children: [
-                SvgPicture.asset(
-                  iconPath,
+                AuthIcon(
+                  assetPath: iconPath,
                   width: 20.w,
                   height: 20.w,
-                  colorFilter: const ColorFilter.mode(
-                    AppColors.onPrimaryContainer,
-                    BlendMode.srcIn,
-                  ),
+                  color: AppColors.onPrimaryContainer,
                 ),
                 SizedBox(height: 2.h),
                 Text(
@@ -257,14 +258,11 @@ class _LanguageOption extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
           child: Column(
             children: [
-              SvgPicture.asset(
-                iconPath,
+              AuthIcon(
+                assetPath: iconPath,
                 width: 20.w,
                 height: 20.w,
-                colorFilter: const ColorFilter.mode(
-                  AppColors.onSurfaceVariant,
-                  BlendMode.srcIn,
-                ),
+                color: AppColors.onSurfaceVariant,
               ),
               SizedBox(height: 2.h),
               Text(label, style: Styles.labelSm),

@@ -1,3 +1,5 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
@@ -5,9 +7,9 @@ import 'package:fitlink_user/features/auth/presentation/widgets/auth_background.
 import 'package:fitlink_user/features/auth/presentation/widgets/auth_form_widgets.dart';
 import 'package:fitlink_user/features/auth/presentation/widgets/auth_shared_widgets.dart';
 import 'package:fitlink_user/features/auth/presentation/widgets/auth_top_bar.dart';
+import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class OtpVerificationScreen extends StatelessWidget {
   const OtpVerificationScreen({super.key});
@@ -23,7 +25,7 @@ class OtpVerificationScreen extends StatelessWidget {
             AuthTopBar(
               showBackButton: true,
               showLanguage: false,
-              onBack: () => Navigator.maybePop(context),
+              onBack: () => context.pop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -41,14 +43,11 @@ class OtpVerificationScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                         child: Center(
-                          child: SvgPicture.asset(
-                            AuthAssets.shield,
+                          child: AuthIcon(
+                            assetPath: AuthAssets.shield,
                             width: 22.w,
                             height: 22.w,
-                            colorFilter: const ColorFilter.mode(
-                              AppColors.onSurface,
-                              BlendMode.srcIn,
-                            ),
+                            color: AppColors.onPrimaryContainer,
                           ),
                         ),
                       ),
@@ -96,8 +95,7 @@ class OtpVerificationScreen extends StatelessWidget {
                           color: Colors.transparent,
                           child: InkWell(
                             onTap: () {
-                              Navigator.of(context)
-                                  .pushNamed('/reset-password');
+                              context.pushNamed(Routes.resetPassword);
                             },
                             borderRadius: BorderRadius.circular(999.r),
                             child: Ink(

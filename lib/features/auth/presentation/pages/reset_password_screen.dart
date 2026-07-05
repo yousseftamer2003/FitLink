@@ -1,3 +1,5 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
@@ -6,9 +8,9 @@ import 'package:fitlink_user/features/auth/presentation/widgets/auth_form_widget
 import 'package:fitlink_user/features/auth/presentation/widgets/auth_shared_widgets.dart';
 import 'package:fitlink_user/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:fitlink_user/features/auth/presentation/widgets/auth_top_bar.dart';
+import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
   const ResetPasswordScreen({super.key});
@@ -24,7 +26,7 @@ class ResetPasswordScreen extends StatelessWidget {
             AuthTopBar(
               showBackButton: true,
               showLanguage: false,
-              onBack: () => Navigator.maybePop(context),
+              onBack: () => context.pop(),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -46,14 +48,11 @@ class ResetPasswordScreen extends StatelessWidget {
                         ],
                       ),
                       child: Center(
-                        child: SvgPicture.asset(
-                          AuthAssets.resetIcon,
+                        child: AuthIcon(
+                          assetPath: AuthAssets.resetIcon,
                           width: 27.w,
                           height: 27.w,
-                          colorFilter: const ColorFilter.mode(
-                            AppColors.onSurface,
-                            BlendMode.srcIn,
-                          ),
+                          color: AppColors.onSurface,
                         ),
                       ),
                     ),
@@ -95,10 +94,7 @@ class ResetPasswordScreen extends StatelessWidget {
                           AuthPrimaryButton(
                             label: 'Reset Password',
                             onPressed: () {
-                              Navigator.of(context).pushNamedAndRemoveUntil(
-                                '/login',
-                                (_) => false,
-                              );
+                              context.pushNamedAndRemoveUntil(Routes.login);
                             },
                           ),
                         ],

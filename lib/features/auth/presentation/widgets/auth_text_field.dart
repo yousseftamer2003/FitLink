@@ -1,8 +1,8 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class AuthTextField extends StatelessWidget {
   const AuthTextField({
@@ -41,7 +41,9 @@ class AuthTextField extends StatelessWidget {
             child: labelTrailing != null
                 ? Row(
                     children: [
-                      Expanded(child: Text(label, style: Styles.authInputLabel)),
+                      Expanded(
+                        child: Text(label, style: Styles.authInputLabel),
+                      ),
                       labelTrailing!,
                     ],
                   )
@@ -70,34 +72,31 @@ class AuthTextField extends StatelessWidget {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                borderSide: const BorderSide(
+                  color: AppColors.primary,
+                  width: 1.5,
+                ),
               ),
               prefixIcon: prefixIconPath != null
-                  ? Padding(
-                      padding: EdgeInsets.only(left: 16.w, right: 12.w),
-                      child: SvgPicture.asset(
-                        prefixIconPath!,
-                        width: 20.w,
-                        height: 20.w,
-                        colorFilter: ColorFilter.mode(
-                          AppColors.outline.withValues(alpha: 0.8),
-                          BlendMode.srcIn,
-                        ),
-                      ),
+                  ? AuthIcon(
+                      assetPath: prefixIconPath!,
+                      width: 20.w,
+                      height: 20.w,
+                      color: AppColors.outline.withValues(alpha: 0.8),
                     )
                   : null,
-              prefixIconConstraints: BoxConstraints(minWidth: 48.w),
+              prefixIconConstraints: BoxConstraints(
+                minWidth: 20.w,
+                minHeight: 20.h,
+              ),
               suffixIcon: suffixIconPath != null
                   ? IconButton(
                       onPressed: onSuffixTap,
-                      icon: SvgPicture.asset(
-                        suffixIconPath!,
+                      icon: AuthIcon(
+                        assetPath: suffixIconPath!,
                         width: 22.w,
                         height: 15.h,
-                        colorFilter: ColorFilter.mode(
-                          AppColors.outline.withValues(alpha: 0.8),
-                          BlendMode.srcIn,
-                        ),
+                        color: AppColors.outline.withValues(alpha: 0.8),
                       ),
                     )
                   : null,
@@ -155,14 +154,11 @@ class AuthDropdownField extends StatelessWidget {
                     ),
                   ),
                   if (suffixIconPath != null)
-                    SvgPicture.asset(
-                      suffixIconPath!,
+                    AuthIcon(
+                      assetPath: suffixIconPath!,
                       width: 16.w,
                       height: 16.w,
-                      colorFilter: ColorFilter.mode(
-                        AppColors.outline.withValues(alpha: 0.8),
-                        BlendMode.srcIn,
-                      ),
+                      color: AppColors.outline.withValues(alpha: 0.8),
                     )
                   else
                     Icon(

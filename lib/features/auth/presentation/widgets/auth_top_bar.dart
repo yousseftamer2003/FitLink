@@ -1,9 +1,10 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
+import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class AuthTopBar extends StatelessWidget {
   const AuthTopBar({
@@ -34,20 +35,17 @@ class AuthTopBar extends StatelessWidget {
               Material(
                 color: Colors.transparent,
                 child: InkWell(
-                  onTap: onBack ?? () => Navigator.maybePop(context),
+                  onTap: onBack ?? () => context.pop(),
                   borderRadius: BorderRadius.circular(999.r),
                   child: SizedBox(
                     width: 40.w,
                     height: 40.w,
                     child: Center(
-                      child: SvgPicture.asset(
-                        AuthAssets.back,
+                      child: AuthIcon(
+                        assetPath: AuthAssets.back,
                         width: 16.w,
                         height: 16.w,
-                        colorFilter: const ColorFilter.mode(
-                          AppColors.primary,
-                          BlendMode.srcIn,
-                        ),
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -85,14 +83,11 @@ class _LanguageChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(
-                AuthAssets.globe,
+              AuthIcon(
+                assetPath: AuthAssets.globe,
                 width: 16.w,
                 height: 16.w,
-                colorFilter: const ColorFilter.mode(
-                  AppColors.onSurfaceVariant,
-                  BlendMode.srcIn,
-                ),
+                color: AppColors.onSurfaceVariant,
               ),
               SizedBox(width: 4.w),
               Text(
