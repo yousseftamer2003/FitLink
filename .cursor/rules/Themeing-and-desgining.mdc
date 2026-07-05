@@ -1,0 +1,64 @@
+---
+alwaysApply: true
+---
+
+look at the figma design https://www.figma.com/design/a3lVSBGjWAVc8hKPRi7C8w/FitLink?node-id=0-1&p=f&t=6kbTEGe0XuVqoBUl-0
+using the mcp server
+theming will be in the core: file for app colors like this:
+
+class AppColors {
+  static const Color mainBlue = Color(0xFF3B6CFF);
+  static const Color mainBlue3 = Color(0xFF5A84FF);
+  static const Color mainBlue4 = Color(0xFF7AA2FF);
+  static const Color mainDarkBlue = Color(0xFF0A1D37);
+  static const Color red = Color(0xFFFF0000);
+  static const Color lightRed = Color(0xFFFFC8F1);
+  static const Color darkGrey = Color(0xFF686868);
+  static const Color lightGrey = Color(0xFFD9D9D9);
+  static const Color orange = Color(0xFFFF9C2C);
+  static const Color orange2 = Color(0xFFFF8A00);
+  static const Color orange3 = Color(0xFFFF7A00);
+  static const Color mainGreen = Color(0xFF40CC00);
+}
+
+and file for styles like this:
+class Styles {
+  static const String fontFamily = 'Alexandria';
+
+  static TextStyle textWeight700 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w700,
+    color: AppColors.mainDarkBlue,
+  );
+
+  static TextStyle textWeight600 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.mainDarkBlue,
+  );
+
+  static TextStyle textWeight500 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w500,
+    color: AppColors.mainDarkBlue,
+  );
+
+  static TextStyle textWeight400 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w400,
+    color: AppColors.mainDarkBlue,
+  );
+
+  static TextStyle textWeight300 = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w300,
+    color: AppColors.mainDarkBlue,
+  );
+}
+
+these are examples to know when you need to add color or style how to make it

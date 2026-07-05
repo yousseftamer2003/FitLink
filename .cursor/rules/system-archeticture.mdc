@@ -1,0 +1,9 @@
+---
+alwaysApply: true
+---
+
+this project will be in clean architecture domain,data and presentation with cubit but i do not use the usecases in the domain layer because i think its over engineering and i love to control my code in the domain layer without the usecases folder 
+and most of the logic or all of it i make it in the cubit file
+I use the json serializable in making DTOs and using freezed in the states classes and cubit 
+and use it in the API error model DTO in the core 
+the core has the api handeling models and error parsing classes, services, constants, helpers, networking and themes, and might add more things in core global like global DTOs or something that means that you should take a look on the core before doing anything
