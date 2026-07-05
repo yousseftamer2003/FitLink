@@ -61,4 +61,5 @@ class Styles {
   );
 }
 
-these are examples to know when you need to add color or style how to make it
+these are examples to know when you need to add color or style how to make it, but do not use these classes only make the classes like them and see the design data from DESIGN.md in docs/
+and do not use fontFamily now, let the default texting 
