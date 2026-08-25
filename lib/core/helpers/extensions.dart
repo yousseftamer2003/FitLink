@@ -1,3 +1,4 @@
+import 'package:fitlink_user/core/router/routes.dart';
 import 'package:flutter/material.dart';
 
 extension Navigation on BuildContext {
@@ -28,5 +29,13 @@ extension Navigation on BuildContext {
 
   void pop() {
     Navigator.pop(this);
+  }
+
+  void openCoachProfile(String coachId) {
+    pushNamed(Routes.coachProfile, arguments: coachId);
+  }
+
+  void openEditProfile() {
+    pushNamed(Routes.editProfile);
   }
 }

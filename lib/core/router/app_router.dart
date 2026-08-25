@@ -1,44 +1,101 @@
-import 'package:fitlink_user/core/router/routes.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/forgot_password_screen.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/login_screen.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/otp_verification_screen.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/register_screen.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/reset_password_screen.dart';
-import 'package:fitlink_user/features/onboarding/presentation/cubit/onboarding_cubit.dart';
-import 'package:fitlink_user/features/onboarding/presentation/pages/onboarding_screen.dart';
-import 'package:fitlink_user/features/onboarding/presentation/pages/role_selection_screen.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class AppRouter {
-  Route<dynamic> generateRoute(RouteSettings settings) {
-    switch (settings.name) {
-      case Routes.onboarding:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (_) => OnboardingCubit(),
-            child: const OnboardingScreen(),
-          ),
-        );
-      case Routes.roleSelection:
-        return MaterialPageRoute(builder: (_) => const RoleSelectionScreen());
-      case Routes.login:
-        return MaterialPageRoute(builder: (_) => const LoginScreen());
-      case Routes.register:
-        return MaterialPageRoute(builder: (_) => const RegisterScreen());
-      case Routes.forgotPassword:
-        return MaterialPageRoute(builder: (_) => const ForgotPasswordScreen());
-      case Routes.verifyCode:
-        return MaterialPageRoute(builder: (_) => const OtpVerificationScreen());
-      case Routes.resetPassword:
-        return MaterialPageRoute(builder: (_) => const ResetPasswordScreen());
-      default:
-        return MaterialPageRoute(
-          builder: (_) => const Scaffold(
-            body: Center(child: Text('404')),
-          ),
-        );
-    }
-  }
-}
-
+import 'package:fitlink_user/core/router/routes.dart';
+import 'package:fitlink_user/features/auth/presentation/pages/forgot_password_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/pages/login_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/pages/otp_verification_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/pages/register_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/pages/reset_password_screen.dart';
+import 'package:fitlink_user/features/coach_profile/presentation/pages/coach_profile_screen.dart';
+import 'package:fitlink_user/features/profile/presentation/pages/edit_profile_screen.dart';
+import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
+import 'package:fitlink_user/features/home/presentation/pages/main_shell.dart';
+import 'package:fitlink_user/features/home/presentation/pages/search_results_screen.dart';
+import 'package:fitlink_user/features/home/presentation/pages/search_screen.dart';
+import 'package:fitlink_user/features/onboarding/presentation/cubit/onboarding_cubit.dart';
+import 'package:fitlink_user/features/onboarding/presentation/pages/onboarding_screen.dart';
+import 'package:fitlink_user/features/onboarding/presentation/pages/role_selection_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class AppRouter {
+  Route<dynamic> generateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case Routes.onboarding:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => OnboardingCubit(),
+            child: const OnboardingScreen(),
+          ),
+        );
+      case Routes.roleSelection:
+        return MaterialPageRoute(builder: (_) => const RoleSelectionScreen());
+      case Routes.login:
+        return MaterialPageRoute(builder: (_) => const LoginScreen());
+      case Routes.register:
+        return MaterialPageRoute(builder: (_) => const RegisterScreen());
+      case Routes.forgotPassword:
+        return MaterialPageRoute(builder: (_) => const ForgotPasswordScreen());
+      case Routes.verifyCode:
+        return MaterialPageRoute(builder: (_) => const OtpVerificationScreen());
+      case Routes.resetPassword:
+        return MaterialPageRoute(builder: (_) => const ResetPasswordScreen());
+      case Routes.home:
+        return MaterialPageRoute(builder: (_) => const MainShell());
+      case Routes.search:
+        return MaterialPageRoute(
+          builder: (context) {
+            SearchCubit? existingCubit;
+            try {
+              existingCubit = context.read<SearchCubit>();
+            } catch (_) {}
+
+            if (existingCubit != null) {
+              return BlocProvider.value(
+                value: existingCubit,
+                child: const SearchScreen(),
+              );
+            }
+
+            return BlocProvider(
+              create: (_) => SearchCubit(),
+              child: const SearchScreen(),
+            );
+          },
+        );
+      case Routes.searchResults:
+        return MaterialPageRoute(
+          builder: (context) {
+            SearchCubit? existingCubit;
+            try {
+              existingCubit = context.read<SearchCubit>();
+            } catch (_) {}
+
+            if (existingCubit != null) {
+              return BlocProvider.value(
+                value: existingCubit,
+                child: const SearchResultsScreen(),
+              );
+            }
+
+            return BlocProvider(
+              create: (_) => SearchCubit()..submitSearch(),
+              child: const SearchResultsScreen(),
+            );
+          },
+        );
+      case Routes.coachProfile:
+        final coachId = settings.arguments as String? ?? '4';
+        return MaterialPageRoute(
+          builder: (_) => CoachProfileScreen(coachId: coachId),
+        );
+      case Routes.editProfile:
+        return MaterialPageRoute(builder: (_) => const EditProfileScreen());
+      default:
+        return MaterialPageRoute(
+          builder: (_) => const Scaffold(
+            body: Center(child: Text('404')),
+          ),
+        );
+    }
+  }
+}
+

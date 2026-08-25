@@ -36,7 +36,9 @@ class RoleSelectionScreen extends StatelessWidget {
                 title: 'I am a Client',
                 subtitle: 'Find a coach and start training.',
                 color: AppColors.primary,
-                onTap: () {},
+                onTap: () {
+                  context.pushNamed(Routes.home);
+                },
               ),
               SizedBox(height: 16.h),
               _RoleCard(

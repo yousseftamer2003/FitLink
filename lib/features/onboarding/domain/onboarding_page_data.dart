@@ -53,7 +53,7 @@ const onboardingPages = [
   ),
   OnboardingPageData(
     title: 'Work with Professional\nCoaches',
-    subtitle: 'Elite training tailored to your lifestyle and goals.',
+    subtitle: 'Elite training tailored to your goals.',
     heroGradient: [AppColors.onPrimaryContainer, AppColors.primary],
     accentColor: AppColors.primaryContainer,
     heroIcon: Icons.sports_gymnastics_rounded,
@@ -61,26 +61,20 @@ const onboardingPages = [
       OnboardingFeatureData(
         icon: Icons.fitness_center_rounded,
         title: 'Workout Plans',
-        subtitle: 'Personalized routines for your body type.',
+        subtitle: 'Routines built for you.',
         color: AppColors.primary,
       ),
       OnboardingFeatureData(
         icon: Icons.restaurant_rounded,
         title: 'Nutrition Plans',
-        subtitle: 'Science-based fueling for performance.',
+        subtitle: 'Fuel for performance.',
         color: AppColors.primaryContainer,
       ),
       OnboardingFeatureData(
         icon: Icons.chat_bubble_rounded,
         title: 'Daily Follow-up',
-        subtitle: 'Direct access to your coach via chat.',
+        subtitle: 'Chat with your coach.',
         color: AppColors.tertiaryContainer,
-      ),
-      OnboardingFeatureData(
-        icon: Icons.insights_rounded,
-        title: 'Progress Tracking',
-        subtitle: 'Visual insights into your transformation.',
-        color: AppColors.secondary,
       ),
     ],
   ),

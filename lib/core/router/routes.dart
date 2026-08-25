@@ -8,4 +8,9 @@ class Routes {
   static const String verifyEmail = '/verify-email';
   static const String verifyPhone = '/verify-phone';
   static const String verifyCode = '/verify-code';
+  static const String home = '/home';
+  static const String search = '/search';
+  static const String searchResults = '/search-results';
+  static const String coachProfile = '/coach-profile';
+  static const String editProfile = '/edit-profile';
 }

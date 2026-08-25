@@ -94,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         PrimaryButton(
                           label: isLastPage ? 'Get Started' : 'Next',
                           icon: isLastPage
-                              ? Icons.rocket_launch_rounded
+                              ? null
                               : Icons.arrow_forward_rounded,
                           onPressed: () => _onNext(state.currentPage),
                           backgroundColor: AppColors.primary,
@@ -140,10 +140,7 @@ class _OnboardingHeader extends StatelessWidget {
 }
 
 class _OnboardingPageContent extends StatelessWidget {
-  const _OnboardingPageContent({
-    required this.page,
-    required this.pageIndex,
-  });
+  const _OnboardingPageContent({required this.page, required this.pageIndex});
 
   final OnboardingPageData page;
   final int pageIndex;
@@ -153,28 +150,28 @@ class _OnboardingPageContent extends StatelessWidget {
     final isFeaturePage = page.features.isNotEmpty;
 
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Column(
         children: [
-          SizedBox(height: 12.h),
+          SizedBox(height: isFeaturePage ? 4.h : 12.h),
           OnboardingHeroVisual(page: page, pageIndex: pageIndex),
-          SizedBox(height: isFeaturePage ? 24.h : 32.h),
+          SizedBox(height: isFeaturePage ? 16.h : 32.h),
           Text(
             page.title,
             textAlign: TextAlign.center,
             style: Styles.onboardingTitle,
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: isFeaturePage ? 8.h : 12.h),
           Text(
             page.subtitle,
             textAlign: TextAlign.center,
             style: Styles.onboardingSubtitle,
           ),
           if (isFeaturePage) ...[
-            SizedBox(height: 24.h),
+            SizedBox(height: 16.h),
             ...page.features.asMap().entries.map(
               (entry) => Padding(
-                padding: EdgeInsets.only(bottom: 12.h),
+                padding: EdgeInsets.only(bottom: 8.h),
                 child: OnboardingFeatureCard(
                   icon: entry.value.icon,
                   title: entry.value.title,
@@ -185,7 +182,7 @@ class _OnboardingPageContent extends StatelessWidget {
               ),
             ),
           ],
-          SizedBox(height: 24.h),
+          SizedBox(height: isFeaturePage ? 8.h : 24.h),
         ],
       ),
     );

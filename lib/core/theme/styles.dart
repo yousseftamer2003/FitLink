@@ -139,4 +139,65 @@ class Styles {
 
   static TextStyle authScreenTitle = headlineLgMobile;
   static TextStyle authScreenSubtitle = bodyMd;
+
+  static TextStyle homeGreeting = labelSm.copyWith(
+    color: AppColors.onSurfaceVariant,
+    fontWeight: FontWeight.w500,
+  );
+
+  static TextStyle homeUserName = titleLg.copyWith(color: AppColors.onSurface);
+
+  static TextStyle sectionTitle = headlineMd.copyWith(
+    fontSize: 24.sp,
+    fontWeight: FontWeight.w600,
+  );
+
+  static TextStyle sectionAction = TextStyle(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primary,
+    height: 20 / 14,
+    letterSpacing: 0.1,
+  );
+
+  static TextStyle coachName = titleLg.copyWith(color: AppColors.onSurface);
+
+  static TextStyle coachSpecialty = bodyMd;
+
+  static TextStyle coachPrice = TextStyle(
+    fontSize: 20.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.primary,
+    height: 28 / 20,
+  );
+
+  static TextStyle coachPriceUnit = labelSm.copyWith(color: AppColors.outline);
+
+  static TextStyle marketplaceStat = TextStyle(
+    fontSize: 13.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.onPrimaryContainer,
+    height: 18 / 13,
+  );
+
+  static TextStyle offerBadge = TextStyle(
+    fontSize: 11.sp,
+    fontWeight: FontWeight.w700,
+    color: AppColors.onTertiary,
+    letterSpacing: 1.2,
+    height: 16 / 11,
+  );
+
+  static TextStyle searchHint = bodyMd.copyWith(color: AppColors.outline);
+
+  static TextStyle filterChip = TextStyle(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.onPrimaryContainer,
+    height: 20 / 14,
+  );
+
+  static TextStyle resultsCount = headlineLgMobile.copyWith(fontSize: 26.sp);
+
+  static TextStyle resultsSubtitle = bodyMd;
 }

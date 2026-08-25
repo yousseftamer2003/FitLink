@@ -16,7 +16,7 @@ class OnboardingHeroVisual extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: pageIndex == 1 ? 220.h : 280.h,
+      height: pageIndex == 1 ? 180.h : 280.h,
       width: double.infinity,
       child: Stack(
         clipBehavior: Clip.none,
@@ -24,14 +24,15 @@ class OnboardingHeroVisual extends StatelessWidget {
         children: [
           _BackgroundGlow(gradient: page.heroGradient),
           if (page.heroIcons != null) _MultiIconHero(icons: page.heroIcons!),
-          if (page.heroIcon != null) _SingleIconHero(
-            icon: page.heroIcon!,
-            accentColor: page.accentColor,
-            pageIndex: pageIndex,
-          ),
+          if (page.heroIcon != null)
+            _SingleIconHero(
+              icon: page.heroIcon!,
+              accentColor: page.accentColor,
+              pageIndex: pageIndex,
+            ),
           if (page.statChips.isNotEmpty)
             Positioned(
-              bottom: pageIndex == 0 ? 0 : 12.h,
+              bottom: pageIndex == 0 ? 12.h : 12.h,
               left: 0,
               right: 0,
               child: _StatChipsRow(chips: page.statChips),
@@ -171,16 +172,16 @@ class _SingleIconHero extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           Container(
-            width: pageIndex == 1 ? 130.w : 110.w,
-            height: pageIndex == 1 ? 130.w : 110.w,
+            width: 110.w,
+            height: 110.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.onPrimary.withValues(alpha: 0.12),
             ),
           ),
           Container(
-            width: pageIndex == 1 ? 100.w : 84.w,
-            height: pageIndex == 1 ? 100.w : 84.w,
+            width: 84.w,
+            height: 84.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: accentColor.withValues(alpha: 0.25),
@@ -250,13 +251,11 @@ class _FloatingIconBubble extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.onPrimary.withValues(alpha: 0.18),
           borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(color: AppColors.onPrimary.withValues(alpha: 0.22)),
+          border: Border.all(
+            color: AppColors.onPrimary.withValues(alpha: 0.22),
+          ),
         ),
-        child: Icon(
-          icon,
-          color: AppColors.onPrimary,
-          size: size * 0.45,
-        ),
+        child: Icon(icon, color: AppColors.onPrimary, size: size * 0.45),
       ),
     );
   }

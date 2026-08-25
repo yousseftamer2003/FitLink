@@ -22,6 +22,8 @@ class AppColors {
   static const Color onTertiary = Color(0xFFFFFFFF);
   static const Color tertiaryContainer = Color(0xFFFF8E4D);
   static const Color onTertiaryContainer = Color(0xFF6D2D00);
+  static const Color onTertiaryFixed = Color(0xFF341100);
+  static const Color onTertiaryFixedVariant = Color(0xFF783200);
 
   // Error
   static const Color error = Color(0xFFBA1A1A);
