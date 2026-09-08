@@ -38,4 +38,8 @@ extension Navigation on BuildContext {
   void openEditProfile() {
     pushNamed(Routes.editProfile);
   }
+
+  void openNotifications() {
+    pushNamed(Routes.notifications);
+  }
 }

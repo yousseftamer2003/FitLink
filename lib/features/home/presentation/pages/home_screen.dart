@@ -17,6 +17,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/features/home/domain/models/fitness_category.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
+import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
+import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_state.dart';
 import 'package:flutter_svg/svg.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -156,20 +158,50 @@ class _HomeHeader extends StatelessWidget {
               ],
             ),
           ),
-          Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: () {},
-              borderRadius: BorderRadius.circular(999.r),
-              child: Padding(
-                padding: EdgeInsets.all(8.w),
-                child: SvgPicture.asset(
-                  HomeAssets.notifications,
-                  width: 22.w,
-                  height: 22.w,
+          BlocBuilder<NotificationsCubit, NotificationsState>(
+            builder: (context, state) {
+              final unread = state.unreadCount;
+              return Semantics(
+                button: true,
+                label: unread > 0
+                    ? 'Notifications, $unread unread'
+                    : 'Notifications',
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () => context.openNotifications(),
+                    borderRadius: BorderRadius.circular(999.r),
+                    child: SizedBox(
+                      width: 48.w,
+                      height: 48.w,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            HomeAssets.notifications,
+                            width: 22.w,
+                            height: 22.w,
+                          ),
+                          if (unread > 0)
+                            Positioned(
+                              top: 10.h,
+                              right: 10.w,
+                              child: Container(
+                                width: 8.w,
+                                height: 8.w,
+                                decoration: const BoxDecoration(
+                                  color: AppColors.tertiaryContainer,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ],
       ),

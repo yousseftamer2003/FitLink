@@ -200,4 +200,12 @@ class Styles {
   static TextStyle resultsCount = headlineLgMobile.copyWith(fontSize: 26.sp);
 
   static TextStyle resultsSubtitle = bodyMd;
+
+  static TextStyle notificationsSectionLabel = TextStyle(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.onSurfaceVariant,
+    height: 20 / 14,
+    letterSpacing: 0.7,
+  );
 }

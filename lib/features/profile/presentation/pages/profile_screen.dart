@@ -2,10 +2,13 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
+import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_state.dart';
 import 'package:fitlink_user/features/profile/domain/mock_user_profile_data.dart';
 import 'package:fitlink_user/features/profile/presentation/constants/profile_assets.dart';
 import 'package:fitlink_user/features/profile/presentation/widgets/profile_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -85,11 +88,15 @@ class ProfileScreen extends StatelessWidget {
                             : null,
                         onTap: () => _showComingSoon(context, 'Subscription'),
                       ),
-                      ProfileMenuTile(
-                        iconPath: ProfileAssets.menuNotifications,
-                        label: 'Notifications',
-                        showUnreadDot: profile.hasUnreadNotifications,
-                        onTap: () => _showComingSoon(context, 'Notifications'),
+                      BlocBuilder<NotificationsCubit, NotificationsState>(
+                        builder: (context, state) {
+                          return ProfileMenuTile(
+                            iconPath: ProfileAssets.menuNotifications,
+                            label: 'Notifications',
+                            showUnreadDot: state.hasUnread,
+                            onTap: () => context.openNotifications(),
+                          );
+                        },
                       ),
                       ProfileMenuTile(
                         iconPath: ProfileAssets.menuLanguage,

@@ -7,6 +7,8 @@ import 'package:fitlink_user/features/auth/presentation/pages/reset_password_scr
 import 'package:fitlink_user/features/coach_profile/presentation/pages/coach_profile_screen.dart';
 import 'package:fitlink_user/features/profile/presentation/pages/edit_profile_screen.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
+import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
+import 'package:fitlink_user/features/notifications/presentation/pages/notifications_screen.dart';
 import 'package:fitlink_user/features/home/presentation/pages/main_shell.dart';
 import 'package:fitlink_user/features/home/presentation/pages/search_results_screen.dart';
 import 'package:fitlink_user/features/home/presentation/pages/search_screen.dart';
@@ -89,6 +91,27 @@ class AppRouter {
         );
       case Routes.editProfile:
         return MaterialPageRoute(builder: (_) => const EditProfileScreen());
+      case Routes.notifications:
+        return MaterialPageRoute(
+          builder: (context) {
+            NotificationsCubit? existingCubit;
+            try {
+              existingCubit = context.read<NotificationsCubit>();
+            } catch (_) {}
+
+            if (existingCubit != null) {
+              return BlocProvider.value(
+                value: existingCubit,
+                child: const NotificationsScreen(),
+              );
+            }
+
+            return BlocProvider(
+              create: (_) => NotificationsCubit(),
+              child: const NotificationsScreen(),
+            );
+          },
+        );
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(

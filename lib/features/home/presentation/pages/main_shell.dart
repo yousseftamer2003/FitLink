@@ -6,6 +6,7 @@ import 'package:fitlink_user/features/home/presentation/pages/home_screen.dart';
 import 'package:fitlink_user/features/home/presentation/pages/search_screen.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/home_bottom_nav_bar.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/top_rated_coach_tile.dart';
+import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:fitlink_user/features/profile/presentation/pages/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,8 +24,11 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => SearchCubit(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => SearchCubit()),
+        BlocProvider(create: (_) => NotificationsCubit()),
+      ],
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: IndexedStack(
