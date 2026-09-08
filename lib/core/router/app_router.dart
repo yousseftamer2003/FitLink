@@ -1,9 +1,11 @@
+import 'package:fitlink_user/core/di/dependency_injection.dart';
 import 'package:fitlink_user/core/router/routes.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/forgot_password_screen.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/login_screen.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/otp_verification_screen.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/register_screen.dart';
-import 'package:fitlink_user/features/auth/presentation/pages/reset_password_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/pages/forgot_password_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/pages/login_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/pages/otp_verification_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/pages/register_screen.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/pages/reset_password_screen.dart';
 import 'package:fitlink_user/features/coach_profile/presentation/pages/coach_profile_screen.dart';
 import 'package:fitlink_user/features/profile/presentation/pages/edit_profile_screen.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
@@ -33,7 +35,12 @@ class AppRouter {
       case Routes.login:
         return MaterialPageRoute(builder: (_) => const LoginScreen());
       case Routes.register:
-        return MaterialPageRoute(builder: (_) => const RegisterScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<AuthCubit>(),
+            child: const RegisterScreen(),
+          ),
+        );
       case Routes.forgotPassword:
         return MaterialPageRoute(builder: (_) => const ForgotPasswordScreen());
       case Routes.verifyCode:

@@ -2,7 +2,7 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
-import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

@@ -1,6 +1,6 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:fitlink_user/features/home/presentation/constants/home_assets.dart';
 import 'package:fitlink_user/features/notifications/domain/models/app_notification.dart';
 import 'package:fitlink_user/features/profile/presentation/constants/profile_assets.dart';

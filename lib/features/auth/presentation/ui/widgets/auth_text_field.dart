@@ -1,6 +1,6 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -9,10 +9,13 @@ class AuthTextField extends StatelessWidget {
     super.key,
     required this.label,
     this.hint,
+    this.controller,
     this.prefixIconPath,
     this.suffixIconPath,
     this.onSuffixTap,
+    this.onTap,
     this.obscureText = false,
+    this.readOnly = false,
     this.labelTrailing,
     this.fillColor = AppColors.surfaceContainerLow,
     this.height = 56,
@@ -21,10 +24,13 @@ class AuthTextField extends StatelessWidget {
 
   final String label;
   final String? hint;
+  final TextEditingController? controller;
   final String? prefixIconPath;
   final String? suffixIconPath;
   final VoidCallback? onSuffixTap;
+  final VoidCallback? onTap;
   final bool obscureText;
+  final bool readOnly;
   final Widget? labelTrailing;
   final Color fillColor;
   final double height;
@@ -52,7 +58,10 @@ class AuthTextField extends StatelessWidget {
         SizedBox(
           height: height.h,
           child: TextField(
+            controller: controller,
             obscureText: obscureText,
+            readOnly: readOnly,
+            onTap: onTap,
             keyboardType: keyboardType,
             style: Styles.bodyMd.copyWith(color: AppColors.onSurface),
             decoration: InputDecoration(
@@ -112,13 +121,15 @@ class AuthDropdownField extends StatelessWidget {
   const AuthDropdownField({
     super.key,
     required this.label,
-    required this.value,
+    this.value,
+    this.hint,
     this.suffixIconPath,
     this.onTap,
   });
 
   final String label;
-  final String value;
+  final String? value;
+  final String? hint;
   final String? suffixIconPath;
   final VoidCallback? onTap;
 
@@ -149,8 +160,12 @@ class AuthDropdownField extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      value,
-                      style: Styles.bodyMd.copyWith(color: AppColors.onSurface),
+                      value ?? hint ?? '',
+                      style: Styles.bodyMd.copyWith(
+                        color: value == null
+                            ? AppColors.outline.withValues(alpha: 0.7)
+                            : AppColors.onSurface,
+                      ),
                     ),
                   ),
                   if (suffixIconPath != null)

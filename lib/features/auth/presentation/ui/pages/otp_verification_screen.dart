@@ -3,11 +3,11 @@ import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
-import 'package:fitlink_user/features/auth/presentation/widgets/auth_background.dart';
-import 'package:fitlink_user/features/auth/presentation/widgets/auth_form_widgets.dart';
-import 'package:fitlink_user/features/auth/presentation/widgets/auth_shared_widgets.dart';
-import 'package:fitlink_user/features/auth/presentation/widgets/auth_top_bar.dart';
-import 'package:fitlink_user/features/auth/presentation/widgets/auth_icon.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_background.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_form_widgets.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_top_bar.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
