@@ -3,11 +3,31 @@ import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
+import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class RoleSelectionScreen extends StatelessWidget {
+class RoleSelectionScreen extends StatefulWidget {
   const RoleSelectionScreen({super.key});
+
+  @override
+  State<RoleSelectionScreen> createState() => _RoleSelectionScreenState();
+}
+
+class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
+  UserRole? _selectedRole;
+
+  void _continue() {
+    final role = _selectedRole;
+    if (role == null) return;
+
+    if (role == UserRole.coach) {
+      context.pushNamed(Routes.registerCoach, arguments: role);
+      return;
+    }
+
+    context.pushNamed(Routes.register, arguments: role);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +56,8 @@ class RoleSelectionScreen extends StatelessWidget {
                 title: 'I am a Client',
                 subtitle: 'Find a coach and start training.',
                 color: AppColors.primary,
-                onTap: () {
-                  context.pushNamed(Routes.home);
-                },
+                isSelected: _selectedRole == UserRole.user,
+                onTap: () => setState(() => _selectedRole = UserRole.user),
               ),
               SizedBox(height: 16.h),
               _RoleCard(
@@ -46,13 +65,13 @@ class RoleSelectionScreen extends StatelessWidget {
                 title: 'I am a Coach',
                 subtitle: 'Manage clients and grow your business.',
                 color: AppColors.tertiaryContainer,
-                onTap: () {},
+                isSelected: _selectedRole == UserRole.coach,
+                onTap: () => setState(() => _selectedRole = UserRole.coach),
               ),
               const Spacer(),
               PrimaryButton(
-                onPressed: () {
-                  context.pushNamed(Routes.login);
-                },
+                enabled: _selectedRole != null,
+                onPressed: _continue,
                 label: 'Continue',
                 icon: Icons.arrow_forward_ios_rounded,
               ),
@@ -71,6 +90,7 @@ class _RoleCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.color,
+    required this.isSelected,
     required this.onTap,
   });
 
@@ -78,6 +98,7 @@ class _RoleCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final Color color;
+  final bool isSelected;
   final VoidCallback onTap;
 
   @override
@@ -90,9 +111,14 @@ class _RoleCard extends StatelessWidget {
         child: Ink(
           padding: EdgeInsets.all(20.w),
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLowest,
+            color: isSelected
+                ? color.withValues(alpha: 0.08)
+                : AppColors.surfaceContainerLowest,
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: AppColors.outlineVariant),
+            border: Border.all(
+              color: isSelected ? color : AppColors.outlineVariant,
+              width: isSelected ? 2 : 1,
+            ),
             boxShadow: [
               BoxShadow(
                 color: AppColors.onSurface.withValues(alpha: 0.05),
@@ -130,9 +156,9 @@ class _RoleCard extends StatelessWidget {
                 ),
               ),
               Icon(
-                Icons.arrow_forward_ios_rounded,
-                color: AppColors.outline,
-                size: 16.sp,
+                isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
+                color: isSelected ? color : AppColors.outline,
+                size: 22.sp,
               ),
             ],
           ),

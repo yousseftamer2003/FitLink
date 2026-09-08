@@ -2,11 +2,11 @@ class ApiEndPoints {
   static const String baseUrl = 'https://fitlink.soft-ora.com/api';
   static const String register = '/auth/user/register';
   static const String login = '/auth/user/login';
+  static const String registerCoach = '/auth/coach/register';
+  static const String loginCoach = '/auth/coach/login';
   static const String getUser = '/auth/me';
   static const String logout = '/auth/logout';
 }
-
-
 
 class ApiErrorConstants {
   static const String noContent = 'No Content';

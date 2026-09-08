@@ -1,7 +1,12 @@
+import 'package:dio/dio.dart';
+import 'package:fitlink_user/core/apis/api_error_model.dart';
 import 'package:fitlink_user/core/apis/api_result.dart';
+import 'package:fitlink_user/core/constants/strings.dart';
 import 'package:fitlink_user/core/helpers/local_storage_helper.dart';
 import 'package:fitlink_user/core/networking/safe_api_call.dart';
+import 'package:fitlink_user/features/auth/data/models/login_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/register_request_body_model.dart';
+import 'package:fitlink_user/features/auth/data/models/user_model.dart';
 import 'package:fitlink_user/features/auth/data/services/auth_services.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
@@ -12,24 +17,43 @@ class AuthRepoImpl implements AuthRepository {
   final AuthServices _authServices;
 
   @override
-  Future<ApiResult<UserEntity>> getUser() {
-    // TODO: implement getUser
-    throw UnimplementedError();
+  Future<ApiResult<UserEntity>> getUser() async {
+    final result = await safeApiCall(_authServices.getMe);
+    return result.when(
+      success: (response) => _userFromMap(response.data),
+      failure: ApiResult.failure,
+    );
   }
 
   @override
   Future<ApiResult<UserEntity>> login({
-    required String email,
+    required String phone,
     required String password,
-  }) {
-    // TODO: implement login
-    throw UnimplementedError();
+    required UserRole role,
+  }) async {
+    final body = LoginRequestBodyModel(phone: phone, password: password);
+    final result = await safeApiCall(
+      () => role == UserRole.coach
+          ? _authServices.loginCoach(body)
+          : _authServices.login(body),
+    );
+    return await result.when(
+      success: (data) async {
+        await LocalStorageHelper.saveToken(data.token);
+        return ApiResult.success(data.user);
+      },
+      failure: (error) async => ApiResult.failure(error),
+    );
   }
 
   @override
-  Future<ApiResult<void>> logout() {
-    // TODO: implement logout
-    throw UnimplementedError();
+  Future<ApiResult<void>> logout() async {
+    final result = await safeApiCall(_authServices.logout);
+    await LocalStorageHelper.clearToken();
+    return result.when(
+      success: (_) => const ApiResult.success(null),
+      failure: (_) => const ApiResult.success(null),
+    );
   }
 
   @override
@@ -70,5 +94,67 @@ class AuthRepoImpl implements AuthRepository {
       },
       failure: (error) async => ApiResult.failure(error),
     );
+  }
+
+  @override
+  Future<ApiResult<UserEntity>> registerCoach({
+    required String name,
+    required String phone,
+    required String password,
+    required String confirmPassword,
+    String? email,
+    String? gender,
+    String? birthDate,
+    String? bio,
+    int? yearsOfExperience,
+    double? hourlyPrice,
+    bool? availableOnline,
+    bool? availableInPerson,
+    required String certificateTitle,
+    String? certificateIssuer,
+    required String certificateImagePath,
+  }) async {
+    final result = await safeApiCall(() async {
+      final formData = FormData.fromMap({
+        'full_name': name,
+        'phone_number': phone,
+        'password': password,
+        'password_confirmation': confirmPassword,
+        if (email != null && email.isNotEmpty) 'email': email,
+        if (gender != null) 'gender': gender,
+        if (birthDate != null) 'date_of_birth': birthDate,
+        if (bio != null && bio.isNotEmpty) 'bio': bio,
+        if (yearsOfExperience != null)
+          'years_of_experience': yearsOfExperience,
+        if (hourlyPrice != null) 'hourly_price': hourlyPrice,
+        if (availableOnline != null)
+          'available_online': availableOnline ? 1 : 0,
+        if (availableInPerson != null)
+          'available_in_person': availableInPerson ? 1 : 0,
+        'certificates[0][title]': certificateTitle,
+        if (certificateIssuer != null && certificateIssuer.isNotEmpty)
+          'certificates[0][issuer]': certificateIssuer,
+        'certificates[0][image]': await MultipartFile.fromFile(
+          certificateImagePath,
+          filename: certificateImagePath.split(RegExp(r'[/\\]')).last,
+        ),
+      });
+      return _authServices.registerCoach(formData);
+    });
+
+    return result.when(
+      success: (response) => _userFromMap(response.data),
+      failure: ApiResult.failure,
+    );
+  }
+
+  ApiResult<UserEntity> _userFromMap(Map<String, dynamic> data) {
+    final userJson = data['user'];
+    if (userJson is! Map<String, dynamic>) {
+      return ApiResult.failure(
+        ApiErrorModel(message: ApiErrorConstants.defaultError),
+      );
+    }
+    return ApiResult.success(UserModel.fromJson(userJson));
   }
 }

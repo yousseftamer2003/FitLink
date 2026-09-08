@@ -1,0 +1,527 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/router/routes.dart';
+import 'package:fitlink_user/core/theme/app_colors.dart';
+import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
+import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_background.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_text_field.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_top_bar.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
+
+class CoachRegisterScreen extends StatefulWidget {
+  const CoachRegisterScreen({super.key});
+
+  @override
+  State<CoachRegisterScreen> createState() => _CoachRegisterScreenState();
+}
+
+class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
+  static const _genders = [
+    _CoachOption(value: 'male', label: 'Male'),
+    _CoachOption(value: 'female', label: 'Female'),
+  ];
+
+  late final TextEditingController _nameController;
+  late final TextEditingController _emailController;
+  late final TextEditingController _phoneController;
+  late final TextEditingController _passwordController;
+  late final TextEditingController _confirmPasswordController;
+  late final TextEditingController _bioController;
+  late final TextEditingController _yearsController;
+  late final TextEditingController _priceController;
+  late final TextEditingController _certificateTitleController;
+  late final TextEditingController _certificateIssuerController;
+
+  String? _gender;
+  DateTime? _birthDate;
+  bool _availableOnline = true;
+  bool _availableInPerson = false;
+  bool _acceptedTerms = false;
+  String? _certificateImagePath;
+  String? _certificateImageName;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController();
+    _emailController = TextEditingController();
+    _phoneController = TextEditingController();
+    _passwordController = TextEditingController();
+    _confirmPasswordController = TextEditingController();
+    _bioController = TextEditingController();
+    _yearsController = TextEditingController();
+    _priceController = TextEditingController();
+    _certificateTitleController = TextEditingController();
+    _certificateIssuerController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    _bioController.dispose();
+    _yearsController.dispose();
+    _priceController.dispose();
+    _certificateTitleController.dispose();
+    _certificateIssuerController.dispose();
+    super.dispose();
+  }
+
+  String get _birthDateLabel {
+    final date = _birthDate;
+    if (date == null) return '';
+    final month = date.month.toString().padLeft(2, '0');
+    final day = date.day.toString().padLeft(2, '0');
+    return '$day/$month/${date.year}';
+  }
+
+  String get _birthDateValue {
+    final date = _birthDate;
+    if (date == null) return '';
+    final month = date.month.toString().padLeft(2, '0');
+    final day = date.day.toString().padLeft(2, '0');
+    return '${date.year}-$month-$day';
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
+    );
+  }
+
+  Future<void> _pickBirthDate() async {
+    final now = DateTime.now();
+    final selected = await showDatePicker(
+      context: context,
+      initialDate: _birthDate ?? DateTime(now.year - 25, now.month, now.day),
+      firstDate: DateTime(now.year - 80),
+      lastDate: DateTime(now.year - 18),
+    );
+    if (selected != null) {
+      setState(() => _birthDate = selected);
+    }
+  }
+
+  Future<void> _pickGender() async {
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Gender', style: Styles.titleLg),
+                SizedBox(height: 12.h),
+                ..._genders.map(
+                  (option) => ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(option.label, style: Styles.bodyMd),
+                    trailing: _gender == option.value
+                        ? const Icon(
+                            Icons.check_rounded,
+                            color: AppColors.primary,
+                          )
+                        : null,
+                    onTap: () => Navigator.of(context).pop(option.value),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (selected != null) {
+      setState(() => _gender = selected);
+    }
+  }
+
+  Future<void> _pickCertificateImage() async {
+    final file = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (file == null) return;
+    setState(() {
+      _certificateImagePath = file.path;
+      _certificateImageName = file.name;
+    });
+  }
+
+  void _onRegister() {
+    final name = _nameController.text.trim();
+    final phone = _phoneController.text.replaceAll(' ', '');
+    final password = _passwordController.text;
+    final confirmPassword = _confirmPasswordController.text;
+    final certificateTitle = _certificateTitleController.text.trim();
+    final email = _emailController.text.trim();
+    final bio = _bioController.text.trim();
+    final issuer = _certificateIssuerController.text.trim();
+    final years = int.tryParse(_yearsController.text.trim());
+    final price = double.tryParse(_priceController.text.trim());
+
+    if (name.isEmpty ||
+        phone.isEmpty ||
+        password.isEmpty ||
+        confirmPassword.isEmpty ||
+        certificateTitle.isEmpty ||
+        _certificateImagePath == null) {
+      _showMessage(
+        'Please fill in name, phone, password, and a certificate with an image.',
+      );
+      return;
+    }
+
+    if (password != confirmPassword) {
+      _showMessage('Passwords do not match.');
+      return;
+    }
+
+    if (!_acceptedTerms) {
+      _showMessage('Please agree to the Terms & Conditions.');
+      return;
+    }
+
+    context.read<AuthCubit>().registerCoach(
+      name: name,
+      phone: phone,
+      password: password,
+      confirmPassword: confirmPassword,
+      email: email.isEmpty ? null : email,
+      gender: _gender,
+      birthDate: _birthDate == null ? null : _birthDateValue,
+      bio: bio.isEmpty ? null : bio,
+      yearsOfExperience: years,
+      hourlyPrice: price,
+      availableOnline: _availableOnline,
+      availableInPerson: _availableInPerson,
+      certificateTitle: certificateTitle,
+      certificateIssuer: issuer.isEmpty ? null : issuer,
+      certificateImagePath: _certificateImagePath!,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fill = AppColors.surfaceContainerLowest;
+
+    return BlocConsumer<AuthCubit, AuthState>(
+      listener: (context, state) {
+        state.whenOrNull(
+          registerCoachSuccess: (_) {
+            _showMessage(
+              'Registration submitted. Your account is pending admin approval.',
+            );
+            context.pushNamedAndRemoveUntil(
+              Routes.login,
+              arguments: UserRole.coach,
+            );
+          },
+          registerCoachFailure: _showMessage,
+        );
+      },
+      builder: (context, state) {
+        final isLoading = state.maybeWhen(
+          registerCoachLoading: () => true,
+          orElse: () => false,
+        );
+
+        return Scaffold(
+          backgroundColor: AppColors.background,
+          body: AuthBackground(
+            style: AuthBackgroundStyle.register,
+            child: Column(
+              children: [
+                AuthTopBar(
+                  showBackButton: true,
+                  showLanguage: false,
+                  onBack: () => context.pop(),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+                    child: AuthCard(
+                      borderRadius: 20,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Create Coach Account',
+                            style: Styles.authScreenTitle,
+                          ),
+                          SizedBox(height: 4.h),
+                          Text(
+                            'Submit your profile for admin approval.',
+                            style: Styles.authScreenSubtitle,
+                          ),
+                          SizedBox(height: 24.h),
+                          AuthTextField(
+                            label: 'Full Name',
+                            hint: 'Your name',
+                            controller: _nameController,
+                            fillColor: fill,
+                            keyboardType: TextInputType.name,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthTextField(
+                            label: 'Phone Number',
+                            hint: '01012345678',
+                            controller: _phoneController,
+                            fillColor: fill,
+                            keyboardType: TextInputType.phone,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthTextField(
+                            label: 'Email Address',
+                            hint: 'name@example.com',
+                            controller: _emailController,
+                            fillColor: fill,
+                            keyboardType: TextInputType.emailAddress,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthTextField(
+                            label: 'Password',
+                            hint: '••••••••',
+                            controller: _passwordController,
+                            fillColor: fill,
+                            obscureText: true,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthTextField(
+                            label: 'Confirm Password',
+                            hint: '••••••••',
+                            controller: _confirmPasswordController,
+                            fillColor: fill,
+                            obscureText: true,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthDropdownField(
+                            label: 'Gender',
+                            hint: 'Select gender',
+                            value: _gender == 'male'
+                                ? 'Male'
+                                : _gender == 'female'
+                                ? 'Female'
+                                : null,
+                            onTap: _pickGender,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthDropdownField(
+                            label: 'Date of Birth',
+                            hint: 'DD/MM/YYYY',
+                            value: _birthDate == null ? null : _birthDateLabel,
+                            onTap: _pickBirthDate,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthTextField(
+                            label: 'Bio',
+                            hint: 'Tell clients about your coaching',
+                            controller: _bioController,
+                            fillColor: fill,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthTextField(
+                            label: 'Years of Experience',
+                            hint: '5',
+                            controller: _yearsController,
+                            fillColor: fill,
+                            keyboardType: TextInputType.number,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthTextField(
+                            label: 'Hourly Price',
+                            hint: '250',
+                            controller: _priceController,
+                            fillColor: fill,
+                            keyboardType: TextInputType.number,
+                          ),
+                          SizedBox(height: 16.h),
+                          _CoachToggleRow(
+                            label: 'Available online',
+                            value: _availableOnline,
+                            onChanged: (value) {
+                              setState(() => _availableOnline = value);
+                            },
+                          ),
+                          SizedBox(height: 8.h),
+                          _CoachToggleRow(
+                            label: 'Available in person',
+                            value: _availableInPerson,
+                            onChanged: (value) {
+                              setState(() => _availableInPerson = value);
+                            },
+                          ),
+                          SizedBox(height: 16.h),
+                          Text(
+                            'Certificate',
+                            style: Styles.authScreenSubtitle.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 8.h),
+                          AuthTextField(
+                            label: 'Certificate Title',
+                            hint: 'Certified Personal Trainer',
+                            controller: _certificateTitleController,
+                            fillColor: fill,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthTextField(
+                            label: 'Issuer',
+                            hint: 'ISSA',
+                            controller: _certificateIssuerController,
+                            fillColor: fill,
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthDropdownField(
+                            label: 'Certificate Image',
+                            hint: _certificateImageName ?? 'Upload image',
+                            value: _certificateImageName,
+                            onTap: _pickCertificateImage,
+                          ),
+                          SizedBox(height: 16.h),
+                          _CoachTermsCheckbox(
+                            accepted: _acceptedTerms,
+                            onChanged: (value) {
+                              setState(() => _acceptedTerms = value);
+                            },
+                          ),
+                          SizedBox(height: 16.h),
+                          AuthPrimaryButton(
+                            label: 'Register',
+                            isLoading: isLoading,
+                            onPressed: isLoading ? null : _onRegister,
+                          ),
+                          SizedBox(height: 24.h),
+                          Divider(
+                            color: AppColors.outlineVariant.withValues(
+                              alpha: 0.3,
+                            ),
+                          ),
+                          SizedBox(height: 24.h),
+                          AuthLinkText(
+                            prefix: 'Already have an account? ',
+                            link: 'Login',
+                            onLinkTap: () {
+                              context.pushReplacementNamed(
+                                Routes.login,
+                                arguments: UserRole.coach,
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CoachOption {
+  const _CoachOption({required this.value, required this.label});
+
+  final String value;
+  final String label;
+}
+
+class _CoachToggleRow extends StatelessWidget {
+  const _CoachToggleRow({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile.adaptive(
+      contentPadding: EdgeInsets.zero,
+      title: Text(label, style: Styles.bodyMd),
+      value: value,
+      activeThumbColor: AppColors.primary,
+      onChanged: onChanged,
+    );
+  }
+}
+
+class _CoachTermsCheckbox extends StatelessWidget {
+  const _CoachTermsCheckbox({required this.accepted, required this.onChanged});
+
+  final bool accepted;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          onTap: () => onChanged(!accepted),
+          child: Container(
+            width: 16.w,
+            height: 16.w,
+            margin: EdgeInsets.only(top: 4.h),
+            decoration: BoxDecoration(
+              color: accepted
+                  ? AppColors.primary
+                  : AppColors.surfaceContainerLowest,
+              borderRadius: BorderRadius.circular(4.r),
+              border: Border.all(
+                color: accepted ? AppColors.primary : AppColors.outlineVariant,
+              ),
+            ),
+            child: accepted
+                ? Icon(Icons.check, size: 12.sp, color: AppColors.onPrimary)
+                : null,
+          ),
+        ),
+        SizedBox(width: 8.w),
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              style: Styles.labelSm.copyWith(height: 1.6),
+              children: [
+                const TextSpan(text: 'I agree to the '),
+                TextSpan(
+                  text: 'Terms & Conditions',
+                  style: Styles.authLink.copyWith(fontSize: 12.sp),
+                  recognizer: TapGestureRecognizer()..onTap = () {},
+                ),
+                const TextSpan(text: ' and '),
+                TextSpan(
+                  text: 'Privacy Policy',
+                  style: Styles.authLink.copyWith(fontSize: 12.sp),
+                  recognizer: TapGestureRecognizer()..onTap = () {},
+                ),
+                const TextSpan(text: ' of FitLink.'),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

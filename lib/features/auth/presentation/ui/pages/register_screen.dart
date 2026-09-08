@@ -2,6 +2,7 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_background.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
@@ -258,7 +259,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       listener: (context, state) {
         state.whenOrNull(
           registerSuccess: (_) {
-            context.pushNamed(Routes.verifyCode);
+            context.pushNamedAndRemoveUntil(Routes.home);
           },
           registerFailure: _showMessage,
         );
@@ -430,8 +431,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 16.h),
                       AuthPrimaryButton(
-                        label: isLoading ? 'Registering...' : 'Register',
-                        onPressed: isLoading ? () {} : _onRegister,
+                        label: 'Register',
+                        isLoading: isLoading,
+                        onPressed: isLoading ? null : _onRegister,
                       ),
                       SizedBox(height: 24.h),
                       Divider(
@@ -442,7 +444,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         prefix: 'Already have an account? ',
                         link: 'Login',
                         onLinkTap: () {
-                          context.pushReplacementNamed(Routes.login);
+                          context.pushReplacementNamed(
+                            Routes.login,
+                            arguments: UserRole.user,
+                          );
                         },
                       ),
                     ],

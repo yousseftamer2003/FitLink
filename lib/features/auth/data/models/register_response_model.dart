@@ -5,10 +5,10 @@ part 'register_response_model.g.dart';
 
 @JsonSerializable()
 class RegisterResponseModel {
-  final String message;
+  final String? message;
   final RegisterResponseData data;
 
-  RegisterResponseModel({required this.message, required this.data});
+  RegisterResponseModel({this.message, required this.data});
 
   UserModel get user => data.user;
   String get token => data.accessToken;

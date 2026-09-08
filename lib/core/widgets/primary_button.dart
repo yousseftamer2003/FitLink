@@ -11,6 +11,7 @@ class PrimaryButton extends StatelessWidget {
     this.icon,
     this.backgroundColor = AppColors.primary,
     this.isExpanded = true,
+    this.enabled = true,
   });
 
   final String label;
@@ -18,26 +19,30 @@ class PrimaryButton extends StatelessWidget {
   final IconData? icon;
   final Color backgroundColor;
   final bool isExpanded;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
+    final color = enabled ? backgroundColor : AppColors.outlineVariant;
     final child = Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onPressed,
+        onTap: enabled ? onPressed : null,
         borderRadius: BorderRadius.circular(16.r),
         child: Ink(
           height: 56.h,
           decoration: BoxDecoration(
-            color: backgroundColor,
+            color: color,
             borderRadius: BorderRadius.circular(16.r),
-            boxShadow: [
-              BoxShadow(
-                color: backgroundColor.withValues(alpha: 0.35),
-                blurRadius: 16,
-                offset: const Offset(0, 8),
-              ),
-            ],
+            boxShadow: enabled
+                ? [
+                    BoxShadow(
+                      color: backgroundColor.withValues(alpha: 0.35),
+                      blurRadius: 16,
+                      offset: const Offset(0, 8),
+                    ),
+                  ]
+                : const [],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,

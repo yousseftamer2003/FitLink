@@ -1,6 +1,8 @@
 import 'package:fitlink_user/core/di/dependency_injection.dart';
 import 'package:fitlink_user/core/router/routes.dart';
+import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/pages/coach_register_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/forgot_password_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/login_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/otp_verification_screen.dart';
@@ -33,12 +35,27 @@ class AppRouter {
       case Routes.roleSelection:
         return MaterialPageRoute(builder: (_) => const RoleSelectionScreen());
       case Routes.login:
-        return MaterialPageRoute(builder: (_) => const LoginScreen());
+        final role = settings.arguments is UserRole
+            ? settings.arguments as UserRole
+            : UserRole.user;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<AuthCubit>(),
+            child: LoginScreen(role: role),
+          ),
+        );
       case Routes.register:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<AuthCubit>(),
             child: const RegisterScreen(),
+          ),
+        );
+      case Routes.registerCoach:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<AuthCubit>(),
+            child: const CoachRegisterScreen(),
           ),
         );
       case Routes.forgotPassword:

@@ -1,4 +1,6 @@
+import 'package:fitlink_user/core/di/dependency_injection.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
+import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/coaches_cubit.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
 import 'package:fitlink_user/features/home/presentation/pages/coaches_screen.dart';
@@ -24,6 +26,7 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(create: (_) => getIt<AuthCubit>()),
         BlocProvider(create: (_) => SearchCubit()),
         BlocProvider(create: (_) => NotificationsCubit()),
         BlocProvider(create: (_) => CoachesCubit()),

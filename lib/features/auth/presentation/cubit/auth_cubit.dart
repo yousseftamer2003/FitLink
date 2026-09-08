@@ -14,6 +14,25 @@ class AuthCubit extends Cubit<AuthState> {
 
   final AuthRepository _authRepository;
 
+  Future<void> login({
+    required String phone,
+    required String password,
+    required UserRole role,
+  }) async {
+    emit(AuthState.loginLoading());
+
+    final result = await _authRepository.login(
+      phone: phone,
+      password: password,
+      role: role,
+    );
+
+    result.when(
+      success: (data) => emit(AuthState.loginSuccess(data)),
+      failure: (error) => emit(AuthState.loginFailure(error.message)),
+    );
+  }
+
   Future<void> register({
     required String name,
     required String email,
@@ -46,6 +65,71 @@ class AuthCubit extends Cubit<AuthState> {
     result.when(
       success: (data) => emit(AuthState.registerSuccess(data)),
       failure: (error) => emit(AuthState.registerFailure(error.message)),
+    );
+  }
+
+  Future<void> registerCoach({
+    required String name,
+    required String phone,
+    required String password,
+    required String confirmPassword,
+    String? email,
+    String? gender,
+    String? birthDate,
+    String? bio,
+    int? yearsOfExperience,
+    double? hourlyPrice,
+    bool? availableOnline,
+    bool? availableInPerson,
+    required String certificateTitle,
+    String? certificateIssuer,
+    required String certificateImagePath,
+  }) async {
+    emit(AuthState.registerCoachLoading());
+
+    final result = await _authRepository.registerCoach(
+      name: name,
+      phone: phone,
+      password: password,
+      confirmPassword: confirmPassword,
+      email: email,
+      gender: gender,
+      birthDate: birthDate,
+      bio: bio,
+      yearsOfExperience: yearsOfExperience,
+      hourlyPrice: hourlyPrice,
+      availableOnline: availableOnline,
+      availableInPerson: availableInPerson,
+      certificateTitle: certificateTitle,
+      certificateIssuer: certificateIssuer,
+      certificateImagePath: certificateImagePath,
+    );
+
+    result.when(
+      success: (data) => emit(AuthState.registerCoachSuccess(data)),
+      failure: (error) => emit(AuthState.registerCoachFailure(error.message)),
+    );
+  }
+
+  Future<void> getUser() async {
+    emit(AuthState.getUserLoading());
+
+    final result = await _authRepository.getUser();
+
+    result.when(
+      success: (data) => emit(AuthState.getUserSuccess(data)),
+      failure: (error) => emit(AuthState.getUserFailure(error.message)),
+    );
+  }
+
+  Future<void> logout() async {
+    emit(AuthState.logoutLoading());
+
+    final result = await _authRepository.logout();
+
+    result.when(
+      success: (_) => emit(AuthState.logoutSuccess()),
+      failure: (error) => emit(AuthState.logoutFailure(error.message)),
     );
   }
 }

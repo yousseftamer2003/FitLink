@@ -74,18 +74,20 @@ class AuthPrimaryButton extends StatelessWidget {
     this.onPressed,
     this.borderRadius = 12,
     this.isPill = false,
+    this.isLoading = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final double borderRadius;
   final bool isPill;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     return PrimaryButton(
-      label: label,
-      onPressed: onPressed ?? () {},
+      label: isLoading ? 'Please wait...' : label,
+      onPressed: isLoading ? () {} : (onPressed ?? () {}),
       icon: Icons.arrow_forward_rounded,
       backgroundColor: AppColors.primary,
     );

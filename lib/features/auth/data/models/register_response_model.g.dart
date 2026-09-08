@@ -9,16 +9,13 @@ part of 'register_response_model.dart';
 RegisterResponseModel _$RegisterResponseModelFromJson(
   Map<String, dynamic> json,
 ) => RegisterResponseModel(
-  message: json['message'] as String,
+  message: json['message'] as String?,
   data: RegisterResponseData.fromJson(json['data'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$RegisterResponseModelToJson(
   RegisterResponseModel instance,
-) => <String, dynamic>{
-  'message': instance.message,
-  'data': instance.data,
-};
+) => <String, dynamic>{'message': instance.message, 'data': instance.data};
 
 RegisterResponseData _$RegisterResponseDataFromJson(
   Map<String, dynamic> json,

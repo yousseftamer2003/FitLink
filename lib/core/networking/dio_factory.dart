@@ -22,6 +22,9 @@ Dio createDio({
   dio.interceptors.add(
     InterceptorsWrapper(
       onRequest: (options, handler) async {
+        if (options.data is FormData) {
+          options.headers.remove(Headers.contentTypeHeader);
+        }
         if (tokenProvider != null) {
           final token = await tokenProvider.getToken();
           if (token != null && token.isNotEmpty) {

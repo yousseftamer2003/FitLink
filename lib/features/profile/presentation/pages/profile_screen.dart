@@ -2,6 +2,7 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_state.dart';
 import 'package:fitlink_user/features/profile/domain/mock_user_profile_data.dart';
@@ -18,7 +19,24 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final profile = MockUserProfileData.profile;
 
-    return Scaffold(
+    return BlocListener<AuthCubit, AuthState>(
+      listener: (context, state) {
+        state.whenOrNull(
+          logoutSuccess: () {
+            context.pushNamedAndRemoveUntil(Routes.login);
+          },
+          logoutFailure: (message) {
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(message),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          },
+        );
+      },
+      child: Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: CustomScrollView(
@@ -124,6 +142,7 @@ class ProfileScreen extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -215,7 +234,7 @@ class ProfileScreen extends StatelessWidget {
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
-                context.pushNamedAndRemoveUntil(Routes.login);
+                context.read<AuthCubit>().logout();
               },
               child: Text(
                 'Logout',

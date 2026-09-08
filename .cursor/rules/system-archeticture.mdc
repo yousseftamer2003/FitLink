@@ -1,9 +1,82 @@
 ---
+description: Clean architecture for every feature, modeled on auth
 alwaysApply: true
 ---
 
-this project will be in clean architecture domain,data and presentation with cubit but i do not use the usecases in the domain layer because i think its over engineering and i love to control my code in the domain layer without the usecases folder 
-and most of the logic or all of it i make it in the cubit file
-I use the json serializable in making DTOs and using freezed in the states classes and cubit 
-and use it in the API error model DTO in the core 
-the core has the api handeling models and error parsing classes, services, constants, helpers, networking and themes, and might add more things in core global like global DTOs or something that means that you should take a look on the core before doing anything
+# Clean architecture (clone the auth feature)
+
+Use **auth** as the template for every new feature. Always look in `lib/core` first (APIs, networking, DI, helpers, themes) before adding anything new.
+
+## Layers (no use cases)
+
+- **domain**: entities + abstract repository only. No `usecases` folder.
+- **data**: json_serializable DTOs, Retrofit services, repository implementation.
+- **presentation**: Cubit holds almost all feature logic; Freezed states; UI under `presentation/ui/`.
+
+## Feature folder (mirror auth)
+
+```
+lib/features/<feature>/
+  domain/
+    entities/<name>_entity.dart
+    repositories/<feature>_repository.dart
+  data/
+    models/<name>_model.dart          # json_serializable; extends entity when mapping 1:1
+    models/<name>_request_body_model.dart
+    services/<feature>_services.dart  # Retrofit @RestApi
+    repositories/<feature>_repo_impl.dart
+  presentation/
+    cubit/<feature>_cubit.dart        # part: state + .freezed.dart
+    cubit/<feature>_state.dart
+    ui/pages/
+    ui/widgets/
+```
+
+Put endpoints on `ApiEndPoints` in `lib/core/constants/strings.dart`.
+
+## Domain repository
+
+Abstract class returns `ApiResult<T>` from `lib/core/apis/api_result.dart`. Methods take primitives / entities, not DTOs.
+
+## Data
+
+- **Request bodies**: `@JsonSerializable()` + `toJson()`; use `@JsonKey(name: ...)` for API field names.
+- **Entity DTOs**: model extends entity; `fromJson` / `toJson`.
+- **Retrofit**: `@RestApi()`, `factory FeatureServices(Dio dio) = _FeatureServices`, `@POST/@GET(ApiEndPoints.x)`.
+- **Repo impl**: wrap every call in `safeApiCall` (`lib/core/networking/safe_api_call.dart`). Map DTO → entity. Domain never imports Retrofit/Dio.
+
+## API envelope (`lib/core/apis/base_api_response.dart`)
+
+Default for **every feature except special envelopes**.
+
+| Shape | Use |
+|---|---|
+| `{ message, data: { ... } }` | `BaseApiResponseMap` then parse `data` into the feature model |
+| `{ message, data: [ ... ] }` | `BaseApiResponseList<T>` with the item model's `fromJson` |
+
+Auth **register** did **not** use this because `data` also has `access_token`. Only then make a dedicated response model (like `RegisterResponseModel` + nested data). Do not duplicate `message`/`data` wrappers when the map/list wrappers already fit.
+
+Errors: `ApiErrorModel` + `ApiErrorHandler`. Do not invent another error type.
+
+## Cubit + state
+
+- Cubit depends on the **domain** repository only.
+- Emit loading / success / failure per action (see `AuthState.registerLoading/Success/Failure`).
+- `result.when(success: ..., failure: (e) => emit(...Failure(e.message)))`.
+- Put business logic in the cubit, not the UI.
+
+## DI (`lib/core/di/dependency_injection.dart`)
+
+Register every feature the same way as auth:
+
+```dart
+getIt.registerLazySingleton<FeatureServices>(() => FeatureServices(getIt<Dio>()));
+getIt.registerLazySingleton<FeatureRepository>(
+  () => FeatureRepoImpl(featureServices: getIt<FeatureServices>()),
+);
+getIt.registerFactory<FeatureCubit>(
+  () => FeatureCubit(featureRepository: getIt<FeatureRepository>()),
+);
+```
+
+Provide the cubit with `BlocProvider(create: (_) => getIt<FeatureCubit>())` in the router (or parent), not by constructing repos in the UI.

@@ -1,3 +1,4 @@
+import 'package:fitlink_user/core/helpers/local_storage_helper.dart';
 import 'package:fitlink_user/core/router/app_router.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_theme.dart';
@@ -17,7 +18,9 @@ class FitlinkApp extends StatelessWidget {
           title: 'FitLink',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
-          initialRoute: Routes.onboarding,
+          initialRoute: LocalStorageHelper.getToken()?.isNotEmpty == true
+              ? Routes.home
+              : Routes.onboarding,
           onGenerateRoute: AppRouter().generateRoute,
         );
       },
