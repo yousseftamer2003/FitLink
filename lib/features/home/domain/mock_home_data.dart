@@ -65,6 +65,7 @@ class MockHomeData {
       isTopRated: true,
       isFeatured: true,
       serviceType: 'Online & In-Person',
+      headline: 'Lean muscle in 12 weeks — without living in the gym.',
       bio:
           'Certified strength coach with 8+ years helping clients build lean muscle and sustainable habits.',
     ),
@@ -78,6 +79,7 @@ class MockHomeData {
       isVerified: true,
       isFeatured: true,
       serviceType: 'Online Only',
+      headline: 'Calm strength. Daily mobility. Zero burnout.',
       bio:
           'Holistic wellness coach blending mobility work with mindfulness for balanced recovery.',
     ),
@@ -92,6 +94,7 @@ class MockHomeData {
       isTopRated: true,
       isFeatured: true,
       serviceType: 'In-Person',
+      headline: 'PRs that stick. Programming built for real life, not just WODs.',
       bio:
           'Competitive athlete turned coach focused on functional strength and performance.',
     ),
@@ -105,6 +108,7 @@ class MockHomeData {
       isVerified: true,
       isTopRated: true,
       serviceType: 'Online Only',
+      headline: 'Busy professional? I’ll rebuild your strength around your calendar.',
       bio:
           'Elite performance coach specializing in strength training for busy professionals.',
     ),
@@ -118,6 +122,7 @@ class MockHomeData {
       isVerified: true,
       isTopRated: true,
       serviceType: 'Online & In-Person',
+      headline: 'Your first muscle-up — coached safely, skill by skill.',
       bio:
           'Bodyweight mastery coach helping clients unlock advanced calisthenics skills safely.',
     ),
@@ -130,6 +135,7 @@ class MockHomeData {
       pricePerHour: 48,
       isVerified: true,
       serviceType: 'In-Person',
+      headline: 'Sharp technique, hard rounds — boxing that actually makes you fitter.',
       bio:
           'Former amateur boxer offering technique-focused training and high-intensity conditioning.',
     ),
@@ -143,6 +149,9 @@ class MockHomeData {
       isVerified: true,
       isTopRated: true,
       serviceType: 'Online Only',
+      headline: 'Engine + barbell. I coach the engine you keep after the Open.',
+      bio:
+          'CrossFit Level 2 trainer focused on sustainable high-performance and lifestyle transformation.',
     ),
     CoachModel(
       id: '8',
@@ -153,6 +162,9 @@ class MockHomeData {
       pricePerHour: 44,
       isVerified: true,
       serviceType: 'Online Only',
+      headline: 'Eat like an adult. Drop fat without dropping your social life.',
+      bio:
+          'Nutrition coach helping clients lose weight with habits they can keep on busy weeks.',
     ),
     CoachModel(
       id: '9',
@@ -164,6 +176,9 @@ class MockHomeData {
       isVerified: true,
       isTopRated: true,
       serviceType: 'Online & In-Person',
+      headline: 'Move pain-free again — mobility that unlocks your training.',
+      bio:
+          'Yoga and mobility specialist helping lifters and desk workers restore range and recover faster.',
     ),
   ];
 
@@ -183,7 +198,9 @@ class MockHomeData {
           .where(
             (c) =>
                 c.name.toLowerCase().contains(q) ||
-                c.specialty.toLowerCase().contains(q),
+                c.specialty.toLowerCase().contains(q) ||
+                (c.headline?.toLowerCase().contains(q) ?? false) ||
+                (c.bio?.toLowerCase().contains(q) ?? false),
           )
           .toList();
     }

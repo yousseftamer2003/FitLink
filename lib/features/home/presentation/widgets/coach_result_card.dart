@@ -117,11 +117,11 @@ class CoachResultCard extends StatelessWidget {
                     Text(coach.serviceType, style: Styles.labelSm),
                   ],
                 ),
-                if (coach.bio != null) ...[
+                if (coach.headline != null || coach.bio != null) ...[
                   SizedBox(height: 12.h),
                   Text(
-                    coach.bio!,
-                    style: Styles.bodyMd.copyWith(fontSize: 14.sp),
+                    coach.pitch,
+                    style: Styles.coachHeadline.copyWith(fontSize: 15.sp),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),

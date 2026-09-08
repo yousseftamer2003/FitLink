@@ -164,6 +164,13 @@ class Styles {
 
   static TextStyle coachSpecialty = bodyMd;
 
+  static TextStyle coachHeadline = TextStyle(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    color: AppColors.onSurface,
+    height: 22 / 16,
+  );
+
   static TextStyle coachPrice = TextStyle(
     fontSize: 20.sp,
     fontWeight: FontWeight.w600,

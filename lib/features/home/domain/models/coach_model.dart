@@ -10,6 +10,7 @@ class CoachModel {
     this.isTopRated = false,
     this.isFeatured = false,
     this.serviceType = 'Online & In-Person',
+    this.headline,
     this.bio,
     this.imageUrl,
   });
@@ -24,6 +25,17 @@ class CoachModel {
   final bool isTopRated;
   final bool isFeatured;
   final String serviceType;
+  /// Catchy one-liner coaches write so clients can tell them apart in a list.
+  final String? headline;
   final String? bio;
   final String? imageUrl;
+
+  String get pitch => headline ?? bio ?? specialty;
+
+  bool get isOnline =>
+      serviceType.toLowerCase().contains('online');
+
+  bool get isInPerson =>
+      serviceType.toLowerCase().contains('in-person') ||
+      serviceType.toLowerCase().contains('in person');
 }
