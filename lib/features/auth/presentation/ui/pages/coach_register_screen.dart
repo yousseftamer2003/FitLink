@@ -45,6 +45,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
   bool _acceptedTerms = false;
   String? _certificateImagePath;
   String? _certificateImageName;
+  final Set<int> _selectedSpecializationIds = {};
 
   @override
   void initState() {
@@ -59,6 +60,10 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
     _priceController = TextEditingController();
     _certificateTitleController = TextEditingController();
     _certificateIssuerController = TextEditingController();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<AuthCubit>().loadSpecializations();
+    });
   }
 
   @override
@@ -172,7 +177,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
     final bio = _bioController.text.trim();
     final issuer = _certificateIssuerController.text.trim();
     final years = int.tryParse(_yearsController.text.trim());
-    final price = double.tryParse(_priceController.text.trim());
+    final monthlySubscription = double.tryParse(_priceController.text.trim());
 
     if (name.isEmpty ||
         phone.isEmpty ||
@@ -183,6 +188,16 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
       _showMessage(
         'Please fill in name, phone, password, and a certificate with an image.',
       );
+      return;
+    }
+
+    if (_selectedSpecializationIds.isEmpty) {
+      _showMessage('Please select at least one specialization.');
+      return;
+    }
+
+    if (monthlySubscription == null) {
+      _showMessage('Please enter a monthly subscription price.');
       return;
     }
 
@@ -206,7 +221,9 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
       birthDate: _birthDate == null ? null : _birthDateValue,
       bio: bio.isEmpty ? null : bio,
       yearsOfExperience: years,
-      hourlyPrice: price,
+      hourlyPrice: null,
+      monthlySubscription: monthlySubscription,
+      specializationIds: _selectedSpecializationIds.toList(),
       availableOnline: _availableOnline,
       availableInPerson: _availableInPerson,
       certificateTitle: certificateTitle,
@@ -232,6 +249,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
             );
           },
           registerCoachFailure: _showMessage,
+          specializationsFailure: _showMessage,
         );
       },
       builder: (context, state) {
@@ -239,6 +257,11 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
           registerCoachLoading: () => true,
           orElse: () => false,
         );
+        final specializationsLoading = state.maybeWhen(
+          specializationsLoading: () => true,
+          orElse: () => false,
+        );
+        final specializations = context.read<AuthCubit>().specializations;
 
         return Scaffold(
           backgroundColor: AppColors.background,
@@ -343,12 +366,77 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Hourly Price',
-                            hint: '250',
+                            label: 'Monthly Subscription',
+                            hint: '250 EGP',
                             controller: _priceController,
                             fillColor: fill,
                             keyboardType: TextInputType.number,
                           ),
+                          SizedBox(height: 16.h),
+                          Text('Specializations', style: Styles.authInputLabel),
+                          SizedBox(height: 8.h),
+                          Text(
+                            'Select one or more areas you coach in.',
+                            style: Styles.authScreenSubtitle,
+                          ),
+                          SizedBox(height: 12.h),
+                          if (specializationsLoading)
+                            Padding(
+                              padding: EdgeInsets.symmetric(vertical: 12.h),
+                              child: const Center(
+                                child: CircularProgressIndicator(
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            )
+                          else if (specializations.isEmpty)
+                            TextButton(
+                              onPressed: () => context
+                                  .read<AuthCubit>()
+                                  .loadSpecializations(),
+                              child: Text(
+                                'Could not load specializations. Tap to retry.',
+                                style: Styles.authLink,
+                              ),
+                            )
+                          else
+                            Wrap(
+                              spacing: 8.w,
+                              runSpacing: 8.h,
+                              children: specializations.map((item) {
+                                final selected = _selectedSpecializationIds
+                                    .contains(item.id);
+                                return FilterChip(
+                                  label: Text(item.name),
+                                  selected: selected,
+                                  showCheckmark: true,
+                                  selectedColor: AppColors.primaryContainer,
+                                  checkmarkColor: AppColors.onPrimaryContainer,
+                                  labelStyle: Styles.labelLg.copyWith(
+                                    color: selected
+                                        ? AppColors.onPrimaryContainer
+                                        : AppColors.onSurfaceVariant,
+                                  ),
+                                  backgroundColor:
+                                      AppColors.surfaceContainerHigh,
+                                  side: BorderSide(
+                                    color: selected
+                                        ? AppColors.primary
+                                        : AppColors.outlineVariant,
+                                  ),
+                                  onSelected: (isSelected) {
+                                    setState(() {
+                                      if (isSelected) {
+                                        _selectedSpecializationIds.add(item.id);
+                                      } else {
+                                        _selectedSpecializationIds
+                                            .remove(item.id);
+                                      }
+                                    });
+                                  },
+                                );
+                              }).toList(),
+                            ),
                           SizedBox(height: 16.h),
                           _CoachToggleRow(
                             label: 'Available online',

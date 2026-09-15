@@ -19,7 +19,9 @@ class FitlinkApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           initialRoute: LocalStorageHelper.getToken()?.isNotEmpty == true
-              ? Routes.home
+              ? (LocalStorageHelper.getRole() == 'coach'
+                  ? Routes.coachHome
+                  : Routes.home)
               : Routes.onboarding,
           onGenerateRoute: AppRouter().generateRoute,
         );

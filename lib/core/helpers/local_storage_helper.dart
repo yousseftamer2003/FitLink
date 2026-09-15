@@ -4,6 +4,7 @@ class LocalStorageHelper {
   LocalStorageHelper._();
 
   static const String _tokenKey = 'auth_access_token';
+  static const String _roleKey = 'auth_user_role';
 
   static late SharedPreferences _prefs;
 
@@ -19,6 +20,16 @@ class LocalStorageHelper {
 
   static Future<void> clearToken() {
     return _prefs.remove(_tokenKey);
+  }
+
+  static Future<void> saveRole(String role) {
+    return _prefs.setString(_roleKey, role);
+  }
+
+  static String? getRole() => _prefs.getString(_roleKey);
+
+  static Future<void> clearRole() {
+    return _prefs.remove(_roleKey);
   }
 
   static Future<void> setString(String key, String value) {

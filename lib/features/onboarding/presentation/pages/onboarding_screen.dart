@@ -56,7 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       listenWhen: (prev, curr) => prev.isCompleted != curr.isCompleted,
       listener: (context, state) {
         if (state.isCompleted) {
-          context.pushReplacementNamed(Routes.roleSelection);
+          context.pushReplacementNamed(Routes.login);
         }
       },
       child: Scaffold(

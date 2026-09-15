@@ -69,8 +69,10 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         state.whenOrNull(
-          loginSuccess: (_) {
-            context.pushNamedAndRemoveUntil(Routes.home);
+          loginSuccess: (user) {
+            context.pushNamedAndRemoveUntil(
+              user.role == UserRole.coach ? Routes.coachHome : Routes.home,
+            );
           },
           loginFailure: _showMessage,
         );
@@ -155,12 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 prefix: "Don't have an account? ",
                                 link: 'Register',
                                 onLinkTap: () {
-                                  context.pushNamed(
-                                    widget.role == UserRole.coach
-                                        ? Routes.registerCoach
-                                        : Routes.register,
-                                    arguments: widget.role,
-                                  );
+                                  context.pushNamed(Routes.roleSelection);
                                 },
                               ),
                             ],

@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:fitlink_user/core/apis/api_result.dart';
+import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -13,6 +14,21 @@ class AuthCubit extends Cubit<AuthState> {
       super(AuthState.initial());
 
   final AuthRepository _authRepository;
+  List<SpecializationEntity> specializations = const [];
+
+  Future<void> loadSpecializations() async {
+    emit(AuthState.specializationsLoading());
+
+    final result = await _authRepository.getSpecializations();
+
+    result.when(
+      success: (data) {
+        specializations = data;
+        emit(AuthState.specializationsSuccess(data));
+      },
+      failure: (error) => emit(AuthState.specializationsFailure(error.message)),
+    );
+  }
 
   Future<void> login({
     required String phone,
@@ -79,6 +95,8 @@ class AuthCubit extends Cubit<AuthState> {
     String? bio,
     int? yearsOfExperience,
     double? hourlyPrice,
+    double? monthlySubscription,
+    required List<int> specializationIds,
     bool? availableOnline,
     bool? availableInPerson,
     required String certificateTitle,
@@ -98,6 +116,8 @@ class AuthCubit extends Cubit<AuthState> {
       bio: bio,
       yearsOfExperience: yearsOfExperience,
       hourlyPrice: hourlyPrice,
+      monthlySubscription: monthlySubscription,
+      specializationIds: specializationIds,
       availableOnline: availableOnline,
       availableInPerson: availableInPerson,
       certificateTitle: certificateTitle,

@@ -18,6 +18,13 @@ class AuthState with _$AuthState {
   const factory AuthState.registerCoachFailure(String message) =
       _RegisterCoachFailure;
 
+  const factory AuthState.specializationsLoading() = _SpecializationsLoading;
+  const factory AuthState.specializationsSuccess(
+    List<SpecializationEntity> specializations,
+  ) = _SpecializationsSuccess;
+  const factory AuthState.specializationsFailure(String message) =
+      _SpecializationsFailure;
+
   const factory AuthState.getUserLoading() = _GetUserLoading;
   const factory AuthState.getUserSuccess(UserEntity user) = _GetUserSuccess;
   const factory AuthState.getUserFailure(String message) = _GetUserFailure;

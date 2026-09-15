@@ -4,6 +4,7 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,7 +18,7 @@ class RoleSelectionScreen extends StatefulWidget {
 class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
   UserRole? _selectedRole;
 
-  void _continue() {
+  void _openRegister() {
     final role = _selectedRole;
     if (role == null) return;
 
@@ -71,9 +72,21 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
               const Spacer(),
               PrimaryButton(
                 enabled: _selectedRole != null,
-                onPressed: _continue,
+                onPressed: _openRegister,
                 label: 'Continue',
                 icon: Icons.arrow_forward_ios_rounded,
+              ),
+              SizedBox(height: 16.h),
+              AuthLinkText(
+                prefix: 'Already have an account? ',
+                link: 'Login',
+                onLinkTap: () {
+                  if (Navigator.of(context).canPop()) {
+                    context.pop();
+                    return;
+                  }
+                  context.pushReplacementNamed(Routes.login);
+                },
               ),
               SizedBox(height: 24.h),
             ],

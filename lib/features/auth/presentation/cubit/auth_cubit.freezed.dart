@@ -55,7 +55,7 @@ extension AuthStatePatterns on AuthState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _LoginLoading value)?  loginLoading,TResult Function( _LoginSuccess value)?  loginSuccess,TResult Function( _LoginFailure value)?  loginFailure,TResult Function( _RegisterLoading value)?  registerLoading,TResult Function( _RegisterSuccess value)?  registerSuccess,TResult Function( _RegisterFailure value)?  registerFailure,TResult Function( _RegisterCoachLoading value)?  registerCoachLoading,TResult Function( _RegisterCoachSuccess value)?  registerCoachSuccess,TResult Function( _RegisterCoachFailure value)?  registerCoachFailure,TResult Function( _GetUserLoading value)?  getUserLoading,TResult Function( _GetUserSuccess value)?  getUserSuccess,TResult Function( _GetUserFailure value)?  getUserFailure,TResult Function( _LogoutLoading value)?  logoutLoading,TResult Function( _LogoutSuccess value)?  logoutSuccess,TResult Function( _LogoutFailure value)?  logoutFailure,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _LoginLoading value)?  loginLoading,TResult Function( _LoginSuccess value)?  loginSuccess,TResult Function( _LoginFailure value)?  loginFailure,TResult Function( _RegisterLoading value)?  registerLoading,TResult Function( _RegisterSuccess value)?  registerSuccess,TResult Function( _RegisterFailure value)?  registerFailure,TResult Function( _RegisterCoachLoading value)?  registerCoachLoading,TResult Function( _RegisterCoachSuccess value)?  registerCoachSuccess,TResult Function( _RegisterCoachFailure value)?  registerCoachFailure,TResult Function( _SpecializationsLoading value)?  specializationsLoading,TResult Function( _SpecializationsSuccess value)?  specializationsSuccess,TResult Function( _SpecializationsFailure value)?  specializationsFailure,TResult Function( _GetUserLoading value)?  getUserLoading,TResult Function( _GetUserSuccess value)?  getUserSuccess,TResult Function( _GetUserFailure value)?  getUserFailure,TResult Function( _LogoutLoading value)?  logoutLoading,TResult Function( _LogoutSuccess value)?  logoutSuccess,TResult Function( _LogoutFailure value)?  logoutFailure,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -68,7 +68,10 @@ return registerSuccess(_that);case _RegisterFailure() when registerFailure != nu
 return registerFailure(_that);case _RegisterCoachLoading() when registerCoachLoading != null:
 return registerCoachLoading(_that);case _RegisterCoachSuccess() when registerCoachSuccess != null:
 return registerCoachSuccess(_that);case _RegisterCoachFailure() when registerCoachFailure != null:
-return registerCoachFailure(_that);case _GetUserLoading() when getUserLoading != null:
+return registerCoachFailure(_that);case _SpecializationsLoading() when specializationsLoading != null:
+return specializationsLoading(_that);case _SpecializationsSuccess() when specializationsSuccess != null:
+return specializationsSuccess(_that);case _SpecializationsFailure() when specializationsFailure != null:
+return specializationsFailure(_that);case _GetUserLoading() when getUserLoading != null:
 return getUserLoading(_that);case _GetUserSuccess() when getUserSuccess != null:
 return getUserSuccess(_that);case _GetUserFailure() when getUserFailure != null:
 return getUserFailure(_that);case _LogoutLoading() when logoutLoading != null:
@@ -92,7 +95,7 @@ return logoutFailure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _LoginLoading value)  loginLoading,required TResult Function( _LoginSuccess value)  loginSuccess,required TResult Function( _LoginFailure value)  loginFailure,required TResult Function( _RegisterLoading value)  registerLoading,required TResult Function( _RegisterSuccess value)  registerSuccess,required TResult Function( _RegisterFailure value)  registerFailure,required TResult Function( _RegisterCoachLoading value)  registerCoachLoading,required TResult Function( _RegisterCoachSuccess value)  registerCoachSuccess,required TResult Function( _RegisterCoachFailure value)  registerCoachFailure,required TResult Function( _GetUserLoading value)  getUserLoading,required TResult Function( _GetUserSuccess value)  getUserSuccess,required TResult Function( _GetUserFailure value)  getUserFailure,required TResult Function( _LogoutLoading value)  logoutLoading,required TResult Function( _LogoutSuccess value)  logoutSuccess,required TResult Function( _LogoutFailure value)  logoutFailure,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _LoginLoading value)  loginLoading,required TResult Function( _LoginSuccess value)  loginSuccess,required TResult Function( _LoginFailure value)  loginFailure,required TResult Function( _RegisterLoading value)  registerLoading,required TResult Function( _RegisterSuccess value)  registerSuccess,required TResult Function( _RegisterFailure value)  registerFailure,required TResult Function( _RegisterCoachLoading value)  registerCoachLoading,required TResult Function( _RegisterCoachSuccess value)  registerCoachSuccess,required TResult Function( _RegisterCoachFailure value)  registerCoachFailure,required TResult Function( _SpecializationsLoading value)  specializationsLoading,required TResult Function( _SpecializationsSuccess value)  specializationsSuccess,required TResult Function( _SpecializationsFailure value)  specializationsFailure,required TResult Function( _GetUserLoading value)  getUserLoading,required TResult Function( _GetUserSuccess value)  getUserSuccess,required TResult Function( _GetUserFailure value)  getUserFailure,required TResult Function( _LogoutLoading value)  logoutLoading,required TResult Function( _LogoutSuccess value)  logoutSuccess,required TResult Function( _LogoutFailure value)  logoutFailure,}){
 final _that = this;
 switch (_that) {
 case _Initial():
@@ -105,7 +108,10 @@ return registerSuccess(_that);case _RegisterFailure():
 return registerFailure(_that);case _RegisterCoachLoading():
 return registerCoachLoading(_that);case _RegisterCoachSuccess():
 return registerCoachSuccess(_that);case _RegisterCoachFailure():
-return registerCoachFailure(_that);case _GetUserLoading():
+return registerCoachFailure(_that);case _SpecializationsLoading():
+return specializationsLoading(_that);case _SpecializationsSuccess():
+return specializationsSuccess(_that);case _SpecializationsFailure():
+return specializationsFailure(_that);case _GetUserLoading():
 return getUserLoading(_that);case _GetUserSuccess():
 return getUserSuccess(_that);case _GetUserFailure():
 return getUserFailure(_that);case _LogoutLoading():
@@ -128,7 +134,7 @@ return logoutFailure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _LoginLoading value)?  loginLoading,TResult? Function( _LoginSuccess value)?  loginSuccess,TResult? Function( _LoginFailure value)?  loginFailure,TResult? Function( _RegisterLoading value)?  registerLoading,TResult? Function( _RegisterSuccess value)?  registerSuccess,TResult? Function( _RegisterFailure value)?  registerFailure,TResult? Function( _RegisterCoachLoading value)?  registerCoachLoading,TResult? Function( _RegisterCoachSuccess value)?  registerCoachSuccess,TResult? Function( _RegisterCoachFailure value)?  registerCoachFailure,TResult? Function( _GetUserLoading value)?  getUserLoading,TResult? Function( _GetUserSuccess value)?  getUserSuccess,TResult? Function( _GetUserFailure value)?  getUserFailure,TResult? Function( _LogoutLoading value)?  logoutLoading,TResult? Function( _LogoutSuccess value)?  logoutSuccess,TResult? Function( _LogoutFailure value)?  logoutFailure,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _LoginLoading value)?  loginLoading,TResult? Function( _LoginSuccess value)?  loginSuccess,TResult? Function( _LoginFailure value)?  loginFailure,TResult? Function( _RegisterLoading value)?  registerLoading,TResult? Function( _RegisterSuccess value)?  registerSuccess,TResult? Function( _RegisterFailure value)?  registerFailure,TResult? Function( _RegisterCoachLoading value)?  registerCoachLoading,TResult? Function( _RegisterCoachSuccess value)?  registerCoachSuccess,TResult? Function( _RegisterCoachFailure value)?  registerCoachFailure,TResult? Function( _SpecializationsLoading value)?  specializationsLoading,TResult? Function( _SpecializationsSuccess value)?  specializationsSuccess,TResult? Function( _SpecializationsFailure value)?  specializationsFailure,TResult? Function( _GetUserLoading value)?  getUserLoading,TResult? Function( _GetUserSuccess value)?  getUserSuccess,TResult? Function( _GetUserFailure value)?  getUserFailure,TResult? Function( _LogoutLoading value)?  logoutLoading,TResult? Function( _LogoutSuccess value)?  logoutSuccess,TResult? Function( _LogoutFailure value)?  logoutFailure,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -141,7 +147,10 @@ return registerSuccess(_that);case _RegisterFailure() when registerFailure != nu
 return registerFailure(_that);case _RegisterCoachLoading() when registerCoachLoading != null:
 return registerCoachLoading(_that);case _RegisterCoachSuccess() when registerCoachSuccess != null:
 return registerCoachSuccess(_that);case _RegisterCoachFailure() when registerCoachFailure != null:
-return registerCoachFailure(_that);case _GetUserLoading() when getUserLoading != null:
+return registerCoachFailure(_that);case _SpecializationsLoading() when specializationsLoading != null:
+return specializationsLoading(_that);case _SpecializationsSuccess() when specializationsSuccess != null:
+return specializationsSuccess(_that);case _SpecializationsFailure() when specializationsFailure != null:
+return specializationsFailure(_that);case _GetUserLoading() when getUserLoading != null:
 return getUserLoading(_that);case _GetUserSuccess() when getUserSuccess != null:
 return getUserSuccess(_that);case _GetUserFailure() when getUserFailure != null:
 return getUserFailure(_that);case _LogoutLoading() when logoutLoading != null:
@@ -164,7 +173,7 @@ return logoutFailure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loginLoading,TResult Function( UserEntity user)?  loginSuccess,TResult Function( String message)?  loginFailure,TResult Function()?  registerLoading,TResult Function( UserEntity user)?  registerSuccess,TResult Function( String message)?  registerFailure,TResult Function()?  registerCoachLoading,TResult Function( UserEntity user)?  registerCoachSuccess,TResult Function( String message)?  registerCoachFailure,TResult Function()?  getUserLoading,TResult Function( UserEntity user)?  getUserSuccess,TResult Function( String message)?  getUserFailure,TResult Function()?  logoutLoading,TResult Function()?  logoutSuccess,TResult Function( String message)?  logoutFailure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loginLoading,TResult Function( UserEntity user)?  loginSuccess,TResult Function( String message)?  loginFailure,TResult Function()?  registerLoading,TResult Function( UserEntity user)?  registerSuccess,TResult Function( String message)?  registerFailure,TResult Function()?  registerCoachLoading,TResult Function( UserEntity user)?  registerCoachSuccess,TResult Function( String message)?  registerCoachFailure,TResult Function()?  specializationsLoading,TResult Function( List<SpecializationEntity> specializations)?  specializationsSuccess,TResult Function( String message)?  specializationsFailure,TResult Function()?  getUserLoading,TResult Function( UserEntity user)?  getUserSuccess,TResult Function( String message)?  getUserFailure,TResult Function()?  logoutLoading,TResult Function()?  logoutSuccess,TResult Function( String message)?  logoutFailure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _LoginLoading() when loginLoading != null:
@@ -176,7 +185,10 @@ return registerSuccess(_that.user);case _RegisterFailure() when registerFailure 
 return registerFailure(_that.message);case _RegisterCoachLoading() when registerCoachLoading != null:
 return registerCoachLoading();case _RegisterCoachSuccess() when registerCoachSuccess != null:
 return registerCoachSuccess(_that.user);case _RegisterCoachFailure() when registerCoachFailure != null:
-return registerCoachFailure(_that.message);case _GetUserLoading() when getUserLoading != null:
+return registerCoachFailure(_that.message);case _SpecializationsLoading() when specializationsLoading != null:
+return specializationsLoading();case _SpecializationsSuccess() when specializationsSuccess != null:
+return specializationsSuccess(_that.specializations);case _SpecializationsFailure() when specializationsFailure != null:
+return specializationsFailure(_that.message);case _GetUserLoading() when getUserLoading != null:
 return getUserLoading();case _GetUserSuccess() when getUserSuccess != null:
 return getUserSuccess(_that.user);case _GetUserFailure() when getUserFailure != null:
 return getUserFailure(_that.message);case _LogoutLoading() when logoutLoading != null:
@@ -200,7 +212,7 @@ return logoutFailure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loginLoading,required TResult Function( UserEntity user)  loginSuccess,required TResult Function( String message)  loginFailure,required TResult Function()  registerLoading,required TResult Function( UserEntity user)  registerSuccess,required TResult Function( String message)  registerFailure,required TResult Function()  registerCoachLoading,required TResult Function( UserEntity user)  registerCoachSuccess,required TResult Function( String message)  registerCoachFailure,required TResult Function()  getUserLoading,required TResult Function( UserEntity user)  getUserSuccess,required TResult Function( String message)  getUserFailure,required TResult Function()  logoutLoading,required TResult Function()  logoutSuccess,required TResult Function( String message)  logoutFailure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loginLoading,required TResult Function( UserEntity user)  loginSuccess,required TResult Function( String message)  loginFailure,required TResult Function()  registerLoading,required TResult Function( UserEntity user)  registerSuccess,required TResult Function( String message)  registerFailure,required TResult Function()  registerCoachLoading,required TResult Function( UserEntity user)  registerCoachSuccess,required TResult Function( String message)  registerCoachFailure,required TResult Function()  specializationsLoading,required TResult Function( List<SpecializationEntity> specializations)  specializationsSuccess,required TResult Function( String message)  specializationsFailure,required TResult Function()  getUserLoading,required TResult Function( UserEntity user)  getUserSuccess,required TResult Function( String message)  getUserFailure,required TResult Function()  logoutLoading,required TResult Function()  logoutSuccess,required TResult Function( String message)  logoutFailure,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _LoginLoading():
@@ -212,7 +224,10 @@ return registerSuccess(_that.user);case _RegisterFailure():
 return registerFailure(_that.message);case _RegisterCoachLoading():
 return registerCoachLoading();case _RegisterCoachSuccess():
 return registerCoachSuccess(_that.user);case _RegisterCoachFailure():
-return registerCoachFailure(_that.message);case _GetUserLoading():
+return registerCoachFailure(_that.message);case _SpecializationsLoading():
+return specializationsLoading();case _SpecializationsSuccess():
+return specializationsSuccess(_that.specializations);case _SpecializationsFailure():
+return specializationsFailure(_that.message);case _GetUserLoading():
 return getUserLoading();case _GetUserSuccess():
 return getUserSuccess(_that.user);case _GetUserFailure():
 return getUserFailure(_that.message);case _LogoutLoading():
@@ -235,7 +250,7 @@ return logoutFailure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loginLoading,TResult? Function( UserEntity user)?  loginSuccess,TResult? Function( String message)?  loginFailure,TResult? Function()?  registerLoading,TResult? Function( UserEntity user)?  registerSuccess,TResult? Function( String message)?  registerFailure,TResult? Function()?  registerCoachLoading,TResult? Function( UserEntity user)?  registerCoachSuccess,TResult? Function( String message)?  registerCoachFailure,TResult? Function()?  getUserLoading,TResult? Function( UserEntity user)?  getUserSuccess,TResult? Function( String message)?  getUserFailure,TResult? Function()?  logoutLoading,TResult? Function()?  logoutSuccess,TResult? Function( String message)?  logoutFailure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loginLoading,TResult? Function( UserEntity user)?  loginSuccess,TResult? Function( String message)?  loginFailure,TResult? Function()?  registerLoading,TResult? Function( UserEntity user)?  registerSuccess,TResult? Function( String message)?  registerFailure,TResult? Function()?  registerCoachLoading,TResult? Function( UserEntity user)?  registerCoachSuccess,TResult? Function( String message)?  registerCoachFailure,TResult? Function()?  specializationsLoading,TResult? Function( List<SpecializationEntity> specializations)?  specializationsSuccess,TResult? Function( String message)?  specializationsFailure,TResult? Function()?  getUserLoading,TResult? Function( UserEntity user)?  getUserSuccess,TResult? Function( String message)?  getUserFailure,TResult? Function()?  logoutLoading,TResult? Function()?  logoutSuccess,TResult? Function( String message)?  logoutFailure,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _LoginLoading() when loginLoading != null:
@@ -247,7 +262,10 @@ return registerSuccess(_that.user);case _RegisterFailure() when registerFailure 
 return registerFailure(_that.message);case _RegisterCoachLoading() when registerCoachLoading != null:
 return registerCoachLoading();case _RegisterCoachSuccess() when registerCoachSuccess != null:
 return registerCoachSuccess(_that.user);case _RegisterCoachFailure() when registerCoachFailure != null:
-return registerCoachFailure(_that.message);case _GetUserLoading() when getUserLoading != null:
+return registerCoachFailure(_that.message);case _SpecializationsLoading() when specializationsLoading != null:
+return specializationsLoading();case _SpecializationsSuccess() when specializationsSuccess != null:
+return specializationsSuccess(_that.specializations);case _SpecializationsFailure() when specializationsFailure != null:
+return specializationsFailure(_that.message);case _GetUserLoading() when getUserLoading != null:
 return getUserLoading();case _GetUserSuccess() when getUserSuccess != null:
 return getUserSuccess(_that.user);case _GetUserFailure() when getUserFailure != null:
 return getUserFailure(_that.message);case _LogoutLoading() when logoutLoading != null:
@@ -777,6 +795,176 @@ class __$RegisterCoachFailureCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_RegisterCoachFailure(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SpecializationsLoading implements AuthState {
+  const _SpecializationsLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpecializationsLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AuthState.specializationsLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _SpecializationsSuccess implements AuthState {
+  const _SpecializationsSuccess(final  List<SpecializationEntity> specializations): _specializations = specializations;
+  
+
+ final  List<SpecializationEntity> _specializations;
+ List<SpecializationEntity> get specializations {
+  if (_specializations is EqualUnmodifiableListView) return _specializations;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_specializations);
+}
+
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SpecializationsSuccessCopyWith<_SpecializationsSuccess> get copyWith => __$SpecializationsSuccessCopyWithImpl<_SpecializationsSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpecializationsSuccess&&const DeepCollectionEquality().equals(other._specializations, _specializations));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_specializations));
+
+@override
+String toString() {
+  return 'AuthState.specializationsSuccess(specializations: $specializations)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SpecializationsSuccessCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory _$SpecializationsSuccessCopyWith(_SpecializationsSuccess value, $Res Function(_SpecializationsSuccess) _then) = __$SpecializationsSuccessCopyWithImpl;
+@useResult
+$Res call({
+ List<SpecializationEntity> specializations
+});
+
+
+
+
+}
+/// @nodoc
+class __$SpecializationsSuccessCopyWithImpl<$Res>
+    implements _$SpecializationsSuccessCopyWith<$Res> {
+  __$SpecializationsSuccessCopyWithImpl(this._self, this._then);
+
+  final _SpecializationsSuccess _self;
+  final $Res Function(_SpecializationsSuccess) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? specializations = null,}) {
+  return _then(_SpecializationsSuccess(
+null == specializations ? _self._specializations : specializations // ignore: cast_nullable_to_non_nullable
+as List<SpecializationEntity>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SpecializationsFailure implements AuthState {
+  const _SpecializationsFailure(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SpecializationsFailureCopyWith<_SpecializationsFailure> get copyWith => __$SpecializationsFailureCopyWithImpl<_SpecializationsFailure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpecializationsFailure&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AuthState.specializationsFailure(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SpecializationsFailureCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory _$SpecializationsFailureCopyWith(_SpecializationsFailure value, $Res Function(_SpecializationsFailure) _then) = __$SpecializationsFailureCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$SpecializationsFailureCopyWithImpl<$Res>
+    implements _$SpecializationsFailureCopyWith<$Res> {
+  __$SpecializationsFailureCopyWithImpl(this._self, this._then);
+
+  final _SpecializationsFailure _self;
+  final $Res Function(_SpecializationsFailure) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_SpecializationsFailure(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));

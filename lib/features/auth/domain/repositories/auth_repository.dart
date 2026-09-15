@@ -1,4 +1,5 @@
 import 'package:fitlink_user/core/apis/api_result.dart';
+import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 
 abstract class AuthRepository {
@@ -33,6 +34,8 @@ abstract class AuthRepository {
     String? bio,
     int? yearsOfExperience,
     double? hourlyPrice,
+    double? monthlySubscription,
+    required List<int> specializationIds,
     bool? availableOnline,
     bool? availableInPerson,
     required String certificateTitle,
@@ -41,6 +44,8 @@ abstract class AuthRepository {
   });
 
   Future<ApiResult<UserEntity>> getUser();
+
+  Future<ApiResult<List<SpecializationEntity>>> getSpecializations();
 
   Future<ApiResult<void>> logout();
 }

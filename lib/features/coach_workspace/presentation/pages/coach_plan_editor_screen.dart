@@ -1,0 +1,211 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/theme/app_colors.dart';
+import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/primary_button.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_text_field.dart';
+import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class CoachPlanEditorScreen extends StatefulWidget {
+  const CoachPlanEditorScreen({super.key, this.planId});
+
+  final String? planId;
+
+  @override
+  State<CoachPlanEditorScreen> createState() => _CoachPlanEditorScreenState();
+}
+
+class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
+  late final TextEditingController _title;
+  late final TextEditingController _description;
+  late final TextEditingController _goal;
+  late final TextEditingController _duration;
+  late final TextEditingController _price;
+  late final TextEditingController _level;
+  late final TextEditingController _notes;
+  CoachPlanStatus _status = CoachPlanStatus.draft;
+
+  @override
+  void initState() {
+    super.initState();
+    final plan = widget.planId == null
+        ? null
+        : context.read<CoachWorkspaceCubit>().state.planById(widget.planId!);
+    _title = TextEditingController(text: plan?.title ?? '');
+    _description = TextEditingController(text: plan?.description ?? '');
+    _goal = TextEditingController(text: plan?.goal ?? '');
+    _duration = TextEditingController(
+      text: plan?.durationDays?.toString() ?? '',
+    );
+    _price = TextEditingController(
+      text: plan?.price.toStringAsFixed(0) ?? '',
+    );
+    _level = TextEditingController(text: plan?.experienceLevel ?? '');
+    _notes = TextEditingController(text: plan?.notes ?? '');
+    _status = plan?.status ?? CoachPlanStatus.draft;
+  }
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _description.dispose();
+    _goal.dispose();
+    _duration.dispose();
+    _price.dispose();
+    _level.dispose();
+    _notes.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final title = _title.text.trim();
+    final price = double.tryParse(_price.text.trim());
+    if (title.isEmpty || price == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Title and price are required.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+
+    final existing = widget.planId == null
+        ? null
+        : context.read<CoachWorkspaceCubit>().state.planById(widget.planId!);
+
+    final plan = CoachPlan(
+      id: existing?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+      title: title,
+      description: _description.text.trim().isEmpty
+          ? null
+          : _description.text.trim(),
+      goal: _goal.text.trim().isEmpty ? null : _goal.text.trim(),
+      durationDays: int.tryParse(_duration.text.trim()),
+      price: price,
+      experienceLevel:
+          _level.text.trim().isEmpty ? null : _level.text.trim(),
+      status: _status,
+      notes: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
+      meals: existing?.meals ?? const [],
+      exercises: existing?.exercises ?? const [],
+    );
+
+    context.read<CoachWorkspaceCubit>().upsertPlan(plan);
+    context.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fill = AppColors.surfaceContainerLowest;
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(8.w, 8.h, 16.w, 8.h),
+              child: Row(
+                children: [
+                  IconButton(
+                    onPressed: context.pop,
+                    icon: const Icon(Icons.arrow_back_rounded),
+                  ),
+                  Expanded(
+                    child: Text(
+                      widget.planId == null ? 'Create plan' : 'Edit plan',
+                      style: Styles.headlineMd,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+                children: [
+                  Text(
+                    'Price is required. Leave as draft until meals and exercises are ready, then set status to active.',
+                    style: Styles.bodyMd,
+                  ),
+                  SizedBox(height: 16.h),
+                  AuthTextField(
+                    label: 'Title',
+                    hint: '4-week fat loss',
+                    controller: _title,
+                    fillColor: fill,
+                  ),
+                  SizedBox(height: 12.h),
+                  AuthTextField(
+                    label: 'Price',
+                    hint: '499',
+                    controller: _price,
+                    keyboardType: TextInputType.number,
+                    fillColor: fill,
+                  ),
+                  SizedBox(height: 12.h),
+                  AuthTextField(
+                    label: 'Description',
+                    hint: 'What this plan includes',
+                    controller: _description,
+                    fillColor: fill,
+                    height: 88,
+                  ),
+                  SizedBox(height: 12.h),
+                  AuthTextField(
+                    label: 'Goal',
+                    hint: 'Lose weight',
+                    controller: _goal,
+                    fillColor: fill,
+                  ),
+                  SizedBox(height: 12.h),
+                  AuthTextField(
+                    label: 'Duration (days)',
+                    hint: '28',
+                    controller: _duration,
+                    keyboardType: TextInputType.number,
+                    fillColor: fill,
+                  ),
+                  SizedBox(height: 12.h),
+                  AuthTextField(
+                    label: 'Experience level',
+                    hint: 'Beginner',
+                    controller: _level,
+                    fillColor: fill,
+                  ),
+                  SizedBox(height: 12.h),
+                  AuthTextField(
+                    label: 'Notes',
+                    hint: 'Internal coaching notes',
+                    controller: _notes,
+                    fillColor: fill,
+                  ),
+                  SizedBox(height: 16.h),
+                  Text('Status', style: Styles.authInputLabel),
+                  SizedBox(height: 8.h),
+                  Wrap(
+                    spacing: 8.w,
+                    children: CoachPlanStatus.values.map((status) {
+                      final selected = status == _status;
+                      return ChoiceChip(
+                        label: Text(status.name),
+                        selected: selected,
+                        selectedColor: AppColors.primaryContainer,
+                        onSelected: (_) => setState(() => _status = status),
+                      );
+                    }).toList(),
+                  ),
+                  SizedBox(height: 32.h),
+                  PrimaryButton(label: 'Save plan', onPressed: _save),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

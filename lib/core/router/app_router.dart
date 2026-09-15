@@ -9,6 +9,15 @@ import 'package:fitlink_user/features/auth/presentation/ui/pages/otp_verificatio
 import 'package:fitlink_user/features/auth/presentation/ui/pages/register_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/reset_password_screen.dart';
 import 'package:fitlink_user/features/coach_profile/presentation/pages/coach_profile_screen.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_clients_screen.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_edit_profile_screen.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_main_shell.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_plan_detail_screen.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_plan_editor_screen.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_plans_screen.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_request_detail_screen.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_requests_screen.dart';
 import 'package:fitlink_user/features/profile/presentation/pages/edit_profile_screen.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
@@ -66,6 +75,60 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const ResetPasswordScreen());
       case Routes.home:
         return MaterialPageRoute(builder: (_) => const MainShell());
+      case Routes.coachHome:
+        return MaterialPageRoute(builder: (_) => const CoachMainShell());
+      case Routes.coachPlans:
+        return MaterialPageRoute(
+          builder: (context) => _withCoachWorkspace(
+            context,
+            const CoachPlansScreen(showBackButton: true),
+          ),
+        );
+      case Routes.coachPlanDetail:
+        final planId = settings.arguments as String? ?? '';
+        return MaterialPageRoute(
+          builder: (context) => _withCoachWorkspace(
+            context,
+            CoachPlanDetailScreen(planId: planId),
+          ),
+        );
+      case Routes.coachPlanEditor:
+        final planId = settings.arguments as String?;
+        return MaterialPageRoute(
+          builder: (context) => _withCoachWorkspace(
+            context,
+            CoachPlanEditorScreen(planId: planId),
+          ),
+        );
+      case Routes.coachRequests:
+        return MaterialPageRoute(
+          builder: (context) => _withCoachWorkspace(
+            context,
+            const CoachRequestsScreen(showBackButton: true),
+          ),
+        );
+      case Routes.coachRequestDetail:
+        final requestId = settings.arguments as String? ?? '';
+        return MaterialPageRoute(
+          builder: (context) => _withCoachWorkspace(
+            context,
+            CoachRequestDetailScreen(requestId: requestId),
+          ),
+        );
+      case Routes.coachClients:
+        return MaterialPageRoute(
+          builder: (context) => _withCoachWorkspace(
+            context,
+            const CoachClientsScreen(),
+          ),
+        );
+      case Routes.coachEditProfile:
+        return MaterialPageRoute(
+          builder: (context) => _withCoachWorkspace(
+            context,
+            const CoachEditProfileScreen(),
+          ),
+        );
       case Routes.search:
         return MaterialPageRoute(
           builder: (context) {
@@ -143,6 +206,22 @@ class AppRouter {
           ),
         );
     }
+  }
+
+  Widget _withCoachWorkspace(BuildContext context, Widget child) {
+    CoachWorkspaceCubit? existingCubit;
+    try {
+      existingCubit = context.read<CoachWorkspaceCubit>();
+    } catch (_) {}
+
+    if (existingCubit != null) {
+      return BlocProvider.value(value: existingCubit, child: child);
+    }
+
+    return BlocProvider(
+      create: (_) => CoachWorkspaceCubit(),
+      child: child,
+    );
   }
 }
 

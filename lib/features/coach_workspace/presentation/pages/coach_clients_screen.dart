@@ -1,0 +1,151 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/theme/app_colors.dart';
+import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach_workspace_widgets.dart';
+import 'package:fitlink_user/features/home/presentation/widgets/home_search_bar.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class CoachClientsScreen extends StatelessWidget {
+  const CoachClientsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: BlocBuilder<CoachWorkspaceCubit, CoachWorkspaceState>(
+          builder: (context, state) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.fromLTRB(8.w, 8.h, 16.w, 8.h),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: context.pop,
+                        icon: const Icon(Icons.arrow_back_rounded),
+                      ),
+                      Expanded(
+                        child: Text('Clients', style: Styles.headlineMd),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text(
+                    'People currently assigned to one of your plans.',
+                    style: Styles.bodyMd,
+                  ),
+                ),
+                SizedBox(height: 16.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: HomeSearchBar(
+                    hint: 'Search clients by name or goal...',
+                    onTap: () => _openSearch(context, state.clientQuery),
+                  ),
+                ),
+                if (state.clientQuery.isNotEmpty) ...[
+                  SizedBox(height: 8.h),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Text(
+                      'Showing results for “${state.clientQuery}”',
+                      style: Styles.labelSm,
+                    ),
+                  ),
+                ],
+                SizedBox(height: 16.h),
+                Expanded(
+                  child: state.visibleClients.isEmpty
+                      ? ListView(
+                          children: const [
+                            CoachEmptyState(
+                              icon: Icons.groups_outlined,
+                              title: 'No assigned clients',
+                              message:
+                                  'Accept a plan request to assign a client. You can also assign a plan later from the API.',
+                            ),
+                          ],
+                        )
+                      : ListView.separated(
+                          padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+                          itemCount: state.visibleClients.length,
+                          separatorBuilder: (_, _) => SizedBox(height: 12.h),
+                          itemBuilder: (context, index) {
+                            return CoachClientCard(
+                              client: state.visibleClients[index],
+                            );
+                          },
+                        ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openSearch(BuildContext context, String current) async {
+    final cubit = context.read<CoachWorkspaceCubit>();
+    final controller = TextEditingController(text: current);
+    final result = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+      ),
+      builder: (sheetContext) {
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+            16.w,
+            16.h,
+            16.w,
+            16.h + MediaQuery.viewInsetsOf(sheetContext).bottom,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Search clients', style: Styles.titleLg),
+              SizedBox(height: 12.h),
+              TextField(
+                controller: controller,
+                autofocus: true,
+                textInputAction: TextInputAction.search,
+                style: Styles.bodyMd.copyWith(color: AppColors.onSurface),
+                decoration: InputDecoration(
+                  hintText: 'Name, goal, or plan',
+                  filled: true,
+                  fillColor: AppColors.surfaceContainerLow,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                onSubmitted: (value) => Navigator.pop(sheetContext, value),
+              ),
+              SizedBox(height: 12.h),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () => Navigator.pop(sheetContext, controller.text),
+                  child: Text('Search', style: Styles.sectionAction),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    cubit.setClientQuery(result ?? current);
+  }
+}

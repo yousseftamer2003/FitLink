@@ -15,4 +15,12 @@ class Routes {
   static const String coachProfile = '/coach-profile';
   static const String editProfile = '/edit-profile';
   static const String notifications = '/notifications';
+  static const String coachHome = '/coach-home';
+  static const String coachPlans = '/coach-plans';
+  static const String coachPlanDetail = '/coach-plan-detail';
+  static const String coachPlanEditor = '/coach-plan-editor';
+  static const String coachRequests = '/coach-requests';
+  static const String coachRequestDetail = '/coach-request-detail';
+  static const String coachClients = '/coach-clients';
+  static const String coachEditProfile = '/coach-edit-profile';
 }

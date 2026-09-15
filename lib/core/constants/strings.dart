@@ -6,6 +6,7 @@ class ApiEndPoints {
   static const String loginCoach = '/auth/coach/login';
   static const String getUser = '/auth/me';
   static const String logout = '/auth/logout';
+  static const String specializations = '/specializations';
 }
 
 class ApiErrorConstants {
