@@ -1,5 +1,6 @@
 import 'package:fitlink_user/core/di/dependency_injection.dart';
 import 'package:fitlink_user/core/router/routes.dart';
+import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/coach_register_screen.dart';
@@ -8,6 +9,7 @@ import 'package:fitlink_user/features/auth/presentation/ui/pages/login_screen.da
 import 'package:fitlink_user/features/auth/presentation/ui/pages/otp_verification_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/register_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/reset_password_screen.dart';
+import 'package:fitlink_user/features/coach_profile/presentation/cubit/coach_detail_cubit.dart';
 import 'package:fitlink_user/features/coach_profile/presentation/pages/coach_profile_screen.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_clients_screen.dart';
@@ -18,6 +20,9 @@ import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_p
 import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_plans_screen.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_request_detail_screen.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_requests_screen.dart';
+import 'package:fitlink_user/features/plans/presentation/cubit/user_plans_cubit.dart';
+import 'package:fitlink_user/features/plans/presentation/pages/user_plans_screen.dart';
+import 'package:fitlink_user/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:fitlink_user/features/profile/presentation/pages/edit_profile_screen.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
@@ -145,7 +150,7 @@ class AppRouter {
             }
 
             return BlocProvider(
-              create: (_) => SearchCubit(),
+              create: (_) => getIt<SearchCubit>(),
               child: const SearchScreen(),
             );
           },
@@ -158,6 +163,14 @@ class AppRouter {
               existingCubit = context.read<SearchCubit>();
             } catch (_) {}
 
+            final args = settings.arguments;
+            List<SpecializationEntity>? selected;
+            if (args is List<SpecializationEntity>) {
+              selected = args;
+            } else if (args is List) {
+              selected = args.whereType<SpecializationEntity>().toList();
+            }
+
             if (existingCubit != null) {
               return BlocProvider.value(
                 value: existingCubit,
@@ -166,18 +179,61 @@ class AppRouter {
             }
 
             return BlocProvider(
-              create: (_) => SearchCubit()..submitSearch(),
+              create: (_) {
+                final cubit = getIt<SearchCubit>()..loadSpecializations();
+                if (selected != null && selected.isNotEmpty) {
+                  cubit.searchBySpecializations(selected);
+                } else {
+                  cubit.submitSearch();
+                }
+                return cubit;
+              },
               child: const SearchResultsScreen(),
             );
           },
         );
       case Routes.coachProfile:
-        final coachId = settings.arguments as String? ?? '4';
+        final coachId = settings.arguments as String? ?? '';
         return MaterialPageRoute(
-          builder: (_) => CoachProfileScreen(coachId: coachId),
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<CoachDetailCubit>()..load(coachId),
+            child: CoachProfileScreen(coachId: coachId),
+          ),
+        );
+      case Routes.userPlans:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<UserPlansCubit>()..load(),
+            child: const UserPlansScreen(),
+          ),
+        );
+      case Routes.userPlanDetail:
+        final planId = settings.arguments as String? ?? '';
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<UserPlansCubit>()..loadDetail(planId),
+            child: UserPlanDetailScreen(planId: planId),
+          ),
         );
       case Routes.editProfile:
-        return MaterialPageRoute(builder: (_) => const EditProfileScreen());
+        return MaterialPageRoute(
+          builder: (context) {
+            ProfileCubit? existing;
+            try {
+              existing = context.read<ProfileCubit>();
+            } catch (_) {}
+            if (existing != null) {
+              return BlocProvider.value(
+                value: existing,
+                child: const EditProfileScreen(),
+              );
+            }
+            return BlocProvider(
+              create: (_) => getIt<ProfileCubit>()..load(),
+              child: const EditProfileScreen(),
+            );
+          },
+        );
       case Routes.notifications:
         return MaterialPageRoute(
           builder: (context) {
@@ -219,7 +275,7 @@ class AppRouter {
     }
 
     return BlocProvider(
-      create: (_) => CoachWorkspaceCubit(),
+      create: (_) => getIt<CoachWorkspaceCubit>()..load(),
       child: child,
     );
   }

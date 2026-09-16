@@ -1,10 +1,12 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/async_state_views.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
+import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
+import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/home/domain/models/coaches_browse_filter.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/coaches_cubit.dart';
-import 'package:fitlink_user/features/home/presentation/cubit/coaches_state.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/coaches_filter_chips.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/marketplace_coach_card.dart';
 import 'package:flutter/material.dart';
@@ -19,69 +21,99 @@ class CoachesScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: BlocBuilder<CoachesCubit, CoachesState>(
-          builder: (context, state) {
-            final cubit = context.read<CoachesCubit>();
-            final coaches = state.visibleCoaches;
-
-            return RefreshIndicator(
-              color: AppColors.primary,
-              onRefresh: cubit.refresh,
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Find your coach', style: Styles.sectionTitle),
-                          SizedBox(height: 8.h),
-                          Text(
-                            coaches.isEmpty
-                                ? 'No coaches match this filter yet.'
-                                : '${coaches.length} coaches ready to train you — tap a pitch that fits.',
-                            style: Styles.bodyMd,
-                          ),
-                          SizedBox(height: 16.h),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SliverPersistentHeader(
-                    pinned: true,
-                    delegate: _FilterBarDelegate(
-                      selected: state.filter,
-                      onSelected: cubit.setFilter,
-                    ),
-                  ),
-                  if (coaches.isEmpty)
-                    SliverToBoxAdapter(
-                      child: _EmptyFilterState(
-                        onReset: () =>
-                            cubit.setFilter(CoachesBrowseFilter.all),
-                      ),
+        child: BlocBuilder<AuthCubit, AuthState>(
+          builder: (context, _) {
+            final specializations = context.read<AuthCubit>().specializations;
+            return BlocBuilder<CoachesCubit, CoachesState>(
+              builder: (context, state) {
+                final cubit = context.read<CoachesCubit>();
+                if (state.isLoading && state.coaches.isEmpty) {
+                  return const AsyncLoadingView();
+                }
+                if (state.errorMessage != null && state.coaches.isEmpty) {
+                  return AsyncErrorView(
+                    message: state.errorMessage!,
+                    onRetry: cubit.load,
+                  );
+                }
+                final selectedNames = specializations
+                    .where(
+                      (item) =>
+                          state.selectedSpecializationIds.contains(item.id),
                     )
-                  else
-                    SliverPadding(
-                      padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
-                      sliver: SliverList.separated(
-                        itemCount: coaches.length,
-                        separatorBuilder: (context, index) => SizedBox(height: 16.h),
-                        itemBuilder: (context, index) {
-                          final coach = coaches[index];
-                          return MarketplaceCoachCard(
-                            coach: coach,
-                            isFavorite: state.isFavorite(coach.id),
-                            onTap: () => context.openCoachProfile(coach.id),
-                            onFavorite: () => cubit.toggleFavorite(coach.id),
-                          );
-                        },
+                    .map((item) => item.name)
+                    .toList();
+                final coaches = state.visibleCoaches(
+                  specialtyNames: selectedNames,
+                );
+
+                return RefreshIndicator(
+                  color: AppColors.primary,
+                  onRefresh: cubit.refresh,
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Find your coach',
+                                style: Styles.sectionTitle,
+                              ),
+                              SizedBox(height: 8.h),
+                              Text(
+                                coaches.isEmpty
+                                    ? 'No coaches match this filter yet.'
+                                    : '${coaches.length} coaches ready to train you — tap a pitch that fits.',
+                                style: Styles.bodyMd,
+                              ),
+                              SizedBox(height: 16.h),
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                ],
-              ),
+                      SliverPersistentHeader(
+                        pinned: true,
+                        delegate: _FilterBarDelegate(
+                          selected: state.filter,
+                          onSelected: cubit.setFilter,
+                          specializations: specializations,
+                          selectedSpecializationIds:
+                              state.selectedSpecializationIds,
+                          onSpecializationToggled: cubit.toggleSpecialization,
+                        ),
+                      ),
+                      if (coaches.isEmpty)
+                        SliverToBoxAdapter(
+                          child: _EmptyFilterState(onReset: cubit.resetFilters),
+                        )
+                      else
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
+                          sliver: SliverList.separated(
+                            itemCount: coaches.length,
+                            separatorBuilder: (context, index) =>
+                                SizedBox(height: 16.h),
+                            itemBuilder: (context, index) {
+                              final coach = coaches[index];
+                              return MarketplaceCoachCard(
+                                coach: coach,
+                                isFavorite: state.isFavorite(coach.id),
+                                onTap: () =>
+                                    context.openCoachProfile(coach.id),
+                                onFavorite: () =>
+                                    cubit.toggleFavorite(coach.id),
+                              );
+                            },
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
             );
           },
         ),
@@ -130,10 +162,16 @@ class _FilterBarDelegate extends SliverPersistentHeaderDelegate {
   _FilterBarDelegate({
     required this.selected,
     required this.onSelected,
+    required this.specializations,
+    required this.selectedSpecializationIds,
+    required this.onSpecializationToggled,
   });
 
   final CoachesBrowseFilter selected;
   final ValueChanged<CoachesBrowseFilter> onSelected;
+  final List<SpecializationEntity> specializations;
+  final Set<int> selectedSpecializationIds;
+  final ValueChanged<int> onSpecializationToggled;
 
   @override
   double get minExtent => 64.h;
@@ -154,6 +192,9 @@ class _FilterBarDelegate extends SliverPersistentHeaderDelegate {
         child: CoachesFilterChips(
           selected: selected,
           onSelected: onSelected,
+          specializations: specializations,
+          selectedSpecializationIds: selectedSpecializationIds,
+          onSpecializationToggled: onSpecializationToggled,
         ),
       ),
     );
@@ -161,6 +202,8 @@ class _FilterBarDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   bool shouldRebuild(covariant _FilterBarDelegate oldDelegate) {
-    return selected != oldDelegate.selected;
+    return selected != oldDelegate.selected ||
+        specializations != oldDelegate.specializations ||
+        selectedSpecializationIds != oldDelegate.selectedSpecializationIds;
   }
 }

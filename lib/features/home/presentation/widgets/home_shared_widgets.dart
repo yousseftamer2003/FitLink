@@ -137,7 +137,14 @@ class SectionHeader extends StatelessWidget {
 }
 
 class MarketplaceStatsStrip extends StatelessWidget {
-  const MarketplaceStatsStrip({super.key});
+  const MarketplaceStatsStrip({
+    super.key,
+    this.coachesCount,
+    this.plansCount,
+  });
+
+  final int? coachesCount;
+  final int? plansCount;
 
   @override
   Widget build(BuildContext context) {
@@ -151,11 +158,11 @@ class MarketplaceStatsStrip extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _StatItem(value: '240+', label: 'Coaches'),
+          _StatItem(value: '${coachesCount ?? 0}', label: 'Coaches'),
           _Divider(),
-          _StatItem(value: '4.8', label: 'Avg Rating'),
+          _StatItem(value: '${plansCount ?? 0}', label: 'Plans'),
           _Divider(),
-          _StatItem(value: '12k+', label: 'Sessions'),
+          _StatItem(value: 'Live', label: 'Marketplace'),
         ],
       ),
     );

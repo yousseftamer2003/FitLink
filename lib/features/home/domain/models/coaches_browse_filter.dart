@@ -1,15 +1,4 @@
-enum CoachesBrowseFilter {
-  all,
-  topRated,
-  online,
-  inPerson,
-  strength,
-  yoga,
-  boxing,
-  nutrition,
-  crossfit,
-  calisthenics,
-}
+enum CoachesBrowseFilter { all, topRated, online, inPerson }
 
 extension CoachesBrowseFilterX on CoachesBrowseFilter {
   String get label {
@@ -22,18 +11,6 @@ extension CoachesBrowseFilterX on CoachesBrowseFilter {
         return 'Online';
       case CoachesBrowseFilter.inPerson:
         return 'In-person';
-      case CoachesBrowseFilter.strength:
-        return 'Strength';
-      case CoachesBrowseFilter.yoga:
-        return 'Yoga';
-      case CoachesBrowseFilter.boxing:
-        return 'Boxing';
-      case CoachesBrowseFilter.nutrition:
-        return 'Nutrition';
-      case CoachesBrowseFilter.crossfit:
-        return 'CrossFit';
-      case CoachesBrowseFilter.calisthenics:
-        return 'Calisthenics';
     }
   }
 }

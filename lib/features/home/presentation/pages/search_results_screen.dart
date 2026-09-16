@@ -1,11 +1,11 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/home/domain/mock_home_data.dart';
+import 'package:fitlink_user/core/widgets/async_state_views.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
-import 'package:fitlink_user/features/home/presentation/cubit/search_state.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/coach_result_card.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/home_shared_widgets.dart';
+import 'package:fitlink_user/features/home/presentation/widgets/specialization_picker_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,12 +23,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final cubit = context.read<SearchCubit>();
-      if (!cubit.state.isSearching) {
-        cubit
-          ..setQuery('')
-          ..addFilter('Strength Training')
-          ..addFilter('Online')
-          ..submitSearch();
+      if (!cubit.state.isSearching && cubit.state.results.isEmpty) {
+        cubit.submitSearch();
       }
     });
   }
@@ -40,15 +36,17 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
       body: SafeArea(
         child: BlocBuilder<SearchCubit, SearchState>(
           builder: (context, state) {
-            final results = state.isSearching
-                ? state.results
-                : MockHomeData.searchCoaches(
-                    state.query,
-                    filters: state.activeFilters,
-                  );
-            final count = results.isEmpty ? MockHomeData.coaches.length : results.length;
-            final displayResults =
-                results.isEmpty ? MockHomeData.coaches : results;
+            if (state.isLoading && state.results.isEmpty) {
+              return const AsyncLoadingView();
+            }
+            if (state.errorMessage != null && state.results.isEmpty) {
+              return AsyncErrorView(
+                message: state.errorMessage!,
+                onRetry: () => context.read<SearchCubit>().submitSearch(),
+              );
+            }
+            final results = state.results;
+            final count = results.length;
 
             return CustomScrollView(
               slivers: [
@@ -94,9 +92,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                         ),
                         SizedBox(height: 16.h),
                         FilterChipRow(
-                          filters: state.activeFilters.isEmpty
-                              ? context.read<SearchCubit>().defaultFilters
-                              : state.activeFilters,
+                          filters: state.activeFilters,
                           onRemove: context.read<SearchCubit>().removeFilter,
                         ),
                         SizedBox(height: 20.h),
@@ -104,13 +100,20 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                     ),
                   ),
                 ),
-                SliverPadding(
+                if (results.isEmpty)
+                  const SliverToBoxAdapter(
+                    child: AsyncEmptyView(
+                      message: 'No coaches match this search yet.',
+                    ),
+                  )
+                else
+                  SliverPadding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   sliver: SliverList.separated(
-                    itemCount: displayResults.length,
+                    itemCount: results.length,
                     separatorBuilder: (context, index) => SizedBox(height: 24.h),
                     itemBuilder: (context, index) {
-                      final coach = displayResults[index];
+                      final coach = results[index];
                       return CoachResultCard(
                         coach: coach,
                         onViewProfile: () => context.openCoachProfile(coach.id),
@@ -121,8 +124,11 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 32.h),
-                    child: OutlinedButton(
-                      onPressed: () {},
+                    child: state.meta.hasMore
+                        ? OutlinedButton(
+                      onPressed: state.isLoadingMore
+                          ? null
+                          : () => context.read<SearchCubit>().loadMore(),
                       style: OutlinedButton.styleFrom(
                         minimumSize: Size(double.infinity, 52.h),
                         side: BorderSide(color: AppColors.primary.withValues(alpha: 0.4)),
@@ -132,10 +138,11 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                         ),
                       ),
                       child: Text(
-                        'Load More Results',
+                        state.isLoadingMore ? 'Loading…' : 'Load More Results',
                         style: Styles.textWeight600.copyWith(color: AppColors.primary),
                       ),
-                    ),
+                    )
+                        : const SizedBox.shrink(),
                   ),
                 ),
               ],
@@ -145,6 +152,34 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
       ),
     );
   }
+}
+
+Future<void> _openSpecialtyFilter(BuildContext context) async {
+  final cubit = context.read<SearchCubit>();
+  await cubit.loadSpecializations();
+  if (!context.mounted) return;
+  final specializations = cubit.state.specializations;
+  if (specializations.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Specialties are not available yet. Try again.'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+    return;
+  }
+  final current = cubit.state.activeFilters;
+  final initiallySelected = specializations
+      .where((item) => current.contains(item.name))
+      .map((item) => item.id)
+      .toSet();
+  final selected = await showSpecializationPicker(
+    context: context,
+    specializations: specializations,
+    initiallySelected: initiallySelected,
+  );
+  if (!context.mounted || selected == null) return;
+  cubit.searchBySpecializations(selected);
 }
 
 class _FilterIconButton extends StatelessWidget {
@@ -160,7 +195,7 @@ class _FilterIconButton extends StatelessWidget {
         Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: () {},
+            onTap: () => _openSpecialtyFilter(context),
             borderRadius: BorderRadius.circular(12.r),
             child: Container(
               width: 44.w,

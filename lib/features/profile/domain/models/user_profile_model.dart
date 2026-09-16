@@ -1,3 +1,5 @@
+import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
+
 class UserProfileModel {
   const UserProfileModel({
     required this.fullName,
@@ -30,6 +32,64 @@ class UserProfileModel {
   final bool hasActiveSubscription;
   final bool hasUnreadNotifications;
   final String? avatarAsset;
+
+  UserProfileModel copyWith({
+    String? fullName,
+    String? bio,
+    String? email,
+    String? phone,
+    String? location,
+    String? language,
+    List<ProfileBadge>? badges,
+    int? activePlans,
+    int? workoutsDone,
+    int? trainingHours,
+    double? walletBalance,
+    bool? hasActiveSubscription,
+    bool? hasUnreadNotifications,
+    String? avatarAsset,
+  }) {
+    return UserProfileModel(
+      fullName: fullName ?? this.fullName,
+      bio: bio ?? this.bio,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      location: location ?? this.location,
+      language: language ?? this.language,
+      badges: badges ?? this.badges,
+      activePlans: activePlans ?? this.activePlans,
+      workoutsDone: workoutsDone ?? this.workoutsDone,
+      trainingHours: trainingHours ?? this.trainingHours,
+      walletBalance: walletBalance ?? this.walletBalance,
+      hasActiveSubscription: hasActiveSubscription ?? this.hasActiveSubscription,
+      hasUnreadNotifications:
+          hasUnreadNotifications ?? this.hasUnreadNotifications,
+      avatarAsset: avatarAsset ?? this.avatarAsset,
+    );
+  }
+
+  factory UserProfileModel.fromUser(UserEntity user) {
+    return UserProfileModel(
+      fullName: user.name,
+      bio: user.goal ?? '',
+      email: user.email ?? '',
+      phone: user.phone,
+      location: '',
+      language: 'English',
+      badges: [
+        ProfileBadge(
+          label: user.goal ?? 'Member',
+          kind: ProfileBadgeKind.primary,
+        ),
+      ],
+      activePlans: 0,
+      workoutsDone: 0,
+      trainingHours: 0,
+      walletBalance: 0,
+      hasActiveSubscription: false,
+      hasUnreadNotifications: false,
+    );
+  }
 }
 
 enum ProfileBadgeKind { primary, tertiary }

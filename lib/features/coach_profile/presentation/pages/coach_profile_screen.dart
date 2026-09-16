@@ -1,12 +1,16 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/app_image.dart';
+import 'package:fitlink_user/core/widgets/async_state_views.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
-import 'package:fitlink_user/features/coach_profile/domain/mock_coach_profile_data.dart';
 import 'package:fitlink_user/features/coach_profile/domain/models/coach_profile_model.dart';
 import 'package:fitlink_user/features/coach_profile/domain/models/verification_status.dart';
+import 'package:fitlink_user/features/coach_profile/presentation/cubit/coach_detail_cubit.dart';
 import 'package:fitlink_user/features/coach_profile/presentation/widgets/coach_profile_widgets.dart';
+import 'package:fitlink_user/features/plans/data/models/plan_models.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CoachProfileScreen extends StatelessWidget {
@@ -16,77 +20,153 @@ class CoachProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final profile = MockCoachProfileData.getById(coachId);
-
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: Stack(
-        children: [
-          CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(child: _ProfileHero(profile: profile)),
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 120.h),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate([
-                    CoachProfileStatsRow(
-                      rating: profile.rating,
-                      clientCount: profile.clientCount,
-                      experienceYears: profile.experienceYears,
-                      reviewCount: profile.reviewCount,
-                    ),
-                    SizedBox(height: 24.h),
-                    CoachProfileSection(
-                      title: 'About',
-                      child: Text(profile.bio, style: Styles.bodyMd.copyWith(height: 1.6)),
-                    ),
-                    SizedBox(height: 28.h),
-                    CoachProfileSection(
-                      title: 'Specializations',
-                      child: CoachSpecializationChips(items: profile.specializations),
-                    ),
-                    SizedBox(height: 28.h),
-                    CoachProfileSection(
-                      title: 'Experience',
-                      child: _ExperienceCard(profile: profile),
-                    ),
-                    SizedBox(height: 28.h),
-                    CoachProfileSection(
-                      title: 'Certifications',
-                      child: CoachCertificationsList(certifications: profile.certifications),
-                    ),
-                    SizedBox(height: 28.h),
-                    CoachProfileSection(
-                      title: 'Languages',
-                      child: CoachLanguageChips(languages: profile.languages),
-                    ),
-                    SizedBox(height: 28.h),
-                    CoachProfileSection(
-                      title: 'Pricing',
-                      child: CoachMonthlyPriceCard(
-                        monthlyPrice: profile.monthlyPrice,
-                        hourlyPrice: profile.hourlyPrice,
-                      ),
-                    ),
-                    SizedBox(height: 28.h),
-                    CoachProfileSection(
-                      title: 'Transformations',
-                      child: CoachTransformationGallery(transformations: profile.transformations),
-                    ),
-                    SizedBox(height: 28.h),
-                    CoachProfileSection(
-                      title: 'Availability',
-                      child: CoachAvailabilityGrid(slots: profile.availability),
-                    ),
-                  ]),
+    return BlocConsumer<CoachDetailCubit, CoachDetailState>(
+      listener: (context, state) {
+        state.whenOrNull(
+          success: (profile, raw, plans, isSubmitting, actionMessage) {
+            if (actionMessage != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(actionMessage),
+                  behavior: SnackBarBehavior.floating,
                 ),
-              ),
-            ],
+              );
+            }
+          },
+        );
+      },
+      builder: (context, state) {
+        return state.when(
+          initial: () => const Scaffold(body: AsyncLoadingView()),
+          loading: () => const Scaffold(body: AsyncLoadingView()),
+          failure: (message) => Scaffold(
+            body: AsyncErrorView(
+              message: message,
+              onRetry: () => context.read<CoachDetailCubit>().load(coachId),
+            ),
           ),
-          _ProfileTopBar(),
-          _ProfileBottomBar(profile: profile),
-        ],
-      ),
+          success: (profile, raw, plans, isSubmitting, actionMessage) {
+            return Scaffold(
+              backgroundColor: AppColors.background,
+              body: Stack(
+                children: [
+                  CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(child: _ProfileHero(profile: profile)),
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 120.h),
+                        sliver: SliverList(
+                          delegate: SliverChildListDelegate([
+                            CoachProfileStatsRow(
+                              rating: profile.rating,
+                              clientCount: profile.clientCount,
+                              experienceYears: profile.experienceYears,
+                              reviewCount: profile.reviewCount,
+                            ),
+                            SizedBox(height: 24.h),
+                            CoachProfileSection(
+                              title: 'About',
+                              child: Text(
+                                profile.bio,
+                                style: Styles.bodyMd.copyWith(height: 1.6),
+                              ),
+                            ),
+                            SizedBox(height: 28.h),
+                            CoachProfileSection(
+                              title: 'Specializations',
+                              child: CoachSpecializationChips(
+                                items: profile.specializations,
+                              ),
+                            ),
+                            SizedBox(height: 28.h),
+                            CoachProfileSection(
+                              title: 'Experience',
+                              child: _ExperienceCard(profile: profile),
+                            ),
+                            SizedBox(height: 28.h),
+                            CoachProfileSection(
+                              title: 'Certifications',
+                              child: CoachCertificationsList(
+                                certifications: profile.certifications,
+                              ),
+                            ),
+                            SizedBox(height: 28.h),
+                            CoachProfileSection(
+                              title: 'Plans',
+                              child: plans.isEmpty
+                                  ? Text(
+                                      'This coach has no public plans yet.',
+                                      style: Styles.bodyMd,
+                                    )
+                                  : Column(
+                                      children: plans
+                                          .map(
+                                            (plan) => ListTile(
+                                              contentPadding: EdgeInsets.zero,
+                                              title: Text(plan.title),
+                                              subtitle: Text(
+                                                '\$${(plan.price ?? 0).toStringAsFixed(0)} · ${plan.durationDays ?? 0} days',
+                                              ),
+                                              trailing: TextButton(
+                                                onPressed: isSubmitting
+                                                    ? null
+                                                    : () => context
+                                                        .read<CoachDetailCubit>()
+                                                        .requestPlan(plan.id),
+                                                child: Text(
+                                                  plan.requestStatus == 'pending'
+                                                      ? 'Pending'
+                                                      : 'Request',
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                          .toList(),
+                                    ),
+                            ),
+                            SizedBox(height: 28.h),
+                            CoachProfileSection(
+                              title: 'Rate this coach',
+                              child: _RateCoachSection(
+                                savedRating: raw.userRating?.rating,
+                                isSubmitting: isSubmitting,
+                              ),
+                            ),
+                            SizedBox(height: 28.h),
+                            CoachProfileSection(
+                              title: 'Pricing',
+                              child: CoachMonthlyPriceCard(
+                                monthlyPrice: profile.monthlyPrice,
+                                hourlyPrice: profile.hourlyPrice,
+                              ),
+                            ),
+                            SizedBox(height: 28.h),
+                            CoachProfileSection(
+                              title: 'Transformations',
+                              child: CoachTransformationGallery(
+                                transformations: profile.transformations,
+                              ),
+                            ),
+                            SizedBox(height: 28.h),
+                            CoachProfileSection(
+                              title: 'Availability',
+                              child: CoachAvailabilityGrid(
+                                slots: profile.availability,
+                              ),
+                            ),
+                          ]),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const _ProfileTopBar(),
+                  _ProfileBottomBar(profile: profile, plans: plans),
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }
@@ -170,7 +250,7 @@ class _CoverImage extends StatelessWidget {
       height: 200.h,
       width: double.infinity,
       child: coverImageUrl != null
-          ? Image.asset(coverImageUrl!, fit: BoxFit.cover)
+          ? AppImage(coverImageUrl!, fit: BoxFit.cover)
           : DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -222,7 +302,7 @@ class _ProfileAvatar extends StatelessWidget {
           ),
           child: ClipOval(
             child: imageUrl != null
-                ? Image.asset(imageUrl!, fit: BoxFit.cover)
+                ? AppImage(imageUrl!, fit: BoxFit.cover)
                 : ColoredBox(
                     color: AppColors.surfaceContainerHigh,
                     child: Icon(
@@ -248,6 +328,80 @@ class _ProfileAvatar extends StatelessWidget {
               child: Icon(Icons.verified_rounded, color: AppColors.onPrimaryContainer, size: 18.sp),
             ),
           ),
+      ],
+    );
+  }
+}
+
+class _RateCoachSection extends StatefulWidget {
+  const _RateCoachSection({
+    required this.savedRating,
+    required this.isSubmitting,
+  });
+
+  final int? savedRating;
+  final bool isSubmitting;
+
+  @override
+  State<_RateCoachSection> createState() => _RateCoachSectionState();
+}
+
+class _RateCoachSectionState extends State<_RateCoachSection> {
+  int? _selectedRating;
+  bool _hasChosen = false;
+
+  @override
+  void didUpdateWidget(covariant _RateCoachSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.savedRating != oldWidget.savedRating) {
+      _hasChosen = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = _selectedRating ?? widget.savedRating ?? 0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: List.generate(5, (index) {
+            final value = index + 1;
+            return IconButton(
+              onPressed: widget.isSubmitting
+                  ? null
+                  : () => setState(() {
+                      _selectedRating = value;
+                      _hasChosen = true;
+                    }),
+              icon: Icon(
+                value <= selected
+                    ? Icons.star_rounded
+                    : Icons.star_border_rounded,
+                color: AppColors.tertiaryContainer,
+              ),
+            );
+          }),
+        ),
+        SizedBox(height: 8.h),
+        if (!_hasChosen)
+          Text(
+            'Tap the stars to choose a rating. The submit button will appear after you select one.',
+            style: Styles.bodyMd,
+          )
+        else ...[
+          SizedBox(height: 4.h),
+          PrimaryButton(
+            label: widget.isSubmitting ? 'Submitting…' : 'Submit rating',
+            enabled: !widget.isSubmitting,
+            onPressed: () {
+              final rating = _selectedRating;
+              if (rating == null) return;
+              context.read<CoachDetailCubit>().rate(rating: rating);
+            },
+          ),
+        ],
       ],
     );
   }
@@ -319,11 +473,25 @@ class _ProfileTopBar extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Favorites are not available in this API version.'),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  },
                   icon: Icon(Icons.favorite_border_rounded, color: AppColors.primary, size: 22.sp),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Sharing is not available yet.'),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  },
                   icon: Icon(Icons.ios_share_rounded, color: AppColors.primary, size: 22.sp),
                 ),
               ],
@@ -336,9 +504,10 @@ class _ProfileTopBar extends StatelessWidget {
 }
 
 class _ProfileBottomBar extends StatelessWidget {
-  const _ProfileBottomBar({required this.profile});
+  const _ProfileBottomBar({required this.profile, required this.plans});
 
   final CoachProfileModel profile;
+  final List<TrainingPlanModel> plans;
 
   @override
   Widget build(BuildContext context) {
@@ -377,8 +546,19 @@ class _ProfileBottomBar extends StatelessWidget {
               SizedBox(width: 16.w),
               Expanded(
                 child: PrimaryButton(
-                  label: 'Book Session',
-                  onPressed: () {},
+                  label: 'Request plan',
+                  onPressed: () {
+                    if (plans.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('This coach has no plans to request yet.'),
+                          behavior: SnackBarBehavior.floating,
+                        ),
+                      );
+                      return;
+                    }
+                    context.read<CoachDetailCubit>().requestPlan(plans.first.id);
+                  },
                   icon: Icons.calendar_month_rounded,
                 ),
               ),

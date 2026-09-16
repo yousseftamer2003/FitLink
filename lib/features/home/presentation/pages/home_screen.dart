@@ -2,15 +2,18 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/home/domain/mock_home_data.dart';
+import 'package:fitlink_user/core/widgets/async_state_views.dart';
+import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
+import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/home/presentation/constants/home_assets.dart';
+import 'package:fitlink_user/features/home/presentation/cubit/home_cubit.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/category_grid.dart';
-import 'package:fitlink_user/features/home/presentation/widgets/compact_offer_banner.dart';
-import 'package:fitlink_user/features/home/presentation/widgets/create_post_cta_card.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/featured_coach_card.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/home_search_bar.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/home_shared_widgets.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/promo_banner_card.dart';
+import 'package:fitlink_user/features/home/presentation/widgets/specialization_picker_sheet.dart';
+import 'package:fitlink_user/features/home/presentation/widgets/specialization_visuals.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/top_rated_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,92 +29,209 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final featured = MockHomeData.featuredCoaches;
-    final topRated = MockHomeData.topRatedCoaches;
-
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: _HomeHeader(userName: MockHomeData.userName),
-            ),
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  HomeSearchBar(onTap: () => _openSearch(context)),
-                  SizedBox(height: 16.h),
-                  const CompactOfferBanner(),
-                  SizedBox(height: 24.h),
-                  const PromoBannerCard(),
-                  SizedBox(height: 24.h),
-                  const MarketplaceStatsStrip(),
-                  SizedBox(height: 24.h),
-                  const CreatePostCtaCard(),
-                  SizedBox(height: 32.h),
-                  SectionHeader(
-                    title: 'Browse by Specialty',
-                    actionLabel: 'See All',
-                    onAction: () => _openSearch(context),
-                  ),
-                  SizedBox(height: 16.h),
-                  CategoryGrid(
-                    categories: MockHomeData.categories,
-                    onCategoryTap: (category) =>
-                        _onCategoryTap(context, category),
-                  ),
-                  SizedBox(height: 32.h),
-                  SectionHeader(
-                    title: 'Featured Coaches',
-                    actionLabel: 'See All',
-                    onAction: () => _openSearchResults(context),
-                  ),
-                  SizedBox(height: 16.h),
-                  SizedBox(
-                    height: 380.h,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: featured.length,
-                      separatorBuilder: (context, index) =>
-                          SizedBox(width: 12.w),
-                      itemBuilder: (context, index) {
-                        final coach = featured[index];
-                        return FeaturedCoachCard(
-                          coach: coach,
-                          onTap: () => context.openCoachProfile(coach.id),
-                          onBook: () => context.openCoachProfile(coach.id),
-                        );
-                      },
-                    ),
-                  ),
-                  SizedBox(height: 32.h),
-                  SectionHeader(
-                    title: 'Top Rated This Week',
-                    actionLabel: 'See All',
-                    onAction: () => _openSearchResults(context),
-                  ),
-                  SizedBox(height: 8.h),
-                  TopRatedSection(
-                    coaches: topRated,
-                    onCoachTap: (coach) => context.openCoachProfile(coach.id),
-                    onViewAll: () => _openSearchResults(context),
-                  ),
-                  SizedBox(height: 16.h),
-                ]),
+        child: BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) {
+            return state.when(
+              initial: () => const AsyncLoadingView(),
+              loading: () => const AsyncLoadingView(),
+              failure: (message) => AsyncErrorView(
+                message: message,
+                onRetry: () => context.read<HomeCubit>().load(),
               ),
-            ),
-          ],
+              success: (
+                userName,
+                photoUrl,
+                goal,
+                activeCoachesCount,
+                activePlansCount,
+                coaches,
+                today,
+              ) {
+                final featured = coaches.take(6).toList();
+                final topRated = coaches.where((c) => c.isTopRated).toList();
+                return RefreshIndicator(
+                  onRefresh: () => context.read<HomeCubit>().load(),
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: _HomeHeader(userName: userName),
+                      ),
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+                        sliver: SliverList(
+                          delegate: SliverChildListDelegate([
+                            HomeSearchBar(onTap: () => _openSearch(context)),
+                            SizedBox(height: 16.h),
+                            if (today != null) ...[
+                              _TodayPlanCard(
+                                title: today.plan?.title ?? 'Today’s plan',
+                                dayNumber: today.dayNumber,
+                                meals: today.meals.length,
+                                exercises: today.exercises.length,
+                                onTap: () => context.pushNamed(Routes.userPlans),
+                              ),
+                              SizedBox(height: 24.h),
+                            ],
+                            const PromoBannerCard(),
+                            SizedBox(height: 24.h),
+                            MarketplaceStatsStrip(
+                              coachesCount: activeCoachesCount,
+                              plansCount: activePlansCount,
+                            ),
+                            SizedBox(height: 32.h),
+                            SectionHeader(
+                              title: 'Browse by Specialty',
+                              actionLabel: 'See All',
+                              onAction: () => _openSpecialtyPicker(context),
+                            ),
+                            SizedBox(height: 16.h),
+                            BlocBuilder<AuthCubit, AuthState>(
+                              builder: (context, authState) {
+                                final specializations =
+                                    context.read<AuthCubit>().specializations;
+                                final loading = authState.maybeWhen(
+                                  specializationsLoading: () => true,
+                                  orElse: () => false,
+                                );
+                                if (loading && specializations.isEmpty) {
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 24.h,
+                                    ),
+                                    child: const Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
+                                  );
+                                }
+                                if (specializations.isEmpty) {
+                                  return TextButton(
+                                    onPressed: () => context
+                                        .read<AuthCubit>()
+                                        .loadSpecializations(),
+                                    child: Text(
+                                      'Could not load specialties. Tap to retry.',
+                                      style: Styles.bodyMd.copyWith(
+                                        color: AppColors.primary,
+                                      ),
+                                    ),
+                                  );
+                                }
+                                return CategoryGrid(
+                                  categories: [
+                                    for (var i = 0;
+                                        i < specializations.length;
+                                        i++)
+                                      SpecializationVisuals.toCategory(
+                                        specializations[i],
+                                        index: i,
+                                      ),
+                                  ],
+                                  onCategoryTap: (category) =>
+                                      _onCategoryTap(context, category),
+                                );
+                              },
+                            ),
+                            SizedBox(height: 32.h),
+                            SectionHeader(
+                              title: 'Featured Coaches',
+                              actionLabel: 'See All',
+                              onAction: () => _openSearchResults(context),
+                            ),
+                            SizedBox(height: 16.h),
+                            if (featured.isEmpty)
+                              const AsyncEmptyView(
+                                message: 'No coaches are listed yet.',
+                              )
+                            else
+                              SizedBox(
+                                height: 380.h,
+                                child: ListView.separated(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: featured.length,
+                                  separatorBuilder: (context, index) =>
+                                      SizedBox(width: 12.w),
+                                  itemBuilder: (context, index) {
+                                    final coach = featured[index];
+                                    return FeaturedCoachCard(
+                                      coach: coach,
+                                      onTap: () =>
+                                          context.openCoachProfile(coach.id),
+                                      onBook: () =>
+                                          context.openCoachProfile(coach.id),
+                                    );
+                                  },
+                                ),
+                              ),
+                            SizedBox(height: 32.h),
+                            SectionHeader(
+                              title: 'Top Rated This Week',
+                              actionLabel: 'See All',
+                              onAction: () => _openSearchResults(context),
+                            ),
+                            SizedBox(height: 8.h),
+                            TopRatedSection(
+                              coaches: topRated.isEmpty ? featured : topRated,
+                              onCoachTap: (coach) =>
+                                  context.openCoachProfile(coach.id),
+                              onViewAll: () => _openSearchResults(context),
+                            ),
+                            SizedBox(height: 16.h),
+                          ]),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
         ),
       ),
     );
   }
 
   void _onCategoryTap(BuildContext context, FitnessCategory category) {
-    final cubit = context.read<SearchCubit>();
-    cubit.searchByCategory(category.name);
-    Navigator.of(context).pushNamed(Routes.searchResults);
+    final specializations = context.read<AuthCubit>().specializations;
+    final match = specializations.where(
+      (item) => item.id.toString() == category.id || item.name == category.name,
+    );
+    if (match.isEmpty) return;
+    _applySpecialties(context, [match.first]);
+  }
+
+  Future<void> _openSpecialtyPicker(BuildContext context) async {
+    final specializations = context.read<AuthCubit>().specializations;
+    if (specializations.isEmpty) {
+      await context.read<AuthCubit>().loadSpecializations();
+      if (!context.mounted) return;
+    }
+    final latest = context.read<AuthCubit>().specializations;
+    if (latest.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Specialties are not available yet. Try again.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+    final selected = await showSpecializationPicker(
+      context: context,
+      specializations: latest,
+    );
+    if (!context.mounted || selected == null || selected.isEmpty) return;
+    _applySpecialties(context, selected);
+  }
+
+  void _applySpecialties(
+    BuildContext context,
+    List<SpecializationEntity> selected,
+  ) {
+    context.read<SearchCubit>().searchBySpecializations(selected);
+    Navigator.of(context).pushNamed(Routes.searchResults, arguments: selected);
   }
 
   void _openSearch(BuildContext context) {
@@ -120,6 +240,61 @@ class HomeScreen extends StatelessWidget {
 
   void _openSearchResults(BuildContext context) {
     Navigator.of(context).pushNamed(Routes.searchResults);
+  }
+}
+
+class _TodayPlanCard extends StatelessWidget {
+  const _TodayPlanCard({
+    required this.title,
+    required this.dayNumber,
+    required this.meals,
+    required this.exercises,
+    required this.onTap,
+  });
+
+  final String title;
+  final int dayNumber;
+  final int meals;
+  final int exercises;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16.r),
+        child: Ink(
+          padding: EdgeInsets.all(16.w),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Today · Day $dayNumber', style: Styles.labelSm),
+                    SizedBox(height: 4.h),
+                    Text(title, style: Styles.titleLg),
+                    SizedBox(height: 4.h),
+                    Text(
+                      '$meals meals · $exercises exercises',
+                      style: Styles.bodyMd,
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: AppColors.primary),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

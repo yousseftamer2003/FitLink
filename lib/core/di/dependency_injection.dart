@@ -7,6 +7,23 @@ import 'package:fitlink_user/features/auth/data/repositories/auth_repo_impl.dart
 import 'package:fitlink_user/features/auth/data/services/auth_services.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:fitlink_user/features/coach_profile/presentation/cubit/coach_detail_cubit.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
+import 'package:fitlink_user/features/home/presentation/cubit/coaches_cubit.dart';
+import 'package:fitlink_user/features/home/presentation/cubit/home_cubit.dart';
+import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
+import 'package:fitlink_user/features/marketplace/data/repositories/marketplace_repo_impl.dart';
+import 'package:fitlink_user/features/marketplace/data/services/marketplace_services.dart';
+import 'package:fitlink_user/features/marketplace/domain/repositories/marketplace_repository.dart';
+import 'package:fitlink_user/features/plans/data/repositories/coach_plans_repo_impl.dart';
+import 'package:fitlink_user/features/plans/data/repositories/user_plans_repo_impl.dart';
+import 'package:fitlink_user/features/plans/data/services/plans_services.dart';
+import 'package:fitlink_user/features/plans/domain/repositories/plans_repository.dart';
+import 'package:fitlink_user/features/plans/presentation/cubit/user_plans_cubit.dart';
+import 'package:fitlink_user/features/profile/data/repositories/profile_repo_impl.dart';
+import 'package:fitlink_user/features/profile/data/services/profile_services.dart';
+import 'package:fitlink_user/features/profile/domain/repositories/profile_repository.dart';
+import 'package:fitlink_user/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -26,11 +43,70 @@ Future<void> setupGetIt() async {
     ),
   );
 
-
   getIt.registerLazySingleton<AuthServices>(() => AuthServices(getIt<Dio>()));
   getIt.registerLazySingleton<AuthRepository>(
     () => AuthRepoImpl(authServices: getIt<AuthServices>()),
   );
+  getIt.registerFactory<AuthCubit>(
+    () => AuthCubit(authRepository: getIt<AuthRepository>()),
+  );
 
-  getIt.registerFactory<AuthCubit>(() => AuthCubit(authRepository: getIt<AuthRepository>()));
+  getIt.registerLazySingleton<MarketplaceServices>(
+    () => MarketplaceServices(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<MarketplaceRepository>(
+    () => MarketplaceRepoImpl(
+      marketplaceServices: getIt<MarketplaceServices>(),
+    ),
+  );
+  getIt.registerFactory<HomeCubit>(
+    () => HomeCubit(marketplaceRepository: getIt<MarketplaceRepository>()),
+  );
+  getIt.registerFactory<SearchCubit>(
+    () => SearchCubit(
+      marketplaceRepository: getIt<MarketplaceRepository>(),
+      authRepository: getIt<AuthRepository>(),
+    ),
+  );
+  getIt.registerFactory<CoachesCubit>(
+    () => CoachesCubit(marketplaceRepository: getIt<MarketplaceRepository>()),
+  );
+
+  getIt.registerLazySingleton<UserPlansServices>(
+    () => UserPlansServices(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<CoachPlansServices>(
+    () => CoachPlansServices(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<UserPlansRepository>(
+    () => UserPlansRepoImpl(userPlansServices: getIt<UserPlansServices>()),
+  );
+  getIt.registerLazySingleton<CoachPlansRepository>(
+    () => CoachPlansRepoImpl(coachPlansServices: getIt<CoachPlansServices>()),
+  );
+  getIt.registerFactory<UserPlansCubit>(
+    () => UserPlansCubit(userPlansRepository: getIt<UserPlansRepository>()),
+  );
+  getIt.registerFactory<CoachDetailCubit>(
+    () => CoachDetailCubit(
+      marketplaceRepository: getIt<MarketplaceRepository>(),
+      userPlansRepository: getIt<UserPlansRepository>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ProfileServices>(
+    () => ProfileServices(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepoImpl(profileServices: getIt<ProfileServices>()),
+  );
+  getIt.registerFactory<ProfileCubit>(
+    () => ProfileCubit(profileRepository: getIt<ProfileRepository>()),
+  );
+  getIt.registerFactory<CoachWorkspaceCubit>(
+    () => CoachWorkspaceCubit(
+      coachPlansRepository: getIt<CoachPlansRepository>(),
+      profileRepository: getIt<ProfileRepository>(),
+    ),
+  );
 }

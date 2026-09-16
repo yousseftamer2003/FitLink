@@ -28,7 +28,7 @@ class _CoachMainShellState extends State<CoachMainShell> {
       providers: [
         BlocProvider(create: (_) => getIt<AuthCubit>()),
         BlocProvider(create: (_) => NotificationsCubit()),
-        BlocProvider(create: (_) => CoachWorkspaceCubit()),
+        BlocProvider(create: (_) => getIt<CoachWorkspaceCubit>()..load()),
       ],
       child: BlocBuilder<CoachWorkspaceCubit, CoachWorkspaceState>(
         builder: (context, state) {

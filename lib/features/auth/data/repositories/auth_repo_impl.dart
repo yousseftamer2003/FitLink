@@ -1,10 +1,10 @@
-import 'package:dio/dio.dart';
 import 'package:fitlink_user/core/apis/api_error_model.dart';
 import 'package:fitlink_user/core/apis/api_result.dart';
 import 'package:fitlink_user/core/constants/strings.dart';
 import 'package:fitlink_user/core/helpers/local_storage_helper.dart';
 import 'package:fitlink_user/core/networking/safe_api_call.dart';
 import 'package:fitlink_user/features/auth/data/models/login_request_body_model.dart';
+import 'package:fitlink_user/features/auth/data/models/register_coach_form_mapper.dart';
 import 'package:fitlink_user/features/auth/data/models/register_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/specialization_model.dart';
 import 'package:fitlink_user/features/auth/data/models/user_model.dart';
@@ -122,34 +122,25 @@ class AuthRepoImpl implements AuthRepository {
     required String certificateImagePath,
   }) async {
     final result = await safeApiCall(() async {
-      final formMap = <String, dynamic>{
-        'full_name': name,
-        'monthly_price': monthlySubscription,
-        'phone_number': phone,
-        'password': password,
-        'password_confirmation': confirmPassword,
-        if (email != null && email.isNotEmpty) 'email': email,
-        'gender': ?gender,
-        'date_of_birth': birthDate,
-        if (bio != null && bio.isNotEmpty) 'bio': bio,
-        'years_of_experience': ?yearsOfExperience,
-        'hourly_price': ?hourlyPrice,
-        if (availableOnline != null)
-          'available_online': availableOnline ? 1 : 0,
-        if (availableInPerson != null)
-          'available_in_person': availableInPerson ? 1 : 0,
-        'certificates[0][title]': certificateTitle,
-        if (certificateIssuer != null && certificateIssuer.isNotEmpty)
-          'certificates[0][issuer]': certificateIssuer,
-        'certificates[0][image]': await MultipartFile.fromFile(
-          certificateImagePath,
-          filename: certificateImagePath.split(RegExp(r'[/\\]')).last,
-        ),
-      };
-      for (var i = 0; i < specializationIds.length; i++) {
-        formMap['specialization_ids[$i]'] = specializationIds[i];
-      }
-      final formData = FormData.fromMap(formMap);
+      final formData = await RegisterCoachFormMapper.toFormData(
+        name: name,
+        phone: phone,
+        password: password,
+        confirmPassword: confirmPassword,
+        specializationIds: specializationIds,
+        monthlySubscription: monthlySubscription ?? 0,
+        certificateTitle: certificateTitle,
+        certificateImagePath: certificateImagePath,
+        email: email,
+        gender: gender,
+        birthDate: birthDate,
+        bio: bio,
+        yearsOfExperience: yearsOfExperience,
+        hourlyPrice: hourlyPrice,
+        availableOnline: availableOnline,
+        availableInPerson: availableInPerson,
+        certificateIssuer: certificateIssuer,
+      );
       return _authServices.registerCoach(formData);
     });
 
@@ -161,12 +152,14 @@ class AuthRepoImpl implements AuthRepository {
 
   ApiResult<UserEntity> _userFromMap(Map<String, dynamic> data) {
     final userJson = data['user'];
-    if (userJson is! Map<String, dynamic>) {
+    if (userJson is! Map) {
       return ApiResult.failure(
         ApiErrorModel(message: ApiErrorConstants.defaultError),
       );
     }
-    return ApiResult.success(UserModel.fromJson(userJson));
+    return ApiResult.success(
+      UserModel.fromJson(Map<String, dynamic>.from(userJson)),
+    );
   }
 
   @override

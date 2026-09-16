@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CoachWorkspaceState {
 
- CoachWorkspaceProfile get profile; List<CoachPlan> get plans; List<CoachPlanRequest> get requests; List<CoachClient> get clients; CoachPlanFilter get planFilter; CoachRequestFilter get requestFilter; String get clientQuery; bool get isRefreshing;
+ CoachWorkspaceProfile get profile; List<CoachPlan> get plans; List<CoachPlanRequest> get requests; List<CoachClient> get clients; CoachPlanFilter get planFilter; CoachRequestFilter get requestFilter; String get clientQuery; bool get isRefreshing; bool get isLoading; bool get accountDeleted; String? get errorMessage;
 /// Create a copy of CoachWorkspaceState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $CoachWorkspaceStateCopyWith<CoachWorkspaceState> get copyWith => _$CoachWorkspa
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachWorkspaceState&&(identical(other.profile, profile) || other.profile == profile)&&const DeepCollectionEquality().equals(other.plans, plans)&&const DeepCollectionEquality().equals(other.requests, requests)&&const DeepCollectionEquality().equals(other.clients, clients)&&(identical(other.planFilter, planFilter) || other.planFilter == planFilter)&&(identical(other.requestFilter, requestFilter) || other.requestFilter == requestFilter)&&(identical(other.clientQuery, clientQuery) || other.clientQuery == clientQuery)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachWorkspaceState&&(identical(other.profile, profile) || other.profile == profile)&&const DeepCollectionEquality().equals(other.plans, plans)&&const DeepCollectionEquality().equals(other.requests, requests)&&const DeepCollectionEquality().equals(other.clients, clients)&&(identical(other.planFilter, planFilter) || other.planFilter == planFilter)&&(identical(other.requestFilter, requestFilter) || other.requestFilter == requestFilter)&&(identical(other.clientQuery, clientQuery) || other.clientQuery == clientQuery)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.accountDeleted, accountDeleted) || other.accountDeleted == accountDeleted)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,profile,const DeepCollectionEquality().hash(plans),const DeepCollectionEquality().hash(requests),const DeepCollectionEquality().hash(clients),planFilter,requestFilter,clientQuery,isRefreshing);
+int get hashCode => Object.hash(runtimeType,profile,const DeepCollectionEquality().hash(plans),const DeepCollectionEquality().hash(requests),const DeepCollectionEquality().hash(clients),planFilter,requestFilter,clientQuery,isRefreshing,isLoading,accountDeleted,errorMessage);
 
 @override
 String toString() {
-  return 'CoachWorkspaceState(profile: $profile, plans: $plans, requests: $requests, clients: $clients, planFilter: $planFilter, requestFilter: $requestFilter, clientQuery: $clientQuery, isRefreshing: $isRefreshing)';
+  return 'CoachWorkspaceState(profile: $profile, plans: $plans, requests: $requests, clients: $clients, planFilter: $planFilter, requestFilter: $requestFilter, clientQuery: $clientQuery, isRefreshing: $isRefreshing, isLoading: $isLoading, accountDeleted: $accountDeleted, errorMessage: $errorMessage)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $CoachWorkspaceStateCopyWith<$Res>  {
   factory $CoachWorkspaceStateCopyWith(CoachWorkspaceState value, $Res Function(CoachWorkspaceState) _then) = _$CoachWorkspaceStateCopyWithImpl;
 @useResult
 $Res call({
- CoachWorkspaceProfile profile, List<CoachPlan> plans, List<CoachPlanRequest> requests, List<CoachClient> clients, CoachPlanFilter planFilter, CoachRequestFilter requestFilter, String clientQuery, bool isRefreshing
+ CoachWorkspaceProfile profile, List<CoachPlan> plans, List<CoachPlanRequest> requests, List<CoachClient> clients, CoachPlanFilter planFilter, CoachRequestFilter requestFilter, String clientQuery, bool isRefreshing, bool isLoading, bool accountDeleted, String? errorMessage
 });
 
 
@@ -62,7 +62,7 @@ class _$CoachWorkspaceStateCopyWithImpl<$Res>
 
 /// Create a copy of CoachWorkspaceState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? profile = null,Object? plans = null,Object? requests = null,Object? clients = null,Object? planFilter = null,Object? requestFilter = null,Object? clientQuery = null,Object? isRefreshing = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? profile = null,Object? plans = null,Object? requests = null,Object? clients = null,Object? planFilter = null,Object? requestFilter = null,Object? clientQuery = null,Object? isRefreshing = null,Object? isLoading = null,Object? accountDeleted = null,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 profile: null == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
 as CoachWorkspaceProfile,plans: null == plans ? _self.plans : plans // ignore: cast_nullable_to_non_nullable
@@ -72,7 +72,10 @@ as List<CoachClient>,planFilter: null == planFilter ? _self.planFilter : planFil
 as CoachPlanFilter,requestFilter: null == requestFilter ? _self.requestFilter : requestFilter // ignore: cast_nullable_to_non_nullable
 as CoachRequestFilter,clientQuery: null == clientQuery ? _self.clientQuery : clientQuery // ignore: cast_nullable_to_non_nullable
 as String,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,accountDeleted: null == accountDeleted ? _self.accountDeleted : accountDeleted // ignore: cast_nullable_to_non_nullable
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -157,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CoachWorkspaceProfile profile,  List<CoachPlan> plans,  List<CoachPlanRequest> requests,  List<CoachClient> clients,  CoachPlanFilter planFilter,  CoachRequestFilter requestFilter,  String clientQuery,  bool isRefreshing)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CoachWorkspaceProfile profile,  List<CoachPlan> plans,  List<CoachPlanRequest> requests,  List<CoachClient> clients,  CoachPlanFilter planFilter,  CoachRequestFilter requestFilter,  String clientQuery,  bool isRefreshing,  bool isLoading,  bool accountDeleted,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CoachWorkspaceState() when $default != null:
-return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.planFilter,_that.requestFilter,_that.clientQuery,_that.isRefreshing);case _:
+return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.planFilter,_that.requestFilter,_that.clientQuery,_that.isRefreshing,_that.isLoading,_that.accountDeleted,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -178,10 +181,10 @@ return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.pla
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CoachWorkspaceProfile profile,  List<CoachPlan> plans,  List<CoachPlanRequest> requests,  List<CoachClient> clients,  CoachPlanFilter planFilter,  CoachRequestFilter requestFilter,  String clientQuery,  bool isRefreshing)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CoachWorkspaceProfile profile,  List<CoachPlan> plans,  List<CoachPlanRequest> requests,  List<CoachClient> clients,  CoachPlanFilter planFilter,  CoachRequestFilter requestFilter,  String clientQuery,  bool isRefreshing,  bool isLoading,  bool accountDeleted,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _CoachWorkspaceState():
-return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.planFilter,_that.requestFilter,_that.clientQuery,_that.isRefreshing);case _:
+return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.planFilter,_that.requestFilter,_that.clientQuery,_that.isRefreshing,_that.isLoading,_that.accountDeleted,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +201,10 @@ return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.pla
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CoachWorkspaceProfile profile,  List<CoachPlan> plans,  List<CoachPlanRequest> requests,  List<CoachClient> clients,  CoachPlanFilter planFilter,  CoachRequestFilter requestFilter,  String clientQuery,  bool isRefreshing)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CoachWorkspaceProfile profile,  List<CoachPlan> plans,  List<CoachPlanRequest> requests,  List<CoachClient> clients,  CoachPlanFilter planFilter,  CoachRequestFilter requestFilter,  String clientQuery,  bool isRefreshing,  bool isLoading,  bool accountDeleted,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _CoachWorkspaceState() when $default != null:
-return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.planFilter,_that.requestFilter,_that.clientQuery,_that.isRefreshing);case _:
+return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.planFilter,_that.requestFilter,_that.clientQuery,_that.isRefreshing,_that.isLoading,_that.accountDeleted,_that.errorMessage);case _:
   return null;
 
 }
@@ -213,7 +216,7 @@ return $default(_that.profile,_that.plans,_that.requests,_that.clients,_that.pla
 
 
 class _CoachWorkspaceState extends CoachWorkspaceState {
-  const _CoachWorkspaceState({required this.profile, final  List<CoachPlan> plans = const [], final  List<CoachPlanRequest> requests = const [], final  List<CoachClient> clients = const [], this.planFilter = CoachPlanFilter.all, this.requestFilter = CoachRequestFilter.pending, this.clientQuery = '', this.isRefreshing = false}): _plans = plans,_requests = requests,_clients = clients,super._();
+  const _CoachWorkspaceState({required this.profile, final  List<CoachPlan> plans = const [], final  List<CoachPlanRequest> requests = const [], final  List<CoachClient> clients = const [], this.planFilter = CoachPlanFilter.all, this.requestFilter = CoachRequestFilter.pending, this.clientQuery = '', this.isRefreshing = false, this.isLoading = false, this.accountDeleted = false, this.errorMessage}): _plans = plans,_requests = requests,_clients = clients,super._();
   
 
 @override final  CoachWorkspaceProfile profile;
@@ -242,6 +245,9 @@ class _CoachWorkspaceState extends CoachWorkspaceState {
 @override@JsonKey() final  CoachRequestFilter requestFilter;
 @override@JsonKey() final  String clientQuery;
 @override@JsonKey() final  bool isRefreshing;
+@override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  bool accountDeleted;
+@override final  String? errorMessage;
 
 /// Create a copy of CoachWorkspaceState
 /// with the given fields replaced by the non-null parameter values.
@@ -253,16 +259,16 @@ _$CoachWorkspaceStateCopyWith<_CoachWorkspaceState> get copyWith => __$CoachWork
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachWorkspaceState&&(identical(other.profile, profile) || other.profile == profile)&&const DeepCollectionEquality().equals(other._plans, _plans)&&const DeepCollectionEquality().equals(other._requests, _requests)&&const DeepCollectionEquality().equals(other._clients, _clients)&&(identical(other.planFilter, planFilter) || other.planFilter == planFilter)&&(identical(other.requestFilter, requestFilter) || other.requestFilter == requestFilter)&&(identical(other.clientQuery, clientQuery) || other.clientQuery == clientQuery)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachWorkspaceState&&(identical(other.profile, profile) || other.profile == profile)&&const DeepCollectionEquality().equals(other._plans, _plans)&&const DeepCollectionEquality().equals(other._requests, _requests)&&const DeepCollectionEquality().equals(other._clients, _clients)&&(identical(other.planFilter, planFilter) || other.planFilter == planFilter)&&(identical(other.requestFilter, requestFilter) || other.requestFilter == requestFilter)&&(identical(other.clientQuery, clientQuery) || other.clientQuery == clientQuery)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.accountDeleted, accountDeleted) || other.accountDeleted == accountDeleted)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,profile,const DeepCollectionEquality().hash(_plans),const DeepCollectionEquality().hash(_requests),const DeepCollectionEquality().hash(_clients),planFilter,requestFilter,clientQuery,isRefreshing);
+int get hashCode => Object.hash(runtimeType,profile,const DeepCollectionEquality().hash(_plans),const DeepCollectionEquality().hash(_requests),const DeepCollectionEquality().hash(_clients),planFilter,requestFilter,clientQuery,isRefreshing,isLoading,accountDeleted,errorMessage);
 
 @override
 String toString() {
-  return 'CoachWorkspaceState(profile: $profile, plans: $plans, requests: $requests, clients: $clients, planFilter: $planFilter, requestFilter: $requestFilter, clientQuery: $clientQuery, isRefreshing: $isRefreshing)';
+  return 'CoachWorkspaceState(profile: $profile, plans: $plans, requests: $requests, clients: $clients, planFilter: $planFilter, requestFilter: $requestFilter, clientQuery: $clientQuery, isRefreshing: $isRefreshing, isLoading: $isLoading, accountDeleted: $accountDeleted, errorMessage: $errorMessage)';
 }
 
 
@@ -273,7 +279,7 @@ abstract mixin class _$CoachWorkspaceStateCopyWith<$Res> implements $CoachWorksp
   factory _$CoachWorkspaceStateCopyWith(_CoachWorkspaceState value, $Res Function(_CoachWorkspaceState) _then) = __$CoachWorkspaceStateCopyWithImpl;
 @override @useResult
 $Res call({
- CoachWorkspaceProfile profile, List<CoachPlan> plans, List<CoachPlanRequest> requests, List<CoachClient> clients, CoachPlanFilter planFilter, CoachRequestFilter requestFilter, String clientQuery, bool isRefreshing
+ CoachWorkspaceProfile profile, List<CoachPlan> plans, List<CoachPlanRequest> requests, List<CoachClient> clients, CoachPlanFilter planFilter, CoachRequestFilter requestFilter, String clientQuery, bool isRefreshing, bool isLoading, bool accountDeleted, String? errorMessage
 });
 
 
@@ -290,7 +296,7 @@ class __$CoachWorkspaceStateCopyWithImpl<$Res>
 
 /// Create a copy of CoachWorkspaceState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? profile = null,Object? plans = null,Object? requests = null,Object? clients = null,Object? planFilter = null,Object? requestFilter = null,Object? clientQuery = null,Object? isRefreshing = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? profile = null,Object? plans = null,Object? requests = null,Object? clients = null,Object? planFilter = null,Object? requestFilter = null,Object? clientQuery = null,Object? isRefreshing = null,Object? isLoading = null,Object? accountDeleted = null,Object? errorMessage = freezed,}) {
   return _then(_CoachWorkspaceState(
 profile: null == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
 as CoachWorkspaceProfile,plans: null == plans ? _self._plans : plans // ignore: cast_nullable_to_non_nullable
@@ -300,7 +306,10 @@ as List<CoachClient>,planFilter: null == planFilter ? _self.planFilter : planFil
 as CoachPlanFilter,requestFilter: null == requestFilter ? _self.requestFilter : requestFilter // ignore: cast_nullable_to_non_nullable
 as CoachRequestFilter,clientQuery: null == clientQuery ? _self.clientQuery : clientQuery // ignore: cast_nullable_to_non_nullable
 as String,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,accountDeleted: null == accountDeleted ? _self.accountDeleted : accountDeleted // ignore: cast_nullable_to_non_nullable
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

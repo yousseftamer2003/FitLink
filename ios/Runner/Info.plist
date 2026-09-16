@@ -44,7 +44,11 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>FitLink needs photo access to upload your coaching certificate.</string>
+	<string>FitLink needs photo access to upload profile photos, certificates, and meal images.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>FitLink needs camera access to capture profile photos and certificates.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>FitLink needs microphone access when recording introduction videos.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 </dict>

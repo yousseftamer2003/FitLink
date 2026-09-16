@@ -13,6 +13,8 @@ class UserEntity {
   final int? countryId;
   final int? cityId;
   final String? profilePicture;
+  final String? status;
+  final String? approvalStatus;
 
   UserEntity({
     required this.id,
@@ -29,7 +31,9 @@ class UserEntity {
     this.countryId,
     this.cityId,
     this.profilePicture,
+    this.status,
+    this.approvalStatus,
   });
 }
 
-enum UserRole { user, coach }
+enum UserRole { user, coach, admin }

@@ -1,4 +1,5 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
+import 'package:fitlink_user/core/widgets/app_image.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:fitlink_user/features/profile/domain/models/user_profile_model.dart';
@@ -55,7 +56,7 @@ class ProfileHeroCard extends StatelessWidget {
                   ),
                   child: ClipOval(
                     child: profile.avatarAsset != null
-                        ? Image.asset(
+                        ? AppImage(
                             profile.avatarAsset!,
                             width: 88.w,
                             height: 88.w,

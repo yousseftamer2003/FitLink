@@ -2,11 +2,13 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/async_state_views.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_state.dart';
-import 'package:fitlink_user/features/profile/domain/mock_user_profile_data.dart';
+import 'package:fitlink_user/features/profile/domain/models/user_profile_model.dart';
 import 'package:fitlink_user/features/profile/presentation/constants/profile_assets.dart';
+import 'package:fitlink_user/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:fitlink_user/features/profile/presentation/widgets/profile_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,8 +19,6 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final profile = MockUserProfileData.profile;
-
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         state.whenOrNull(
@@ -36,7 +36,57 @@ class ProfileScreen extends StatelessWidget {
           },
         );
       },
-      child: Scaffold(
+      child: BlocConsumer<ProfileCubit, ProfileState>(
+        listener: (context, state) {
+          state.whenOrNull(
+            deleted: () {
+              context.pushNamedAndRemoveUntil(Routes.onboarding);
+            },
+            failure: (message) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
+              );
+            },
+          );
+        },
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => const Scaffold(body: AsyncLoadingView()),
+            initial: () => const Scaffold(body: AsyncLoadingView()),
+            failure: (message) => Scaffold(
+              body: AsyncErrorView(
+                message: message,
+                onRetry: () => context.read<ProfileCubit>().load(),
+              ),
+            ),
+            orElse: () {
+              final user = state.maybeWhen(
+                success: (user, _) => user,
+                saving: () => null,
+                deleting: () => null,
+                orElse: () => null,
+              );
+              if (user == null) {
+                return const Scaffold(body: AsyncLoadingView());
+              }
+              final profile = UserProfileModel.fromUser(user);
+              return _ProfileBody(profile: profile);
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ProfileBody extends StatelessWidget {
+  const _ProfileBody({required this.profile});
+
+  final UserProfileModel profile;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: CustomScrollView(
@@ -71,40 +121,9 @@ class ProfileScreen extends StatelessWidget {
                         onTap: () => context.pushNamed(Routes.editProfile),
                       ),
                       ProfileMenuTile(
-                        iconPath: ProfileAssets.menuWallet,
-                        label: 'My Wallet',
-                        trailing: Text(
-                          '\$${profile.walletBalance.toStringAsFixed(2)}',
-                          style: Styles.labelLg.copyWith(
-                            color: AppColors.onSurfaceVariant,
-                          ),
-                        ),
-                        onTap: () => _showComingSoon(context, 'My Wallet'),
-                      ),
-                      ProfileMenuTile(
                         iconPath: ProfileAssets.menuSubscription,
-                        label: 'Subscription',
-                        trailing: profile.hasActiveSubscription
-                            ? Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 8.w,
-                                  vertical: 2.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary.withValues(
-                                    alpha: 0.1,
-                                  ),
-                                  borderRadius: BorderRadius.circular(4.r),
-                                ),
-                                child: Text(
-                                  'Active',
-                                  style: Styles.labelSm.copyWith(
-                                    color: AppColors.primary,
-                                  ),
-                                ),
-                              )
-                            : null,
-                        onTap: () => _showComingSoon(context, 'Subscription'),
+                        label: 'My Plans',
+                        onTap: () => context.pushNamed(Routes.userPlans),
                       ),
                       BlocBuilder<NotificationsCubit, NotificationsState>(
                         builder: (context, state) {
@@ -129,8 +148,8 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       ProfileMenuTile(
                         iconPath: ProfileAssets.menuSupport,
-                        label: 'Support',
-                        onTap: () => _showComingSoon(context, 'Support'),
+                        label: 'Delete account',
+                        onTap: () => _confirmDelete(context),
                       ),
                     ],
                   ),
@@ -142,7 +161,50 @@ class ProfileScreen extends StatelessWidget {
           ],
         ),
       ),
-    ),
+    );
+  }
+
+  void _confirmDelete(BuildContext context) {
+    final controller = TextEditingController();
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: AppColors.surfaceContainerLowest,
+          title: Text('Delete account?', style: Styles.titleLg),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'This permanently deletes your account. Enter your password to confirm.',
+                style: Styles.bodyMd,
+              ),
+              SizedBox(height: 12.h),
+              TextField(
+                controller: controller,
+                obscureText: true,
+                decoration: const InputDecoration(hintText: 'Password'),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                context.read<ProfileCubit>().deleteAccount(controller.text);
+              },
+              child: Text(
+                'Delete',
+                style: Styles.labelLg.copyWith(color: AppColors.error),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 

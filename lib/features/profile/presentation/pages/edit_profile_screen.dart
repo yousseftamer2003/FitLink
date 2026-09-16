@@ -1,13 +1,17 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/app_image.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
-import 'package:fitlink_user/features/profile/domain/mock_user_profile_data.dart';
+import 'package:fitlink_user/features/profile/domain/models/user_profile_model.dart';
+import 'package:fitlink_user/features/profile/domain/repositories/profile_repository.dart';
 import 'package:fitlink_user/features/profile/presentation/constants/profile_assets.dart';
+import 'package:fitlink_user/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:fitlink_user/features/profile/presentation/widgets/profile_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -30,7 +34,27 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   void initState() {
     super.initState();
-    final profile = MockUserProfileData.profile;
+    final user = context.read<ProfileCubit>().state.maybeWhen(
+      success: (user, _) => user,
+      orElse: () => null,
+    );
+    final profile = user == null
+        ? const UserProfileModel(
+            fullName: '',
+            bio: '',
+            email: '',
+            phone: '',
+            location: '',
+            language: 'English',
+            badges: [],
+            activePlans: 0,
+            workoutsDone: 0,
+            trainingHours: 0,
+            walletBalance: 0,
+            hasActiveSubscription: false,
+            hasUnreadNotifications: false,
+          )
+        : UserProfileModel.fromUser(user);
     _nameController = TextEditingController(text: profile.fullName);
     _emailController = TextEditingController(text: profile.email);
     _phoneController = TextEditingController(text: profile.phone);
@@ -50,7 +74,25 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = MockUserProfileData.profile;
+    const empty = UserProfileModel(
+      fullName: '',
+      bio: '',
+      email: '',
+      phone: '',
+      location: '',
+      language: 'English',
+      badges: [],
+      activePlans: 0,
+      workoutsDone: 0,
+      trainingHours: 0,
+      walletBalance: 0,
+      hasActiveSubscription: false,
+      hasUnreadNotifications: false,
+    );
+    final profile = context.read<ProfileCubit>().state.maybeWhen(
+          success: (user, _) => UserProfileModel.fromUser(user),
+          orElse: () => empty,
+        );
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -89,7 +131,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ),
                       ),
                       child: ClipOval(
-                        child: Image.asset(
+                        child: AppImage(
                           profile.avatarAsset!,
                           fit: BoxFit.cover,
                         ),
@@ -131,7 +173,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             ),
                             child: ClipOval(
                               child: profile.avatarAsset != null
-                                  ? Image.asset(
+                                  ? AppImage(
                                       profile.avatarAsset!,
                                       fit: BoxFit.cover,
                                     )
@@ -272,10 +314,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   void _saveChanges() {
     FocusScope.of(context).unfocus();
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Profile saved locally for now.'),
-        behavior: SnackBarBehavior.floating,
+    context.read<ProfileCubit>().update(
+      UpdateUserProfileInput(
+        fullName: _nameController.text.trim(),
+        email: _emailController.text.trim(),
+        phone: _phoneController.text.trim(),
+        goal: _bioController.text.trim(),
       ),
     );
     context.pop();

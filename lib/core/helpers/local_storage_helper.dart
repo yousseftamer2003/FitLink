@@ -5,6 +5,7 @@ class LocalStorageHelper {
 
   static const String _tokenKey = 'auth_access_token';
   static const String _roleKey = 'auth_user_role';
+  static const String _onboardingKey = 'onboarding_completed';
 
   static late SharedPreferences _prefs;
 
@@ -45,4 +46,11 @@ class LocalStorageHelper {
   static bool? getBool(String key) => _prefs.getBool(key);
 
   static Future<void> remove(String key) => _prefs.remove(key);
+
+  static Future<void> setOnboardingCompleted() {
+    return _prefs.setBool(_onboardingKey, true);
+  }
+
+  static bool isOnboardingCompleted() =>
+      _prefs.getBool(_onboardingKey) ?? false;
 }

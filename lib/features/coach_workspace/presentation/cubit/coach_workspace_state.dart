@@ -16,6 +16,9 @@ abstract class CoachWorkspaceState with _$CoachWorkspaceState {
     @Default(CoachRequestFilter.pending) CoachRequestFilter requestFilter,
     @Default('') String clientQuery,
     @Default(false) bool isRefreshing,
+    @Default(false) bool isLoading,
+    @Default(false) bool accountDeleted,
+    String? errorMessage,
   }) = _CoachWorkspaceState;
 
   List<CoachPlan> get visiblePlans {

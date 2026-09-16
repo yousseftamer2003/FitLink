@@ -134,7 +134,16 @@ class _LoginScreenState extends State<LoginScreen> {
                                 },
                                 labelTrailing: GestureDetector(
                                   onTap: () {
-                                    context.pushNamed(Routes.forgotPassword);
+                                    ScaffoldMessenger.of(context)
+                                      ..hideCurrentSnackBar()
+                                      ..showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'Password recovery is not available yet. Contact support if you need help signing in.',
+                                          ),
+                                          behavior: SnackBarBehavior.floating,
+                                        ),
+                                      );
                                   },
                                   child: Text(
                                     'Forgot Password?',

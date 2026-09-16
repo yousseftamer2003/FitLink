@@ -152,7 +152,7 @@ class NotificationTile extends StatelessWidget {
       notification.title,
       notification.body,
       formatNotificationTime(notification.createdAt),
-      ?notification.actionLabel,
+      if (notification.actionLabel != null) notification.actionLabel!,
     ].join('. ');
   }
 

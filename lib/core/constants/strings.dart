@@ -1,5 +1,8 @@
+import 'package:fitlink_user/core/constants/app_config.dart';
+
 class ApiEndPoints {
-  static const String baseUrl = 'https://fitlink.soft-ora.com/api';
+  static const String baseUrl = AppConfig.baseUrl;
+
   static const String register = '/auth/user/register';
   static const String login = '/auth/user/login';
   static const String registerCoach = '/auth/coach/register';
@@ -7,6 +10,40 @@ class ApiEndPoints {
   static const String getUser = '/auth/me';
   static const String logout = '/auth/logout';
   static const String specializations = '/specializations';
+  static const String coachSpecializations = '/coach/specializations';
+
+  static const String userHome = '/user/home';
+  static const String userCoaches = '/user/coaches';
+  static const String userCoach = '/user/coaches/{coach}';
+  static const String userCoachRatings = '/user/coaches/{coach}/ratings';
+  static const String userCoachPlans = '/user/coaches/{coach}/plans';
+  static const String userCoachPlan = '/user/coaches/{coach}/plans/{plan}';
+  static const String userPlans = '/user/plans';
+  static const String userPlan = '/user/plans/{plan}';
+  static const String userPlanRequest = '/user/plans/{plan}/request';
+  static const String userPlanRequests = '/user/plan-requests';
+  static const String userProfile = '/user/profile';
+  static const String userAccount = '/user/account';
+
+  static const String coachProfile = '/coach/profile';
+  static const String coachAccount = '/coach/account';
+  static const String coachPlans = '/coach/plans';
+  static const String coachPlan = '/coach/plans/{plan}';
+  static const String coachPlanAssign = '/coach/plans/{plan}/assign';
+  static const String coachPlanRequests = '/coach/plan-requests';
+  static const String coachPlanRequestAccept =
+      '/coach/plan-requests/{assignment}/accept';
+  static const String coachPlanRequestReject =
+      '/coach/plan-requests/{assignment}/reject';
+  static const String coachPlanMeals = '/coach/plans/{plan}/meals';
+  static const String coachPlanMeal = '/coach/plans/{plan}/meals/{meal}';
+  static const String coachPlanExercises = '/coach/plans/{plan}/exercises';
+  static const String coachPlanExercise =
+      '/coach/plans/{plan}/exercises/{exercise}';
+}
+
+class StorageKeys {
+  static const String onboardingCompleted = 'onboarding_completed';
 }
 
 class ApiErrorConstants {
@@ -21,4 +58,6 @@ class ApiErrorConstants {
   static const String noInternetError = 'No Internet Error';
   static const String defaultError = 'Something went wrong';
   static const String cancelError = 'Cancel Error';
+  static const String tooManyRequests =
+      'Too many requests. Please wait a moment and try again.';
 }

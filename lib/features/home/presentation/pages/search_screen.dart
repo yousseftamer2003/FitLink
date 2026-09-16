@@ -4,7 +4,6 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/home/domain/mock_home_data.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
-import 'package:fitlink_user/features/home/presentation/cubit/search_state.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/home_shared_widgets.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/top_rated_coach_tile.dart';
 import 'package:flutter/material.dart';
@@ -128,15 +127,21 @@ class _SearchScreenState extends State<SearchScreen> {
                       SizedBox(height: 32.h),
                       Text('Trending Coaches', style: Styles.titleLg),
                       SizedBox(height: 16.h),
-                      ...MockHomeData.trendingCoaches.map(
-                        (coach) => Padding(
-                          padding: EdgeInsets.only(bottom: 12.h),
-                          child: TopRatedCoachTile(
-                            coach: coach,
-                            onTap: () => context.pushNamed(Routes.searchResults),
+                      if (state.results.isEmpty)
+                        Text(
+                          'Search to see matching coaches.',
+                          style: Styles.bodyMd,
+                        )
+                      else
+                        ...state.results.take(5).map(
+                          (coach) => Padding(
+                            padding: EdgeInsets.only(bottom: 12.h),
+                            child: TopRatedCoachTile(
+                              coach: coach,
+                              onTap: () => context.openCoachProfile(coach.id),
+                            ),
                           ),
                         ),
-                      ),
                       SizedBox(height: 24.h),
                     ],
                   ),

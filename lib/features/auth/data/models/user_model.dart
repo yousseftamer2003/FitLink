@@ -20,6 +20,8 @@ class UserModel extends UserEntity {
     @JsonKey(name: 'country_id') super.countryId,
     @JsonKey(name: 'city_id') super.cityId,
     @JsonKey(name: 'profile_photo_url') super.profilePicture,
+    super.status,
+    @JsonKey(name: 'approval_status') super.approvalStatus,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>

@@ -36,5 +36,5 @@ abstract class AuthServices {
   Future<BaseApiResponseMap> getSpecializations();
 
   @POST(ApiEndPoints.logout)
-  Future<BaseApiResponseList<String>> logout();
+  Future<BaseApiResponseMap> logout();
 }

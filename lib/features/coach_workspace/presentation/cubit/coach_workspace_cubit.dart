@@ -1,19 +1,43 @@
-import 'package:fitlink_user/features/coach_workspace/domain/mock_coach_workspace_data.dart';
+import 'package:fitlink_user/core/apis/api_result.dart';
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
-import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
+import 'package:fitlink_user/features/plans/domain/repositories/plans_repository.dart';
+import 'package:fitlink_user/features/profile/domain/repositories/profile_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'coach_workspace_state.dart';
+
 class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
-  CoachWorkspaceCubit()
-      : super(
+  CoachWorkspaceCubit({
+    required CoachPlansRepository coachPlansRepository,
+    required ProfileRepository profileRepository,
+  })  : _plansRepository = coachPlansRepository,
+        _profileRepository = profileRepository,
+        super(
           CoachWorkspaceState(
-            profile: MockCoachWorkspaceData.profile,
-            plans: List<CoachPlan>.from(MockCoachWorkspaceData.plans),
-            requests:
-                List<CoachPlanRequest>.from(MockCoachWorkspaceData.requests),
-            clients: List<CoachClient>.from(MockCoachWorkspaceData.clients),
+            profile: _emptyProfile,
           ),
         );
+
+  final CoachPlansRepository _plansRepository;
+  final ProfileRepository _profileRepository;
+
+  static const _emptyProfile = CoachWorkspaceProfile(
+    id: '',
+    name: '',
+    phone: '',
+    email: '',
+    bio: '',
+    yearsOfExperience: 0,
+    hourlyPrice: 0,
+    monthlyPrice: 0,
+    availableOnline: false,
+    availableInPerson: false,
+    availabilityDays: '',
+    specializations: [],
+    skills: [],
+    certificates: [],
+    transformations: [],
+  );
 
   void setPlanFilter(CoachPlanFilter filter) {
     if (state.planFilter == filter) return;
@@ -29,96 +53,158 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
     emit(state.copyWith(clientQuery: query));
   }
 
-  Future<void> refresh() async {
-    emit(state.copyWith(isRefreshing: true));
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    emit(state.copyWith(isRefreshing: false));
-  }
+  Future<void> load({bool refresh = false}) async {
+    emit(
+      state.copyWith(
+        isRefreshing: refresh,
+        isLoading: !refresh,
+        errorMessage: null,
+      ),
+    );
+    final profileResult = await _profileRepository.getCoachProfile();
+    final plansResult = await _plansRepository.listPlans();
+    final requestsResult = await _plansRepository.listRequests();
 
-  void acceptRequest(String requestId, {String? startedAt}) {
-    final request = state.requestById(requestId);
-    if (request == null || request.status != CoachAssignmentStatus.pending) {
-      return;
-    }
+    var profile = state.profile;
+    var error = state.errorMessage;
+    profileResult.when(
+      success: (data) => profile = data,
+      failure: (e) => error = e.message,
+    );
 
-    final updatedRequests = state.requests
+    var plans = state.plans;
+    plansResult.when(
+      success: (data) => plans = data.plans,
+      failure: (e) => error = e.message,
+    );
+
+    var requests = state.requests;
+    requestsResult.when(
+      success: (data) => requests = data,
+      failure: (e) => error = e.message,
+    );
+
+    final clients = requests
+        .where((r) => r.status == CoachAssignmentStatus.active)
         .map(
-          (item) => item.id == requestId
-              ? item.copyWith(status: CoachAssignmentStatus.active)
-              : item,
+          (r) => CoachClient(
+            id: r.clientId,
+            name: r.clientName,
+            planTitle: r.planTitle,
+            goal: r.clientGoal,
+            currentDay: 1,
+            durationDays: state.planById(r.planId)?.durationDays ?? 28,
+            status: r.status,
+            startedAtLabel: r.requestedAtLabel,
+          ),
         )
         .toList();
 
-    final alreadyClient =
-        state.clients.any((client) => client.id == request.clientId);
-    final plan = state.planById(request.planId);
-    final clients = alreadyClient
-        ? state.clients
-        : [
-            ...state.clients,
-            CoachClient(
-              id: request.clientId,
-              name: request.clientName,
-              planTitle: request.planTitle,
-              goal: request.clientGoal,
-              currentDay: 1,
-              durationDays: plan?.durationDays ?? 28,
-              status: CoachAssignmentStatus.active,
-              startedAtLabel: startedAt == null ? 'Starts today' : 'Starts $startedAt',
-            ),
-          ];
-
-    emit(state.copyWith(requests: updatedRequests, clients: clients));
-  }
-
-  void rejectRequest(String requestId) {
-    final request = state.requestById(requestId);
-    if (request == null || request.status != CoachAssignmentStatus.pending) {
-      return;
-    }
-
     emit(
       state.copyWith(
-        requests: state.requests
-            .map(
-              (item) => item.id == requestId
-                  ? item.copyWith(status: CoachAssignmentStatus.rejected)
-                  : item,
-            )
-            .toList(),
+        profile: profile,
+        plans: plans,
+        requests: requests,
+        clients: clients,
+        isRefreshing: false,
+        isLoading: false,
+        errorMessage: error,
       ),
     );
   }
 
-  void upsertPlan(CoachPlan plan) {
-    final exists = state.plans.any((item) => item.id == plan.id);
-    final plans = exists
-        ? state.plans.map((item) => item.id == plan.id ? plan : item).toList()
-        : [plan, ...state.plans];
-    emit(state.copyWith(plans: plans));
-  }
+  Future<void> refresh() => load(refresh: true);
 
-  void deletePlan(String planId) {
-    emit(
-      state.copyWith(
-        plans: state.plans.where((plan) => plan.id != planId).toList(),
-      ),
+  Future<void> acceptRequest(String requestId, {String? startedAt}) async {
+    final result = await _plansRepository.acceptRequest(
+      assignmentId: requestId,
+      startedAt: startedAt,
+    );
+    result.when(
+      success: (_) => load(refresh: true),
+      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
     );
   }
 
-  void addMeal(String planId, CoachPlanMeal meal) {
-    final plan = state.planById(planId);
-    if (plan == null) return;
-    upsertPlan(plan.copyWith(meals: [...plan.meals, meal]));
+  Future<void> rejectRequest(String requestId) async {
+    final result = await _plansRepository.rejectRequest(requestId);
+    result.when(
+      success: (_) => load(refresh: true),
+      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+    );
   }
 
-  void addExercise(String planId, CoachPlanExercise exercise) {
-    final plan = state.planById(planId);
-    if (plan == null) return;
-    upsertPlan(plan.copyWith(exercises: [...plan.exercises, exercise]));
+  Future<void> upsertPlan(CoachPlan plan) async {
+    final isNew = !state.plans.any((item) => item.id == plan.id);
+    final result = isNew
+        ? await _plansRepository.createPlan(
+            title: plan.title,
+            price: plan.price,
+            description: plan.description,
+            goal: plan.goal,
+            durationDays: plan.durationDays,
+            experienceLevel: plan.experienceLevel,
+            status: plan.status,
+            notes: plan.notes,
+          )
+        : await _plansRepository.updatePlan(plan);
+    result.when(
+      success: (_) => load(refresh: true),
+      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+    );
   }
 
-  void updateProfile(CoachWorkspaceProfile profile) {
-    emit(state.copyWith(profile: profile));
+  Future<void> deletePlan(String planId) async {
+    final result = await _plansRepository.deletePlan(planId);
+    result.when(
+      success: (_) => load(refresh: true),
+      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+    );
+  }
+
+  Future<void> addMeal(String planId, CoachPlanMeal meal) async {
+    final result = await _plansRepository.addMeal(planId, meal);
+    result.when(
+      success: (_) => load(refresh: true),
+      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+    );
+  }
+
+  Future<void> addExercise(String planId, CoachPlanExercise exercise) async {
+    final result = await _plansRepository.addExercise(planId, exercise);
+    result.when(
+      success: (_) => load(refresh: true),
+      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+    );
+  }
+
+  Future<void> updateProfile(CoachWorkspaceProfile profile) async {
+    final result = await _profileRepository.updateCoachProfile(
+      UpdateCoachProfileInput(
+        fullName: profile.name,
+        phone: profile.phone,
+        email: profile.email,
+        bio: profile.bio,
+        yearsOfExperience: profile.yearsOfExperience,
+        hourlyPrice: profile.hourlyPrice,
+        monthlyPrice: profile.monthlyPrice,
+        availableOnline: profile.availableOnline,
+        availableInPerson: profile.availableInPerson,
+        availabilityDays: profile.availabilityDays,
+        skills: profile.skills,
+      ),
+    );
+    result.when(
+      success: (updated) => emit(state.copyWith(profile: updated)),
+      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+    );
+  }
+
+  Future<void> deleteAccount(String password) async {
+    final result = await _profileRepository.deleteCoachAccount(password);
+    result.when(
+      success: (_) => emit(state.copyWith(accountDeleted: true)),
+      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+    );
   }
 }

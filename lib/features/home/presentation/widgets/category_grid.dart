@@ -100,16 +100,18 @@ class _CategoryCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: 4.h),
-                Text(
-                  '${category.coachCount} coaches',
-                  style: Styles.labelSm.copyWith(
-                    color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 11.sp,
+                if (category.coachCount > 0) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    '${category.coachCount} coaches',
+                    style: Styles.labelSm.copyWith(
+                      color: Colors.white.withValues(alpha: 0.85),
+                      fontSize: 11.sp,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                ],
               ],
             ),
           ),

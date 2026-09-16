@@ -25,6 +25,8 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
   countryId: (json['country_id'] as num?)?.toInt(),
   cityId: (json['city_id'] as num?)?.toInt(),
   profilePicture: json['profile_photo_url'] as String?,
+  status: json['status'] as String?,
+  approvalStatus: json['approval_status'] as String?,
 );
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
@@ -42,6 +44,12 @@ Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
   'country_id': instance.countryId,
   'city_id': instance.cityId,
   'profile_photo_url': instance.profilePicture,
+  'status': instance.status,
+  'approval_status': instance.approvalStatus,
 };
 
-const _$UserRoleEnumMap = {UserRole.user: 'user', UserRole.coach: 'coach'};
+const _$UserRoleEnumMap = {
+  UserRole.user: 'user',
+  UserRole.coach: 'coach',
+  UserRole.admin: 'admin',
+};

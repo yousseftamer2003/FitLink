@@ -27,7 +27,7 @@ class CoachProfileSection extends StatelessWidget {
             Expanded(
               child: Text(title, style: Styles.sectionTitle.copyWith(fontSize: 20.sp)),
             ),
-            ?trailing,
+            if (trailing != null) trailing!,
           ],
         ),
         SizedBox(height: 12.h),
