@@ -36,7 +36,7 @@ class CoachHomeScreen extends StatelessWidget {
                     sliver: SliverList(
                       delegate: SliverChildListDelegate([
                         Text(
-                          'Manage plans, incoming requests, and assigned clients.',
+                          'Manage plans, subscription requests, and active clients.',
                           style: Styles.bodyMd,
                         ),
                         SizedBox(height: 24.h),
@@ -71,13 +71,13 @@ class CoachHomeScreen extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        '${state.pendingRequestCount} new plan ${state.pendingRequestCount == 1 ? 'request' : 'requests'}',
+                                        '${state.pendingRequestCount} pending ${state.pendingRequestCount == 1 ? 'subscription' : 'subscriptions'}',
                                         style: Styles.titleLg.copyWith(
                                           color: AppColors.onPrimaryContainer,
                                         ),
                                       ),
                                       Text(
-                                        'Review and accept to assign the plan',
+                                        'Monthly coaching and plan purchases',
                                         style: Styles.labelLg.copyWith(
                                           color: AppColors.onPrimaryContainer,
                                         ),
@@ -104,7 +104,7 @@ class CoachHomeScreen extends StatelessWidget {
                         SizedBox(height: 12.h),
                         CoachStatTile(
                           icon: Icons.inbox_rounded,
-                          label: 'Pending requests',
+                          label: 'Pending subscriptions',
                           value: '${state.pendingRequestCount}',
                           iconColor: AppColors.tertiary,
                           onTap: () => context.pushNamed(Routes.coachRequests),

@@ -131,12 +131,12 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<PlanAssignmentModel> assigned,  List<PlanAssignmentModel> requests)?  success,TResult Function( PlanAssignmentModel plan)?  detail,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<PlanAssignmentModel> assigned,  List<PlanAssignmentModel> requests,  List<SubscriptionEntity> subscriptions)?  success,TResult Function( PlanAssignmentModel plan)?  detail,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserPlansInitial() when initial != null:
 return initial();case _UserPlansLoading() when loading != null:
 return loading();case _UserPlansSuccess() when success != null:
-return success(_that.assigned,_that.requests);case _UserPlansDetail() when detail != null:
+return success(_that.assigned,_that.requests,_that.subscriptions);case _UserPlansDetail() when detail != null:
 return detail(_that.plan);case _UserPlansFailure() when failure != null:
 return failure(_that.message);case _:
   return orElse();
@@ -156,12 +156,12 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<PlanAssignmentModel> assigned,  List<PlanAssignmentModel> requests)  success,required TResult Function( PlanAssignmentModel plan)  detail,required TResult Function( String message)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<PlanAssignmentModel> assigned,  List<PlanAssignmentModel> requests,  List<SubscriptionEntity> subscriptions)  success,required TResult Function( PlanAssignmentModel plan)  detail,required TResult Function( String message)  failure,}) {final _that = this;
 switch (_that) {
 case _UserPlansInitial():
 return initial();case _UserPlansLoading():
 return loading();case _UserPlansSuccess():
-return success(_that.assigned,_that.requests);case _UserPlansDetail():
+return success(_that.assigned,_that.requests,_that.subscriptions);case _UserPlansDetail():
 return detail(_that.plan);case _UserPlansFailure():
 return failure(_that.message);case _:
   throw StateError('Unexpected subclass');
@@ -180,12 +180,12 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<PlanAssignmentModel> assigned,  List<PlanAssignmentModel> requests)?  success,TResult? Function( PlanAssignmentModel plan)?  detail,TResult? Function( String message)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<PlanAssignmentModel> assigned,  List<PlanAssignmentModel> requests,  List<SubscriptionEntity> subscriptions)?  success,TResult? Function( PlanAssignmentModel plan)?  detail,TResult? Function( String message)?  failure,}) {final _that = this;
 switch (_that) {
 case _UserPlansInitial() when initial != null:
 return initial();case _UserPlansLoading() when loading != null:
 return loading();case _UserPlansSuccess() when success != null:
-return success(_that.assigned,_that.requests);case _UserPlansDetail() when detail != null:
+return success(_that.assigned,_that.requests,_that.subscriptions);case _UserPlansDetail() when detail != null:
 return detail(_that.plan);case _UserPlansFailure() when failure != null:
 return failure(_that.message);case _:
   return null;
@@ -263,7 +263,7 @@ String toString() {
 
 
 class _UserPlansSuccess implements UserPlansState {
-  const _UserPlansSuccess({required final  List<PlanAssignmentModel> assigned, required final  List<PlanAssignmentModel> requests}): _assigned = assigned,_requests = requests;
+  const _UserPlansSuccess({required final  List<PlanAssignmentModel> assigned, required final  List<PlanAssignmentModel> requests, required final  List<SubscriptionEntity> subscriptions}): _assigned = assigned,_requests = requests,_subscriptions = subscriptions;
   
 
  final  List<PlanAssignmentModel> _assigned;
@@ -280,6 +280,13 @@ class _UserPlansSuccess implements UserPlansState {
   return EqualUnmodifiableListView(_requests);
 }
 
+ final  List<SubscriptionEntity> _subscriptions;
+ List<SubscriptionEntity> get subscriptions {
+  if (_subscriptions is EqualUnmodifiableListView) return _subscriptions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_subscriptions);
+}
+
 
 /// Create a copy of UserPlansState
 /// with the given fields replaced by the non-null parameter values.
@@ -291,16 +298,16 @@ _$UserPlansSuccessCopyWith<_UserPlansSuccess> get copyWith => __$UserPlansSucces
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserPlansSuccess&&const DeepCollectionEquality().equals(other._assigned, _assigned)&&const DeepCollectionEquality().equals(other._requests, _requests));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserPlansSuccess&&const DeepCollectionEquality().equals(other._assigned, _assigned)&&const DeepCollectionEquality().equals(other._requests, _requests)&&const DeepCollectionEquality().equals(other._subscriptions, _subscriptions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_assigned),const DeepCollectionEquality().hash(_requests));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_assigned),const DeepCollectionEquality().hash(_requests),const DeepCollectionEquality().hash(_subscriptions));
 
 @override
 String toString() {
-  return 'UserPlansState.success(assigned: $assigned, requests: $requests)';
+  return 'UserPlansState.success(assigned: $assigned, requests: $requests, subscriptions: $subscriptions)';
 }
 
 
@@ -311,7 +318,7 @@ abstract mixin class _$UserPlansSuccessCopyWith<$Res> implements $UserPlansState
   factory _$UserPlansSuccessCopyWith(_UserPlansSuccess value, $Res Function(_UserPlansSuccess) _then) = __$UserPlansSuccessCopyWithImpl;
 @useResult
 $Res call({
- List<PlanAssignmentModel> assigned, List<PlanAssignmentModel> requests
+ List<PlanAssignmentModel> assigned, List<PlanAssignmentModel> requests, List<SubscriptionEntity> subscriptions
 });
 
 
@@ -328,11 +335,12 @@ class __$UserPlansSuccessCopyWithImpl<$Res>
 
 /// Create a copy of UserPlansState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? assigned = null,Object? requests = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? assigned = null,Object? requests = null,Object? subscriptions = null,}) {
   return _then(_UserPlansSuccess(
 assigned: null == assigned ? _self._assigned : assigned // ignore: cast_nullable_to_non_nullable
 as List<PlanAssignmentModel>,requests: null == requests ? _self._requests : requests // ignore: cast_nullable_to_non_nullable
-as List<PlanAssignmentModel>,
+as List<PlanAssignmentModel>,subscriptions: null == subscriptions ? _self._subscriptions : subscriptions // ignore: cast_nullable_to_non_nullable
+as List<SubscriptionEntity>,
   ));
 }
 

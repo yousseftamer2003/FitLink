@@ -2,7 +2,6 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_background.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
@@ -444,10 +443,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         prefix: 'Already have an account? ',
                         link: 'Login',
                         onLinkTap: () {
-                          context.pushReplacementNamed(
-                            Routes.login,
-                            arguments: UserRole.user,
-                          );
+                          context.pushReplacementNamed(Routes.login);
                         },
                       ),
                     ],

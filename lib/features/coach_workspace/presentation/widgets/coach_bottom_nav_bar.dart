@@ -52,7 +52,7 @@ class CoachBottomNavBar extends StatelessWidget {
               ),
               _NavItem(
                 icon: Icons.inbox_rounded,
-                label: 'Requests',
+                label: 'Subs',
                 isActive: currentTab == CoachTab.requests,
                 badge: requestBadge,
                 onTap: () => onTabSelected(CoachTab.requests),

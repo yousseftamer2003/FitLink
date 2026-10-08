@@ -6,7 +6,6 @@ abstract class AuthRepository {
   Future<ApiResult<UserEntity>> login({
     required String phone,
     required String password,
-    required UserRole role,
   });
 
   Future<ApiResult<UserEntity>> register({

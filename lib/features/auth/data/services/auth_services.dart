@@ -24,11 +24,6 @@ abstract class AuthServices {
   @MultiPart()
   Future<BaseApiResponseMap> registerCoach(@Body() FormData formData);
 
-  @POST(ApiEndPoints.loginCoach)
-  Future<RegisterResponseModel> loginCoach(
-    @Body() LoginRequestBodyModel request,
-  );
-
   @GET(ApiEndPoints.getUser)
   Future<BaseApiResponseMap> getMe();
 

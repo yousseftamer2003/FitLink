@@ -1,4 +1,5 @@
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
+import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'coach_workspace_state.freezed.dart';
@@ -11,6 +12,7 @@ abstract class CoachWorkspaceState with _$CoachWorkspaceState {
     required CoachWorkspaceProfile profile,
     @Default([]) List<CoachPlan> plans,
     @Default([]) List<CoachPlanRequest> requests,
+    @Default([]) List<SubscriptionEntity> subscriptions,
     @Default([]) List<CoachClient> clients,
     @Default(CoachPlanFilter.all) CoachPlanFilter planFilter,
     @Default(CoachRequestFilter.pending) CoachRequestFilter requestFilter,
@@ -45,6 +47,21 @@ abstract class CoachWorkspaceState with _$CoachWorkspaceState {
     }
   }
 
+  List<SubscriptionEntity> get visibleSubscriptions {
+    switch (requestFilter) {
+      case CoachRequestFilter.pending:
+        return subscriptions
+            .where((item) => item.status == SubscriptionStatus.pending)
+            .toList();
+      case CoachRequestFilter.all:
+        return subscriptions;
+    }
+  }
+
+  List<SubscriptionEntity> get pendingSubscriptions => subscriptions
+      .where((item) => item.status == SubscriptionStatus.pending)
+      .toList();
+
   List<CoachClient> get visibleClients {
     final query = clientQuery.trim().toLowerCase();
     if (query.isEmpty) return clients;
@@ -55,9 +72,7 @@ abstract class CoachWorkspaceState with _$CoachWorkspaceState {
     }).toList();
   }
 
-  int get pendingRequestCount => requests
-      .where((r) => r.status == CoachAssignmentStatus.pending)
-      .length;
+  int get pendingRequestCount => pendingSubscriptions.length;
 
   int get activePlanCount =>
       plans.where((p) => p.status == CoachPlanStatus.active).length;
@@ -75,6 +90,13 @@ abstract class CoachWorkspaceState with _$CoachWorkspaceState {
   CoachPlanRequest? requestById(String id) {
     for (final request in requests) {
       if (request.id == id) return request;
+    }
+    return null;
+  }
+
+  SubscriptionEntity? subscriptionById(String id) {
+    for (final subscription in subscriptions) {
+      if (subscription.id == id) return subscription;
     }
     return null;
   }

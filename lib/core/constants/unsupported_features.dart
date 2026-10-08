@@ -4,7 +4,7 @@ class UnsupportedApiFeatures {
   UnsupportedApiFeatures._();
 
   static const payments =
-      'No checkout, wallet, subscription, receipt, or refund endpoints.';
+      'No payment checkout, wallet, receipt, or refund endpoints. Subscriptions are request-only until the coach accepts.';
   static const messaging =
       'No conversation or message endpoints; chat CTAs stay hidden.';
   static const jobPosts =

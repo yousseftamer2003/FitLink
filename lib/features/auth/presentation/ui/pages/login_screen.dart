@@ -14,9 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, this.role = UserRole.user});
-
-  final UserRole role;
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -57,11 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    context.read<AuthCubit>().login(
-      phone: phone,
-      password: password,
-      role: widget.role,
-    );
+    context.read<AuthCubit>().login(phone: phone, password: password);
   }
 
   @override

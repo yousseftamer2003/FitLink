@@ -33,14 +33,12 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> login({
     required String phone,
     required String password,
-    required UserRole role,
   }) async {
     emit(AuthState.loginLoading());
 
     final result = await _authRepository.login(
       phone: phone,
       password: password,
-      role: role,
     );
 
     result.when(

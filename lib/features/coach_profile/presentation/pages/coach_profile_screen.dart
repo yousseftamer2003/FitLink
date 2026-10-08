@@ -54,7 +54,7 @@ class CoachProfileScreen extends StatelessWidget {
                     slivers: [
                       SliverToBoxAdapter(child: _ProfileHero(profile: profile)),
                       SliverPadding(
-                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 120.h),
+                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 200.h),
                         sliver: SliverList(
                           delegate: SliverChildListDelegate([
                             CoachProfileStatsRow(
@@ -95,7 +95,7 @@ class CoachProfileScreen extends StatelessWidget {
                               title: 'Plans',
                               child: plans.isEmpty
                                   ? Text(
-                                      'This coach has no public plans yet.',
+                                      'This coach has no public plans yet. You can still subscribe for monthly online coaching below.',
                                       style: Styles.bodyMd,
                                     )
                                   : Column(
@@ -108,15 +108,21 @@ class CoachProfileScreen extends StatelessWidget {
                                                 '\$${(plan.price ?? 0).toStringAsFixed(0)} · ${plan.durationDays ?? 0} days',
                                               ),
                                               trailing: TextButton(
-                                                onPressed: isSubmitting
+                                                onPressed: isSubmitting ||
+                                                        _planActionDisabled(
+                                                          plan.requestStatus,
+                                                        )
                                                     ? null
                                                     : () => context
-                                                        .read<CoachDetailCubit>()
-                                                        .requestPlan(plan.id),
+                                                        .read<
+                                                            CoachDetailCubit>()
+                                                        .subscribeToPlan(
+                                                          plan.id,
+                                                        ),
                                                 child: Text(
-                                                  plan.requestStatus == 'pending'
-                                                      ? 'Pending'
-                                                      : 'Request',
+                                                  _planActionLabel(
+                                                    plan.requestStatus,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -148,12 +154,12 @@ class CoachProfileScreen extends StatelessWidget {
                               ),
                             ),
                             SizedBox(height: 28.h),
-                            CoachProfileSection(
-                              title: 'Availability',
-                              child: CoachAvailabilityGrid(
-                                slots: profile.availability,
-                              ),
-                            ),
+                            // CoachProfileSection(
+                            //   title: 'Availability',
+                            //   child: CoachAvailabilityGrid(
+                            //     slots: profile.availability,
+                            //   ),
+                            // ),
                           ]),
                         ),
                       ),
@@ -511,6 +517,13 @@ class _ProfileBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CoachDetailCubit>();
+    final state = context.watch<CoachDetailCubit>().state;
+    final isSubmitting = state.maybeWhen(
+      success: (_, __, ___, submitting, ____) => submitting,
+      orElse: () => false,
+    );
+
     return Positioned(
       left: 0,
       right: 0,
@@ -530,37 +543,46 @@ class _ProfileBottomBar extends StatelessWidget {
         ),
         child: SafeArea(
           top: false,
-          child: Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '\$${profile.monthlyPrice.toInt()}/mo',
-                    style: Styles.coachPrice.copyWith(fontSize: 22.sp),
-                  ),
-                  Text('from \$${profile.hourlyPrice.toInt()}/hr', style: Styles.labelSm),
-                ],
-              ),
-              SizedBox(width: 16.w),
-              Expanded(
-                child: PrimaryButton(
-                  label: 'Request plan',
-                  onPressed: () {
-                    if (plans.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('This coach has no plans to request yet.'),
-                          behavior: SnackBarBehavior.floating,
-                        ),
-                      );
-                      return;
-                    }
-                    context.read<CoachDetailCubit>().requestPlan(plans.first.id);
-                  },
-                  icon: Icons.calendar_month_rounded,
+              if (plans.isNotEmpty) ...[
+                PrimaryButton(
+                  label: isSubmitting ? 'Submitting…' : 'Browse ready plans',
+                  enabled: !isSubmitting,
+                  onPressed: () => _showPlanPicker(context, cubit, plans),
+                  icon: Icons.menu_book_rounded,
+                  backgroundColor: AppColors.secondary,
                 ),
+                SizedBox(height: 10.h),
+              ],
+              Row(
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '\$${profile.monthlyPrice.toInt()}/mo',
+                        style: Styles.coachPrice.copyWith(fontSize: 22.sp),
+                      ),
+                      Text(
+                        'Online coaching',
+                        style: Styles.labelSm,
+                      ),
+                    ],
+                  ),
+                  SizedBox(width: 16.w),
+                  Expanded(
+                    child: PrimaryButton(
+                      label: isSubmitting ? 'Submitting…' : 'Subscribe',
+                      enabled: !isSubmitting,
+                      onPressed: cubit.subscribeMonthly,
+                      icon: Icons.calendar_month_rounded,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -568,4 +590,82 @@ class _ProfileBottomBar extends StatelessWidget {
       ),
     );
   }
+}
+
+void _showPlanPicker(
+  BuildContext context,
+  CoachDetailCubit cubit,
+  List<TrainingPlanModel> plans,
+) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppColors.surfaceContainerLowest,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+    ),
+    builder: (sheetContext) {
+      return SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Ready-made plans', style: Styles.titleLg),
+              SizedBox(height: 8.h),
+              Text(
+                'Purchase a published plan at its listed price. Meals and workouts unlock after the coach accepts.',
+                style: Styles.bodyMd,
+              ),
+              SizedBox(height: 16.h),
+              Flexible(
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: plans.length,
+                  separatorBuilder: (_, __) => Divider(color: AppColors.outlineVariant),
+                  itemBuilder: (context, index) {
+                    final plan = plans[index];
+                    final disabled = _planActionDisabled(plan.requestStatus);
+                    return ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(plan.title),
+                      subtitle: Text(
+                        '\$${(plan.price ?? 0).toStringAsFixed(0)} · ${plan.durationDays ?? 0} days',
+                      ),
+                      trailing: TextButton(
+                        onPressed: disabled
+                            ? null
+                            : () {
+                                Navigator.of(sheetContext).pop();
+                                cubit.subscribeToPlan(plan.id);
+                              },
+                        child: Text(_planActionLabel(plan.requestStatus)),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+String _planActionLabel(String? requestStatus) {
+  switch (requestStatus) {
+    case 'pending':
+      return 'Pending';
+    case 'active':
+      return 'Active';
+    case 'rejected':
+      return 'Rejected';
+    default:
+      return 'Get plan';
+  }
+}
+
+bool _planActionDisabled(String? requestStatus) {
+  return requestStatus == 'pending' || requestStatus == 'active';
 }

@@ -2,7 +2,6 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
@@ -24,10 +23,7 @@ class CoachProfileHubScreen extends StatelessWidget {
       listener: (context, state) {
         state.whenOrNull(
           logoutSuccess: () {
-            context.pushNamedAndRemoveUntil(
-              Routes.login,
-              arguments: UserRole.coach,
-            );
+            context.pushNamedAndRemoveUntil(Routes.login);
           },
           logoutFailure: (message) {
             ScaffoldMessenger.of(context).hideCurrentSnackBar();

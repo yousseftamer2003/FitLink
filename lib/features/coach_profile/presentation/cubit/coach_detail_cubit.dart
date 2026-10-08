@@ -5,7 +5,8 @@ import 'package:fitlink_user/features/marketplace/data/mappers/public_coach_mapp
 import 'package:fitlink_user/features/marketplace/data/models/marketplace_models.dart';
 import 'package:fitlink_user/features/marketplace/domain/repositories/marketplace_repository.dart';
 import 'package:fitlink_user/features/plans/data/models/plan_models.dart';
-import 'package:fitlink_user/features/plans/domain/repositories/plans_repository.dart';
+import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
+import 'package:fitlink_user/features/subscriptions/domain/repositories/subscriptions_repository.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'coach_detail_state.dart';
@@ -14,13 +15,13 @@ part 'coach_detail_cubit.freezed.dart';
 class CoachDetailCubit extends Cubit<CoachDetailState> {
   CoachDetailCubit({
     required MarketplaceRepository marketplaceRepository,
-    required UserPlansRepository userPlansRepository,
+    required SubscriptionsRepository subscriptionsRepository,
   })  : _marketplaceRepository = marketplaceRepository,
-        _userPlansRepository = userPlansRepository,
+        _subscriptionsRepository = subscriptionsRepository,
         super(const CoachDetailState.initial());
 
   final MarketplaceRepository _marketplaceRepository;
-  final UserPlansRepository _userPlansRepository;
+  final SubscriptionsRepository _subscriptionsRepository;
 
   Future<void> load(String coachId) async {
     emit(const CoachDetailState.loading());
@@ -76,7 +77,28 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
     );
   }
 
-  Future<void> requestPlan(String planId) async {
+  Future<void> subscribeMonthly() async {
+    await _requestSubscription(
+      type: SubscriptionType.monthly,
+      successMessage:
+          'Monthly coaching requested. The coach will accept or decline.',
+    );
+  }
+
+  Future<void> subscribeToPlan(String planId) async {
+    await _requestSubscription(
+      type: SubscriptionType.plan,
+      trainingPlanId: planId,
+      successMessage:
+          'Plan subscription requested. Track it under My Plans.',
+    );
+  }
+
+  Future<void> _requestSubscription({
+    required SubscriptionType type,
+    String? trainingPlanId,
+    required String successMessage,
+  }) async {
     await state.maybeWhen(
       success: (profile, raw, plans, isSubmitting, actionMessage) async {
         emit(
@@ -87,16 +109,15 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
             isSubmitting: true,
           ),
         );
-        final result = await _userPlansRepository.requestPlan(planId);
+        final result = await _subscriptionsRepository.requestCoachSubscription(
+          coachId: raw.id,
+          type: type,
+          trainingPlanId: trainingPlanId,
+        );
         result.when(
-          success: (_) => emit(
-            CoachDetailState.success(
-              profile: profile,
-              raw: raw,
-              plans: plans,
-              actionMessage: 'Plan requested. Track it in My Plans.',
-            ),
-          ),
+          success: (_) async {
+            await _refreshCoach(raw.id, successMessage: successMessage);
+          },
           failure: (error) => emit(
             CoachDetailState.success(
               profile: profile,
@@ -108,6 +129,24 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
         );
       },
       orElse: () async {},
+    );
+  }
+
+  Future<void> _refreshCoach(
+    String coachId, {
+    required String successMessage,
+  }) async {
+    final result = await _marketplaceRepository.getCoach(coachId);
+    result.when(
+      success: (data) => emit(
+        CoachDetailState.success(
+          profile: data.raw.toProfileModel(),
+          raw: data.raw,
+          plans: data.plans,
+          actionMessage: successMessage,
+        ),
+      ),
+      failure: (_) {},
     );
   }
 }

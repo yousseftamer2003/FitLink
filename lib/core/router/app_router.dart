@@ -1,7 +1,6 @@
 import 'package:fitlink_user/core/di/dependency_injection.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
-import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/coach_register_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/forgot_password_screen.dart';
@@ -19,6 +18,7 @@ import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_p
 import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_plan_editor_screen.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_plans_screen.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_request_detail_screen.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_subscription_detail_screen.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_requests_screen.dart';
 import 'package:fitlink_user/features/plans/presentation/cubit/user_plans_cubit.dart';
 import 'package:fitlink_user/features/plans/presentation/pages/user_plans_screen.dart';
@@ -49,13 +49,10 @@ class AppRouter {
       case Routes.roleSelection:
         return MaterialPageRoute(builder: (_) => const RoleSelectionScreen());
       case Routes.login:
-        final role = settings.arguments is UserRole
-            ? settings.arguments as UserRole
-            : UserRole.user;
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<AuthCubit>(),
-            child: LoginScreen(role: role),
+            child: const LoginScreen(),
           ),
         );
       case Routes.register:
@@ -118,6 +115,14 @@ class AppRouter {
           builder: (context) => _withCoachWorkspace(
             context,
             CoachRequestDetailScreen(requestId: requestId),
+          ),
+        );
+      case Routes.coachSubscriptionDetail:
+        final subscriptionId = settings.arguments as String? ?? '';
+        return MaterialPageRoute(
+          builder: (context) => _withCoachWorkspace(
+            context,
+            CoachSubscriptionDetailScreen(subscriptionId: subscriptionId),
           ),
         );
       case Routes.coachClients:

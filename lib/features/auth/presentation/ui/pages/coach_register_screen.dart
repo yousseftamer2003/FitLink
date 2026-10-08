@@ -2,7 +2,6 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_background.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
@@ -243,10 +242,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
             _showMessage(
               'Registration submitted. Your account is pending admin approval.',
             );
-            context.pushNamedAndRemoveUntil(
-              Routes.login,
-              arguments: UserRole.coach,
-            );
+            context.pushNamedAndRemoveUntil(Routes.login);
           },
           registerCoachFailure: _showMessage,
           specializationsFailure: _showMessage,
@@ -505,10 +501,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                             prefix: 'Already have an account? ',
                             link: 'Login',
                             onLinkTap: () {
-                              context.pushReplacementNamed(
-                                Routes.login,
-                                arguments: UserRole.coach,
-                              );
+                              context.pushReplacementNamed(Routes.login);
                             },
                           ),
                         ],

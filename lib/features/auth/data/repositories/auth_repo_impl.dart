@@ -31,14 +31,9 @@ class AuthRepoImpl implements AuthRepository {
   Future<ApiResult<UserEntity>> login({
     required String phone,
     required String password,
-    required UserRole role,
   }) async {
     final body = LoginRequestBodyModel(phone: phone, password: password);
-    final result = await safeApiCall(
-      () => role == UserRole.coach
-          ? _authServices.loginCoach(body)
-          : _authServices.login(body),
-    );
+    final result = await safeApiCall(() => _authServices.login(body));
     return await result.when(
       success: (data) async {
         await LocalStorageHelper.saveToken(data.token);

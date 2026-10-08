@@ -5,6 +5,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
+import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach_subscription_card.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach_workspace_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,6 +23,8 @@ class CoachRequestsScreen extends StatelessWidget {
       body: SafeArea(
         child: BlocBuilder<CoachWorkspaceCubit, CoachWorkspaceState>(
           builder: (context, state) {
+            final items = state.visibleSubscriptions;
+
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -37,7 +40,10 @@ class CoachRequestsScreen extends StatelessWidget {
                       else
                         SizedBox(width: 8.w),
                       Expanded(
-                        child: Text('Plan requests', style: Styles.headlineMd),
+                        child: Text(
+                          'Subscriptions',
+                          style: Styles.headlineMd,
+                        ),
                       ),
                     ],
                   ),
@@ -45,7 +51,7 @@ class CoachRequestsScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Text(
-                    'Clients request your published plans. Accept to assign, or reject if it is not a fit.',
+                    'Monthly coaching requests and ready-plan purchases appear here. Accept to activate at the saved price.',
                     style: Styles.bodyMd,
                   ),
                 ),
@@ -65,30 +71,30 @@ class CoachRequestsScreen extends StatelessWidget {
                   child: RefreshIndicator(
                     color: AppColors.primary,
                     onRefresh: context.read<CoachWorkspaceCubit>().refresh,
-                    child: state.visibleRequests.isEmpty
+                    child: items.isEmpty
                         ? ListView(
                             children: [
                               CoachEmptyState(
                                 icon: Icons.inbox_outlined,
-                                title: 'No requests',
+                                title: 'No subscriptions',
                                 message: state.requestFilter ==
                                         CoachRequestFilter.pending
-                                    ? 'You are caught up. New requests will show here.'
-                                    : 'No plan requests yet.',
+                                    ? 'You are caught up. New subscription requests will show here.'
+                                    : 'No subscription history yet.',
                               ),
                             ],
                           )
                         : ListView.separated(
                             padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
-                            itemCount: state.visibleRequests.length,
-                            separatorBuilder: (_, _) => SizedBox(height: 12.h),
+                            itemCount: items.length,
+                            separatorBuilder: (_, __) => SizedBox(height: 12.h),
                             itemBuilder: (context, index) {
-                              final request = state.visibleRequests[index];
-                              return CoachRequestCard(
-                                request: request,
+                              final subscription = items[index];
+                              return CoachSubscriptionCard(
+                                subscription: subscription,
                                 onTap: () => context.pushNamed(
-                                  Routes.coachRequestDetail,
-                                  arguments: request.id,
+                                  Routes.coachSubscriptionDetail,
+                                  arguments: subscription.id,
                                 ),
                               );
                             },

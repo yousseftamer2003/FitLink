@@ -2,6 +2,8 @@ import 'package:fitlink_user/core/apis/api_result.dart';
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:fitlink_user/features/plans/domain/repositories/plans_repository.dart';
 import 'package:fitlink_user/features/profile/domain/repositories/profile_repository.dart';
+import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
+import 'package:fitlink_user/features/subscriptions/domain/repositories/subscriptions_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'coach_workspace_state.dart';
@@ -10,8 +12,10 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
   CoachWorkspaceCubit({
     required CoachPlansRepository coachPlansRepository,
     required ProfileRepository profileRepository,
+    required SubscriptionsRepository subscriptionsRepository,
   })  : _plansRepository = coachPlansRepository,
         _profileRepository = profileRepository,
+        _subscriptionsRepository = subscriptionsRepository,
         super(
           CoachWorkspaceState(
             profile: _emptyProfile,
@@ -20,6 +24,7 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
 
   final CoachPlansRepository _plansRepository;
   final ProfileRepository _profileRepository;
+  final SubscriptionsRepository _subscriptionsRepository;
 
   static const _emptyProfile = CoachWorkspaceProfile(
     id: '',
@@ -39,22 +44,28 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
     transformations: [],
   );
 
+  void _emitIfOpen(CoachWorkspaceState next) {
+    if (isClosed) return;
+    emit(next);
+  }
+
   void setPlanFilter(CoachPlanFilter filter) {
     if (state.planFilter == filter) return;
-    emit(state.copyWith(planFilter: filter));
+    _emitIfOpen(state.copyWith(planFilter: filter));
   }
 
   void setRequestFilter(CoachRequestFilter filter) {
     if (state.requestFilter == filter) return;
-    emit(state.copyWith(requestFilter: filter));
+    _emitIfOpen(state.copyWith(requestFilter: filter));
   }
 
   void setClientQuery(String query) {
-    emit(state.copyWith(clientQuery: query));
+    _emitIfOpen(state.copyWith(clientQuery: query));
   }
 
   Future<void> load({bool refresh = false}) async {
-    emit(
+    if (isClosed) return;
+    _emitIfOpen(
       state.copyWith(
         isRefreshing: refresh,
         isLoading: !refresh,
@@ -64,6 +75,9 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
     final profileResult = await _profileRepository.getCoachProfile();
     final plansResult = await _plansRepository.listPlans();
     final requestsResult = await _plansRepository.listRequests();
+    final subscriptionsResult =
+        await _subscriptionsRepository.listCoachSubscriptions();
+    if (isClosed) return;
 
     var profile = state.profile;
     var error = state.errorMessage;
@@ -84,33 +98,80 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
       failure: (e) => error = e.message,
     );
 
-    final clients = requests
-        .where((r) => r.status == CoachAssignmentStatus.active)
-        .map(
-          (r) => CoachClient(
-            id: r.clientId,
-            name: r.clientName,
-            planTitle: r.planTitle,
-            goal: r.clientGoal,
-            currentDay: 1,
-            durationDays: state.planById(r.planId)?.durationDays ?? 28,
-            status: r.status,
-            startedAtLabel: r.requestedAtLabel,
-          ),
-        )
-        .toList();
+    var subscriptions = state.subscriptions;
+    subscriptionsResult.when(
+      success: (data) => subscriptions = data,
+      failure: (e) => error = e.message,
+    );
 
-    emit(
+    final clients = _buildClients(
+      requests: requests,
+      subscriptions: subscriptions,
+      plans: plans,
+    );
+
+    _emitIfOpen(
       state.copyWith(
         profile: profile,
         plans: plans,
         requests: requests,
+        subscriptions: subscriptions,
         clients: clients,
         isRefreshing: false,
         isLoading: false,
         errorMessage: error,
       ),
     );
+  }
+
+  List<CoachClient> _buildClients({
+    required List<CoachPlanRequest> requests,
+    required List<SubscriptionEntity> subscriptions,
+    required List<CoachPlan> plans,
+  }) {
+    CoachPlan? planById(String id) {
+      for (final plan in plans) {
+        if (plan.id == id) return plan;
+      }
+      return null;
+    }
+
+    final clients = <String, CoachClient>{};
+
+    for (final request in requests) {
+      if (request.status != CoachAssignmentStatus.active) continue;
+      clients[request.clientId] = CoachClient(
+        id: request.clientId,
+        name: request.clientName,
+        planTitle: request.planTitle,
+        goal: request.clientGoal,
+        currentDay: 1,
+        durationDays: planById(request.planId)?.durationDays ?? 28,
+        status: request.status,
+        startedAtLabel: request.requestedAtLabel,
+      );
+    }
+
+    for (final subscription in subscriptions) {
+      if (subscription.status != SubscriptionStatus.active) continue;
+      final title = subscription.displayTitle;
+      final goal = subscription.clientGoal ?? '—';
+      final name = subscription.clientName ?? 'Client';
+      clients[subscription.clientId] = CoachClient(
+        id: subscription.clientId,
+        name: name,
+        planTitle: title,
+        goal: goal,
+        currentDay: 1,
+        durationDays: subscription.type == SubscriptionType.monthly
+            ? 30
+            : planById(subscription.trainingPlanId ?? '')?.durationDays ?? 28,
+        status: CoachAssignmentStatus.active,
+        startedAtLabel: subscription.startedAt ?? subscription.endsAt,
+      );
+    }
+
+    return clients.values.toList();
   }
 
   Future<void> refresh() => load(refresh: true);
@@ -122,7 +183,8 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
     );
     result.when(
       success: (_) => load(refresh: true),
-      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
     );
   }
 
@@ -130,7 +192,33 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
     final result = await _plansRepository.rejectRequest(requestId);
     result.when(
       success: (_) => load(refresh: true),
-      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
+    );
+  }
+
+  Future<void> acceptSubscription(
+    String subscriptionId, {
+    String? startedAt,
+  }) async {
+    final result = await _subscriptionsRepository.acceptCoachSubscription(
+      subscriptionId: subscriptionId,
+      startedAt: startedAt,
+    );
+    result.when(
+      success: (_) => load(refresh: true),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
+    );
+  }
+
+  Future<void> rejectSubscription(String subscriptionId) async {
+    final result =
+        await _subscriptionsRepository.rejectCoachSubscription(subscriptionId);
+    result.when(
+      success: (_) => load(refresh: true),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
     );
   }
 
@@ -150,7 +238,8 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
         : await _plansRepository.updatePlan(plan);
     result.when(
       success: (_) => load(refresh: true),
-      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
     );
   }
 
@@ -158,7 +247,8 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
     final result = await _plansRepository.deletePlan(planId);
     result.when(
       success: (_) => load(refresh: true),
-      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
     );
   }
 
@@ -166,7 +256,8 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
     final result = await _plansRepository.addMeal(planId, meal);
     result.when(
       success: (_) => load(refresh: true),
-      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
     );
   }
 
@@ -174,7 +265,8 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
     final result = await _plansRepository.addExercise(planId, exercise);
     result.when(
       success: (_) => load(refresh: true),
-      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
     );
   }
 
@@ -195,16 +287,18 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
       ),
     );
     result.when(
-      success: (updated) => emit(state.copyWith(profile: updated)),
-      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+      success: (updated) => _emitIfOpen(state.copyWith(profile: updated)),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
     );
   }
 
   Future<void> deleteAccount(String password) async {
     final result = await _profileRepository.deleteCoachAccount(password);
     result.when(
-      success: (_) => emit(state.copyWith(accountDeleted: true)),
-      failure: (error) => emit(state.copyWith(errorMessage: error.message)),
+      success: (_) => _emitIfOpen(state.copyWith(accountDeleted: true)),
+      failure: (error) =>
+          _emitIfOpen(state.copyWith(errorMessage: error.message)),
     );
   }
 }

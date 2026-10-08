@@ -21,6 +21,7 @@ class Routes {
   static const String coachPlanEditor = '/coach-plan-editor';
   static const String coachRequests = '/coach-requests';
   static const String coachRequestDetail = '/coach-request-detail';
+  static const String coachSubscriptionDetail = '/coach-subscription-detail';
   static const String coachClients = '/coach-clients';
   static const String coachEditProfile = '/coach-edit-profile';
   static const String userPlans = '/user-plans';

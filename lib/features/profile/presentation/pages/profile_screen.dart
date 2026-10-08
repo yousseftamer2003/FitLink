@@ -122,7 +122,7 @@ class _ProfileBody extends StatelessWidget {
                       ),
                       ProfileMenuTile(
                         iconPath: ProfileAssets.menuSubscription,
-                        label: 'My Plans',
+                        label: 'Plans & subscriptions',
                         onTap: () => context.pushNamed(Routes.userPlans),
                       ),
                       BlocBuilder<NotificationsCubit, NotificationsState>(

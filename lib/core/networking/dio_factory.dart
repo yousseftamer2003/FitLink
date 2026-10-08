@@ -7,7 +7,6 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 bool _isPublicAuthPath(String path) {
   return path.contains(ApiEndPoints.login) ||
-      path.contains(ApiEndPoints.loginCoach) ||
       path.contains(ApiEndPoints.register) ||
       path.contains(ApiEndPoints.registerCoach);
 }

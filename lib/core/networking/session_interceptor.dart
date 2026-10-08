@@ -14,7 +14,6 @@ class SessionInterceptor extends Interceptor {
     final isAuthLogout = path.contains(ApiEndPoints.logout);
     final isPublicAuth =
         path.contains(ApiEndPoints.login) ||
-        path.contains(ApiEndPoints.loginCoach) ||
         path.contains(ApiEndPoints.register) ||
         path.contains(ApiEndPoints.registerCoach);
     if (status == 401 && !isAuthLogout && !isPublicAuth) {

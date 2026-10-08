@@ -24,6 +24,9 @@ import 'package:fitlink_user/features/profile/data/repositories/profile_repo_imp
 import 'package:fitlink_user/features/profile/data/services/profile_services.dart';
 import 'package:fitlink_user/features/profile/domain/repositories/profile_repository.dart';
 import 'package:fitlink_user/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:fitlink_user/features/subscriptions/data/repositories/subscriptions_repo_impl.dart';
+import 'package:fitlink_user/features/subscriptions/data/services/subscriptions_services.dart';
+import 'package:fitlink_user/features/subscriptions/domain/repositories/subscriptions_repository.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -85,12 +88,25 @@ Future<void> setupGetIt() async {
     () => CoachPlansRepoImpl(coachPlansServices: getIt<CoachPlansServices>()),
   );
   getIt.registerFactory<UserPlansCubit>(
-    () => UserPlansCubit(userPlansRepository: getIt<UserPlansRepository>()),
+    () => UserPlansCubit(
+      userPlansRepository: getIt<UserPlansRepository>(),
+      subscriptionsRepository: getIt<SubscriptionsRepository>(),
+    ),
   );
+
+  getIt.registerLazySingleton<SubscriptionsServices>(
+    () => SubscriptionsServices(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<SubscriptionsRepository>(
+    () => SubscriptionsRepoImpl(
+      subscriptionsServices: getIt<SubscriptionsServices>(),
+    ),
+  );
+
   getIt.registerFactory<CoachDetailCubit>(
     () => CoachDetailCubit(
       marketplaceRepository: getIt<MarketplaceRepository>(),
-      userPlansRepository: getIt<UserPlansRepository>(),
+      subscriptionsRepository: getIt<SubscriptionsRepository>(),
     ),
   );
 
@@ -107,6 +123,7 @@ Future<void> setupGetIt() async {
     () => CoachWorkspaceCubit(
       coachPlansRepository: getIt<CoachPlansRepository>(),
       profileRepository: getIt<ProfileRepository>(),
+      subscriptionsRepository: getIt<SubscriptionsRepository>(),
     ),
   );
 }

@@ -4,9 +4,8 @@ class ApiEndPoints {
   static const String baseUrl = AppConfig.baseUrl;
 
   static const String register = '/auth/user/register';
-  static const String login = '/auth/user/login';
+  static const String login = '/auth/login';
   static const String registerCoach = '/auth/coach/register';
-  static const String loginCoach = '/auth/coach/login';
   static const String getUser = '/auth/me';
   static const String logout = '/auth/logout';
   static const String specializations = '/specializations';
@@ -22,6 +21,9 @@ class ApiEndPoints {
   static const String userPlan = '/user/plans/{plan}';
   static const String userPlanRequest = '/user/plans/{plan}/request';
   static const String userPlanRequests = '/user/plan-requests';
+  static const String userSubscriptions = '/user/subscriptions';
+  static const String userCoachSubscriptions =
+      '/user/coaches/{coach}/subscriptions';
   static const String userProfile = '/user/profile';
   static const String userAccount = '/user/account';
 
@@ -35,6 +37,11 @@ class ApiEndPoints {
       '/coach/plan-requests/{assignment}/accept';
   static const String coachPlanRequestReject =
       '/coach/plan-requests/{assignment}/reject';
+  static const String coachSubscriptions = '/coach/subscriptions';
+  static const String coachSubscriptionAccept =
+      '/coach/subscriptions/{subscription}/accept';
+  static const String coachSubscriptionReject =
+      '/coach/subscriptions/{subscription}/reject';
   static const String coachPlanMeals = '/coach/plans/{plan}/meals';
   static const String coachPlanMeal = '/coach/plans/{plan}/meals/{meal}';
   static const String coachPlanExercises = '/coach/plans/{plan}/exercises';
