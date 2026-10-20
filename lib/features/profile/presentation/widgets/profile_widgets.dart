@@ -311,15 +311,17 @@ class ProfileSettingsCard extends StatelessWidget {
 class ProfileMenuTile extends StatelessWidget {
   const ProfileMenuTile({
     super.key,
-    required this.iconPath,
+    this.iconPath,
+    this.icon,
     required this.label,
     required this.onTap,
     this.trailing,
     this.showDivider = true,
     this.showUnreadDot = false,
-  });
+  }) : assert(iconPath != null || icon != null);
 
-  final String iconPath;
+  final String? iconPath;
+  final IconData? icon;
   final String label;
   final VoidCallback onTap;
   final Widget? trailing;
@@ -351,11 +353,13 @@ class ProfileMenuTile extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
-                    child: SvgPicture.asset(
-                      iconPath,
-                      width: 18.w,
-                      height: 18.w,
-                    ),
+                    child: icon != null
+                        ? Icon(icon, size: 18.w, color: AppColors.primary)
+                        : SvgPicture.asset(
+                            iconPath!,
+                            width: 18.w,
+                            height: 18.w,
+                          ),
                   ),
                   SizedBox(width: 24.w),
                   Expanded(

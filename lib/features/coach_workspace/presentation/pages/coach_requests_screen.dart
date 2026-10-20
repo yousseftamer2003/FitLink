@@ -2,19 +2,28 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach_subscription_card.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach_workspace_widgets.dart';
+import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CoachRequestsScreen extends StatelessWidget {
+enum _SubscriptionListTab { pending, active, all }
+
+class CoachRequestsScreen extends StatefulWidget {
   const CoachRequestsScreen({super.key, this.showBackButton = false});
 
   final bool showBackButton;
+
+  @override
+  State<CoachRequestsScreen> createState() => _CoachRequestsScreenState();
+}
+
+class _CoachRequestsScreenState extends State<CoachRequestsScreen> {
+  _SubscriptionListTab _tab = _SubscriptionListTab.pending;
 
   @override
   Widget build(BuildContext context) {
@@ -23,16 +32,17 @@ class CoachRequestsScreen extends StatelessWidget {
       body: SafeArea(
         child: BlocBuilder<CoachWorkspaceCubit, CoachWorkspaceState>(
           builder: (context, state) {
-            final items = state.visibleSubscriptions;
+            final items = _itemsFor(state);
+            final pendingCount = state.pendingRequestCount;
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: EdgeInsets.fromLTRB(8.w, 8.h, 16.w, 8.h),
+                  padding: EdgeInsets.fromLTRB(8.w, 8.h, 8.w, 8.h),
                   child: Row(
                     children: [
-                      if (showBackButton)
+                      if (widget.showBackButton)
                         IconButton(
                           onPressed: context.pop,
                           icon: const Icon(Icons.arrow_back_rounded),
@@ -45,25 +55,47 @@ class CoachRequestsScreen extends StatelessWidget {
                           style: Styles.headlineMd,
                         ),
                       ),
+                      TextButton(
+                        onPressed: () => setState(
+                          () => _tab = _SubscriptionListTab.all,
+                        ),
+                        child: Text(
+                          'View all',
+                          style: Styles.labelLg.copyWith(
+                            color: _tab == _SubscriptionListTab.all
+                                ? AppColors.primary
+                                : AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text(
-                    'Monthly coaching requests and ready-plan purchases appear here. Accept to activate at the saved price.',
-                    style: Styles.bodyMd,
-                  ),
-                ),
-                SizedBox(height: 16.h),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: CoachFilterChips<CoachRequestFilter>(
-                    options: CoachRequestFilter.values,
-                    selected: state.requestFilter,
-                    labelOf: (filter) => filter.label,
-                    onSelected:
-                        context.read<CoachWorkspaceCubit>().setRequestFilter,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _SubscriptionTab(
+                          label: 'Pending',
+                          selected: _tab == _SubscriptionListTab.pending,
+                          badge: pendingCount,
+                          onTap: () => setState(
+                            () => _tab = _SubscriptionListTab.pending,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: _SubscriptionTab(
+                          label: 'Active',
+                          selected: _tab == _SubscriptionListTab.active,
+                          onTap: () => setState(
+                            () => _tab = _SubscriptionListTab.active,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 SizedBox(height: 16.h),
@@ -73,18 +105,17 @@ class CoachRequestsScreen extends StatelessWidget {
                     onRefresh: context.read<CoachWorkspaceCubit>().refresh,
                     child: items.isEmpty
                         ? ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
                             children: [
                               CoachEmptyState(
                                 icon: Icons.inbox_outlined,
-                                title: 'No subscriptions',
-                                message: state.requestFilter ==
-                                        CoachRequestFilter.pending
-                                    ? 'You are caught up. New subscription requests will show here.'
-                                    : 'No subscription history yet.',
+                                title: _emptyTitle,
+                                message: _emptyMessage,
                               ),
                             ],
                           )
                         : ListView.separated(
+                            physics: const AlwaysScrollableScrollPhysics(),
                             padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
                             itemCount: items.length,
                             separatorBuilder: (_, __) => SizedBox(height: 12.h),
@@ -104,6 +135,106 @@ class CoachRequestsScreen extends StatelessWidget {
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+
+  List<SubscriptionEntity> _itemsFor(CoachWorkspaceState state) {
+    switch (_tab) {
+      case _SubscriptionListTab.pending:
+        return state.pendingSubscriptions;
+      case _SubscriptionListTab.active:
+        return state.subscriptions
+            .where((item) => item.status == SubscriptionStatus.active)
+            .toList();
+      case _SubscriptionListTab.all:
+        return state.subscriptions;
+    }
+  }
+
+  String get _emptyTitle {
+    switch (_tab) {
+      case _SubscriptionListTab.pending:
+        return 'No pending requests';
+      case _SubscriptionListTab.active:
+        return 'No active subscriptions';
+      case _SubscriptionListTab.all:
+        return 'No subscriptions';
+    }
+  }
+
+  String get _emptyMessage {
+    switch (_tab) {
+      case _SubscriptionListTab.pending:
+        return 'New requests will show here.';
+      case _SubscriptionListTab.active:
+        return 'Accepted subscriptions will show here.';
+      case _SubscriptionListTab.all:
+        return 'Subscription history will show here.';
+    }
+  }
+}
+
+class _SubscriptionTab extends StatelessWidget {
+  const _SubscriptionTab({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.badge = 0,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final int badge;
+
+  @override
+  Widget build(BuildContext context) {
+    final foreground = selected ? AppColors.onPrimary : AppColors.onSurfaceVariant;
+    final badgeColor = selected ? AppColors.onPrimary : AppColors.tertiary;
+    final badgeTextColor =
+        selected ? AppColors.primary : AppColors.onTertiary;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999.r),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: 48.h),
+          child: Ink(
+            decoration: BoxDecoration(
+              color: selected ? AppColors.primary : AppColors.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(999.r),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  label,
+                  style: Styles.labelLg.copyWith(color: foreground),
+                ),
+                if (badge > 0) ...[
+                  SizedBox(width: 8.w),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 2.h),
+                    decoration: BoxDecoration(
+                      color: badgeColor,
+                      borderRadius: BorderRadius.circular(999.r),
+                    ),
+                    child: Text(
+                      badge > 99 ? '99+' : '$badge',
+                      style: Styles.labelSm.copyWith(
+                        color: badgeTextColor,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );

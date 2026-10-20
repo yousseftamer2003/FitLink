@@ -26,4 +26,6 @@ class Routes {
   static const String coachEditProfile = '/coach-edit-profile';
   static const String userPlans = '/user-plans';
   static const String userPlanDetail = '/user-plan-detail';
+  static const String conversations = '/conversations';
+  static const String chatThread = '/chat-thread';
 }

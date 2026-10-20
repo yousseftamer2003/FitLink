@@ -8,6 +8,11 @@ import 'package:fitlink_user/features/auth/presentation/ui/pages/login_screen.da
 import 'package:fitlink_user/features/auth/presentation/ui/pages/otp_verification_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/register_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/reset_password_screen.dart';
+import 'package:fitlink_user/features/chat/presentation/chat_thread_args.dart';
+import 'package:fitlink_user/features/chat/presentation/cubit/chat_thread_cubit.dart';
+import 'package:fitlink_user/features/chat/presentation/cubit/conversations_cubit.dart';
+import 'package:fitlink_user/features/chat/presentation/ui/pages/chat_thread_screen.dart';
+import 'package:fitlink_user/features/chat/presentation/ui/pages/conversations_screen.dart';
 import 'package:fitlink_user/features/coach_profile/presentation/cubit/coach_detail_cubit.dart';
 import 'package:fitlink_user/features/coach_profile/presentation/pages/coach_profile_screen.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
@@ -218,6 +223,27 @@ class AppRouter {
           builder: (_) => BlocProvider(
             create: (_) => getIt<UserPlansCubit>()..loadDetail(planId),
             child: UserPlanDetailScreen(planId: planId),
+          ),
+        );
+      case Routes.conversations:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ConversationsCubit>()..load(),
+            child: const ConversationsScreen(),
+          ),
+        );
+      case Routes.chatThread:
+        final threadArgs = settings.arguments is ChatThreadArgs
+            ? settings.arguments as ChatThreadArgs
+            : ChatThreadArgs(
+                conversationId: settings.arguments is String
+                    ? settings.arguments as String
+                    : null,
+              );
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ChatThreadCubit>()..open(threadArgs),
+            child: ChatThreadScreen(args: threadArgs),
           ),
         );
       case Routes.editProfile:

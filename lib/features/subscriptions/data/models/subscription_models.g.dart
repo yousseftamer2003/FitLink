@@ -89,12 +89,12 @@ SubscriptionCoachSummaryModel _$SubscriptionCoachSummaryModelFromJson(
   Map<String, dynamic> json,
 ) => SubscriptionCoachSummaryModel(
   id: json['id'] as String,
-  name: json['name'] as String,
+  name: _readCoachName(json, 'full_name') as String,
 );
 
 Map<String, dynamic> _$SubscriptionCoachSummaryModelToJson(
   SubscriptionCoachSummaryModel instance,
-) => <String, dynamic>{'id': instance.id, 'name': instance.name};
+) => <String, dynamic>{'id': instance.id, 'full_name': instance.name};
 
 SubscriptionClientSummaryModel _$SubscriptionClientSummaryModelFromJson(
   Map<String, dynamic> json,

@@ -183,6 +183,11 @@ class CoachProfileHubScreen extends StatelessWidget {
                               onTap: () =>
                                   context.pushNamed(Routes.coachEditProfile),
                             ),
+                            ProfileMenuTile(
+                              icon: Icons.chat_bubble_outline_rounded,
+                              label: 'Messages',
+                              onTap: () => context.pushNamed(Routes.conversations),
+                            ),
                             BlocBuilder<NotificationsCubit, NotificationsState>(
                               builder: (context, notifState) {
                                 return ProfileMenuTile(

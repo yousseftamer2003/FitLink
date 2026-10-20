@@ -105,10 +105,19 @@ class SubscriptionCoachSummaryModel {
   SubscriptionCoachSummaryModel({required this.id, required this.name});
 
   final String id;
+
+  /// Nested coach payloads use `full_name`. Some list payloads use `name`.
+  @JsonKey(name: 'full_name', readValue: _readCoachName)
   final String name;
 
   factory SubscriptionCoachSummaryModel.fromJson(Map<String, dynamic> json) =>
       _$SubscriptionCoachSummaryModelFromJson(json);
+}
+
+Object? _readCoachName(Map<dynamic, dynamic> json, String key) {
+  final value = json['full_name'] ?? json['name'];
+  if (value == null) return '';
+  return value.toString();
 }
 
 @JsonSerializable()

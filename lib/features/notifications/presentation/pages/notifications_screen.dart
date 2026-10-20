@@ -132,6 +132,11 @@ class NotificationsScreen extends StatelessWidget {
   void _onNotificationTap(BuildContext context, AppNotification item) {
     context.read<NotificationsCubit>().markAsRead(item.id);
 
+    if (item.type == NotificationType.message) {
+      context.pushNamed(Routes.conversations);
+      return;
+    }
+
     if (item.type == NotificationType.system) {
       context.openEditProfile();
       return;

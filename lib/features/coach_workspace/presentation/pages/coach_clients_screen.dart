@@ -1,6 +1,7 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach_workspace_widgets.dart';
@@ -8,6 +9,7 @@ import 'package:fitlink_user/features/home/presentation/widgets/home_search_bar.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class CoachClientsScreen extends StatelessWidget {
   const CoachClientsScreen({super.key});
@@ -19,6 +21,9 @@ class CoachClientsScreen extends StatelessWidget {
       body: SafeArea(
         child: BlocBuilder<CoachWorkspaceCubit, CoachWorkspaceState>(
           builder: (context, state) {
+            final isLoadingClients = state.clients.isEmpty &&
+                (state.isLoading || state.isRefreshing);
+
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -63,7 +68,9 @@ class CoachClientsScreen extends StatelessWidget {
                 ],
                 SizedBox(height: 16.h),
                 Expanded(
-                  child: state.visibleClients.isEmpty
+                  child: isLoadingClients
+                      ? const _ClientsSkeleton()
+                      : state.visibleClients.isEmpty
                       ? ListView(
                           children: const [
                             CoachEmptyState(
@@ -147,5 +154,32 @@ class CoachClientsScreen extends StatelessWidget {
       },
     );
     cubit.setClientQuery(result ?? current);
+  }
+}
+
+class _ClientsSkeleton extends StatelessWidget {
+  const _ClientsSkeleton();
+
+  static const _placeholder = CoachClient(
+    id: 'loading',
+    name: 'Client name',
+    planTitle: 'Training plan',
+    goal: 'Fat loss',
+    currentDay: 4,
+    durationDays: 30,
+    status: CoachAssignmentStatus.active,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeletonizer(
+      child: ListView.separated(
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+        itemCount: 4,
+        separatorBuilder: (_, _) => SizedBox(height: 12.h),
+        itemBuilder: (_, _) => const CoachClientCard(client: _placeholder),
+      ),
+    );
   }
 }

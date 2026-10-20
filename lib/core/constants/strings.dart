@@ -47,6 +47,13 @@ class ApiEndPoints {
   static const String coachPlanExercises = '/coach/plans/{plan}/exercises';
   static const String coachPlanExercise =
       '/coach/plans/{plan}/exercises/{exercise}';
+
+  static const String chatConversations = '/chat/conversations';
+  static const String chatMessages = '/chat/conversations/{conversation}/messages';
+  static const String chatSend = '/chat/messages/send';
+  static const String chatRead = '/chat/conversations/{conversation}/read';
+  static const String chatPin = '/chat/conversations/{conversation}/pin';
+  static const String broadcastingAuth = '/broadcasting/auth';
 }
 
 class StorageKeys {

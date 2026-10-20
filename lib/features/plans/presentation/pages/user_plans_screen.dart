@@ -4,6 +4,7 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/async_state_views.dart';
 import 'package:fitlink_user/features/plans/presentation/cubit/user_plans_cubit.dart';
+import 'package:fitlink_user/features/chat/presentation/chat_thread_args.dart';
 import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
 import 'package:fitlink_user/features/subscriptions/presentation/widgets/subscription_list_tile.dart';
 import 'package:flutter/material.dart';
@@ -76,6 +77,20 @@ class UserPlansScreen extends StatelessWidget {
                                       arguments: item.trainingPlanId,
                                     )
                                 : null,
+                            trailing: IconButton(
+                              tooltip: 'Message',
+                              onPressed: () => context.pushNamed(
+                                Routes.chatThread,
+                                arguments: ChatThreadArgs(
+                                  receiverId: item.coachId,
+                                  peerName: item.coachName ?? 'Coach',
+                                ),
+                              ),
+                              icon: Icon(
+                                Icons.chat_bubble_outline_rounded,
+                                color: AppColors.primary,
+                              ),
+                            ),
                           ),
                         ),
                         SizedBox(height: 16.h),

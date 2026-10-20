@@ -125,6 +125,11 @@ class _ProfileBody extends StatelessWidget {
                         label: 'Plans & subscriptions',
                         onTap: () => context.pushNamed(Routes.userPlans),
                       ),
+                      ProfileMenuTile(
+                        icon: Icons.chat_bubble_outline_rounded,
+                        label: 'Messages',
+                        onTap: () => context.pushNamed(Routes.conversations),
+                      ),
                       BlocBuilder<NotificationsCubit, NotificationsState>(
                         builder: (context, state) {
                           return ProfileMenuTile(

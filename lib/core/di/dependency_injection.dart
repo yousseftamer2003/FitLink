@@ -27,6 +27,12 @@ import 'package:fitlink_user/features/profile/presentation/cubit/profile_cubit.d
 import 'package:fitlink_user/features/subscriptions/data/repositories/subscriptions_repo_impl.dart';
 import 'package:fitlink_user/features/subscriptions/data/services/subscriptions_services.dart';
 import 'package:fitlink_user/features/subscriptions/domain/repositories/subscriptions_repository.dart';
+import 'package:fitlink_user/features/chat/data/realtime/reverb_chat_client.dart';
+import 'package:fitlink_user/features/chat/data/repositories/chat_repo_impl.dart';
+import 'package:fitlink_user/features/chat/data/services/chat_services.dart';
+import 'package:fitlink_user/features/chat/domain/repositories/chat_repository.dart';
+import 'package:fitlink_user/features/chat/presentation/cubit/chat_thread_cubit.dart';
+import 'package:fitlink_user/features/chat/presentation/cubit/conversations_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -100,6 +106,31 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<SubscriptionsRepository>(
     () => SubscriptionsRepoImpl(
       subscriptionsServices: getIt<SubscriptionsServices>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ChatServices>(
+    () => ChatServices(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<ReverbChatClient>(
+    () => ReverbChatClient(tokenProvider: getIt<TokenProvider>()),
+  );
+  getIt.registerLazySingleton<ChatRepository>(
+    () => ChatRepoImpl(
+      chatServices: getIt<ChatServices>(),
+      reverbChatClient: getIt<ReverbChatClient>(),
+    ),
+  );
+  getIt.registerFactory<ConversationsCubit>(
+    () => ConversationsCubit(
+      chatRepository: getIt<ChatRepository>(),
+      authRepository: getIt<AuthRepository>(),
+    ),
+  );
+  getIt.registerFactory<ChatThreadCubit>(
+    () => ChatThreadCubit(
+      chatRepository: getIt<ChatRepository>(),
+      authRepository: getIt<AuthRepository>(),
     ),
   );
 
