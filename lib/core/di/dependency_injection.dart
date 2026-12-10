@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/constants/strings.dart';
 import 'package:fitlink_user/core/helpers/local_storage_helper.dart';
 import 'package:fitlink_user/core/networking/dio_factory.dart';
 import 'package:fitlink_user/core/networking/local_token_storage.dart';
+import 'package:fitlink_user/core/notifications/push_notifications.dart';
 import 'package:fitlink_user/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:fitlink_user/features/auth/data/services/auth_services.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
@@ -52,9 +53,16 @@ Future<void> setupGetIt() async {
     ),
   );
 
+  getIt.registerLazySingleton<PushNotifications>(
+    () => PushNotifications(dio: getIt<Dio>()),
+  );
+
   getIt.registerLazySingleton<AuthServices>(() => AuthServices(getIt<Dio>()));
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepoImpl(authServices: getIt<AuthServices>()),
+    () => AuthRepoImpl(
+      authServices: getIt<AuthServices>(),
+      pushNotifications: getIt<PushNotifications>(),
+    ),
   );
   getIt.registerFactory<AuthCubit>(
     () => AuthCubit(authRepository: getIt<AuthRepository>()),

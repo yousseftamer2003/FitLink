@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "877354099659",
+    "project_id": "fitlink-softora",
+    "storage_bucket": "fitlink-softora.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:877354099659:android:7c55d48e6ae535372f8c4e",
+        "android_client_info": {
+          "package_name": "com.softora.fitlink"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuUhG96WKynDzZtPGjTH7Wr0cLDEJ_--g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

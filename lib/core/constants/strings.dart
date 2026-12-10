@@ -54,6 +54,8 @@ class ApiEndPoints {
   static const String chatRead = '/chat/conversations/{conversation}/read';
   static const String chatPin = '/chat/conversations/{conversation}/pin';
   static const String broadcastingAuth = '/broadcasting/auth';
+
+  static const String deviceTokens = '/device-tokens';
 }
 
 class StorageKeys {

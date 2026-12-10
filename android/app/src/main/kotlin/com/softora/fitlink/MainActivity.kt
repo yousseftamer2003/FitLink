@@ -1,4 +1,4 @@
-package com.example.fitlink_user
+package com.softora.fitlink
 
 import io.flutter.embedding.android.FlutterActivity
 

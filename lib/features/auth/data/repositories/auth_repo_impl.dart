@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/apis/api_result.dart';
 import 'package:fitlink_user/core/constants/strings.dart';
 import 'package:fitlink_user/core/helpers/local_storage_helper.dart';
 import 'package:fitlink_user/core/networking/safe_api_call.dart';
+import 'package:fitlink_user/core/notifications/push_notifications.dart';
 import 'package:fitlink_user/features/auth/data/models/login_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/register_coach_form_mapper.dart';
 import 'package:fitlink_user/features/auth/data/models/register_request_body_model.dart';
@@ -14,9 +15,13 @@ import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
 
 class AuthRepoImpl implements AuthRepository {
-  AuthRepoImpl({required AuthServices authServices})
-    : _authServices = authServices;
+  AuthRepoImpl({
+    required AuthServices authServices,
+    PushNotifications? pushNotifications,
+  }) : _authServices = authServices,
+       _pushNotifications = pushNotifications;
   final AuthServices _authServices;
+  final PushNotifications? _pushNotifications;
 
   @override
   Future<ApiResult<UserEntity>> getUser() async {
@@ -38,6 +43,7 @@ class AuthRepoImpl implements AuthRepository {
       success: (data) async {
         await LocalStorageHelper.saveToken(data.token);
         await LocalStorageHelper.saveRole(data.user.role.name);
+        await _pushNotifications?.syncToken();
         return ApiResult.success(data.user);
       },
       failure: (error) async => ApiResult.failure(error),
@@ -46,6 +52,7 @@ class AuthRepoImpl implements AuthRepository {
 
   @override
   Future<ApiResult<void>> logout() async {
+    await _pushNotifications?.unregister();
     final result = await safeApiCall(_authServices.logout);
     await LocalStorageHelper.clearToken();
     await LocalStorageHelper.clearRole();
@@ -90,6 +97,7 @@ class AuthRepoImpl implements AuthRepository {
       success: (data) async {
         await LocalStorageHelper.saveToken(data.token);
         await LocalStorageHelper.saveRole(data.user.role.name);
+        await _pushNotifications?.syncToken();
         return ApiResult.success(data.user);
       },
       failure: (error) async => ApiResult.failure(error),
