@@ -54,13 +54,13 @@ class ForgotPasswordScreen extends StatelessWidget {
                     AuthIllustrationIcon(iconPath: AuthAssets.resetLock),
                     SizedBox(height: 32.h),
                     Text(
-                      'Forgot Password?',
+                      context.l10n.fpTitle,
                       style: Styles.authScreenTitle,
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      'No worries! Enter your email and\nwe\'ll send you a reset link.',
+                      context.l10n.fpSubtitle,
                       style: Styles.authScreenSubtitle,
                       textAlign: TextAlign.center,
                     ),
@@ -70,14 +70,14 @@ class ForgotPasswordScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           AuthTextField(
-                            label: 'Email Address',
+                            label: context.l10n.coachRegEmailLabel,
                             hint: 'e.g. coach.ahmed@example.com',
                             prefixIconPath: AuthAssets.mail,
                             keyboardType: TextInputType.emailAddress,
                           ),
                           SizedBox(height: 24.h),
                           AuthPrimaryButton(
-                            label: 'Send Link',
+                            label: context.l10n.fpSendLink,
                             onPressed: () {
                               context.pushNamed(Routes.verifyCode);
                             },
@@ -108,7 +108,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                                 color: AppColors.primary,
                               ),
                               SizedBox(width: 4.w),
-                              Text('Back to Login', style: Styles.authLink),
+                              Text(context.l10n.fpBackToLogin, style: Styles.authLink),
                             ],
                           ),
                         ),

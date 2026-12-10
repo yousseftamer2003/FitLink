@@ -84,10 +84,13 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                           ],
                         ),
                         SizedBox(height: 20.h),
-                        Text('$count Coaches Found', style: Styles.resultsCount),
+                        Text(
+                  context.l10n.srCoachesFound(count),
+                  style: Styles.resultsCount,
+                ),
                         SizedBox(height: 8.h),
                         Text(
-                          'Top-tier experts matching your fitness goals and schedule.',
+                          context.l10n.srSubtitle,
                           style: Styles.resultsSubtitle,
                         ),
                         SizedBox(height: 16.h),
@@ -101,10 +104,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                   ),
                 ),
                 if (results.isEmpty)
-                  const SliverToBoxAdapter(
-                    child: AsyncEmptyView(
-                      message: 'No coaches match this search yet.',
-                    ),
+                  SliverToBoxAdapter(
+                    child: AsyncEmptyView(message: context.l10n.srEmpty),
                   )
                 else
                   SliverPadding(
@@ -138,7 +139,9 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                         ),
                       ),
                       child: Text(
-                        state.isLoadingMore ? 'Loading…' : 'Load More Results',
+                        state.isLoadingMore
+                        ? context.l10n.srLoading
+                        : context.l10n.srLoadMore,
                         style: Styles.textWeight600.copyWith(color: AppColors.primary),
                       ),
                     )
@@ -161,8 +164,8 @@ Future<void> _openSpecialtyFilter(BuildContext context) async {
   final specializations = cubit.state.specializations;
   if (specializations.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Specialties are not available yet. Try again.'),
+      SnackBar(
+        content: Text(context.l10n.srSpecialtiesUnavailable),
         behavior: SnackBarBehavior.floating,
       ),
     );

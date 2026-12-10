@@ -2,6 +2,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/home/domain/models/fitness_category.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class CategoryGrid extends StatelessWidget {
   const CategoryGrid({
@@ -103,7 +104,7 @@ class _CategoryCard extends StatelessWidget {
                 if (category.coachCount > 0) ...[
                   SizedBox(height: 4.h),
                   Text(
-                    '${category.coachCount} coaches',
+                    context.l10n.catCoaches(category.coachCount),
                     style: Styles.labelSm.copyWith(
                       color: Colors.white.withValues(alpha: 0.85),
                       fontSize: 11.sp,

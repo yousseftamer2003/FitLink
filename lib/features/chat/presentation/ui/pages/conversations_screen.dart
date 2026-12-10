@@ -19,7 +19,7 @@ class ConversationsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text('Messages', style: Styles.titleLg),
+        title: Text(context.l10n.commonMessages, style: Styles.titleLg),
         backgroundColor: AppColors.background,
         elevation: 0,
       ),
@@ -34,10 +34,7 @@ class ConversationsScreen extends StatelessWidget {
             ),
             success: (currentUserId, conversations) {
               if (conversations.isEmpty) {
-                return const AsyncEmptyView(
-                  message:
-                      'No chats yet. Messaging opens after a coach accepts your subscription.',
-                );
+                return AsyncEmptyView(message: context.l10n.convEmpty);
               }
               return RefreshIndicator(
                 color: AppColors.primary,
@@ -75,7 +72,8 @@ class _ConversationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final peer = conversation.peerOf(currentUserId);
-    final preview = conversation.latestMessage?.preview ?? 'No messages yet';
+    final preview = conversation.latestMessage?.preview ??
+        context.l10n.convNoMessages;
     final unread = conversation.unreadCount;
 
     return Material(
@@ -108,7 +106,7 @@ class _ConversationTile extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            peer.fullName.isEmpty ? 'Chat' : peer.fullName,
+                            peer.fullName.isEmpty ? context.l10n.convChat : peer.fullName,
                             style: Styles.titleLg.copyWith(fontSize: 16.sp),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -151,7 +149,9 @@ class _ConversationTile extends StatelessWidget {
                       ),
                     ),
                   IconButton(
-                    tooltip: conversation.isPinned ? 'Unpin' : 'Pin',
+                    tooltip: conversation.isPinned
+            ? context.l10n.convUnpin
+            : context.l10n.convPin,
                     onPressed: () async {
                       final error = await context
                           .read<ConversationsCubit>()

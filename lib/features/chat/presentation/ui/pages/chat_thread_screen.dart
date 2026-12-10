@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class ChatThreadScreen extends StatefulWidget {
   const ChatThreadScreen({super.key, required this.args});
@@ -84,7 +85,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             child: Text(
-                              'Live updates paused. New messages still send.',
+                              context.l10n.chatLivePaused,
                               style: Styles.labelSm,
                             ),
                           ),
@@ -92,7 +93,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                           child: messages.isEmpty
                               ? Center(
                                   child: Text(
-                                    'Say hello to $peerName',
+                                    context.l10n.chatSayHello(peerName),
                                     style: Styles.bodyMd,
                                   ),
                                 )
@@ -174,8 +175,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
     if (!context.mounted) return;
     if (length > 5 * 1024 * 1024) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Photos must be 5 MB or smaller'),
+        SnackBar(
+          content: Text(context.l10n.chatPhotoTooLarge),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -275,7 +276,7 @@ class _MessageBubble extends StatelessWidget {
                 ),
               ),
             if (message.preview.isNotEmpty &&
-                !(message.type == ChatContentType.image && message.preview == 'Photo'))
+                !(message.type == ChatContentType.image && message.preview == context.l10n.chatPhoto))
               Text(
                 message.preview,
                 style: Styles.bodyMd.copyWith(
@@ -284,7 +285,9 @@ class _MessageBubble extends StatelessWidget {
               ),
             SizedBox(height: 4.h),
             Text(
-              mine && message.isRead ? '$time · Seen' : time,
+              mine && message.isRead
+                ? context.l10n.chatSeen(time)
+                : time,
               style: Styles.labelSm.copyWith(
                 color: mine
                     ? AppColors.onPrimary.withValues(alpha: 0.8)
@@ -318,7 +321,7 @@ class _Composer extends StatelessWidget {
       child: Row(
         children: [
           IconButton(
-            tooltip: 'Send a photo',
+            tooltip: context.l10n.chatSendPhoto,
             onPressed: onImage,
             icon: Icon(
               Icons.image_outlined,
@@ -334,7 +337,7 @@ class _Composer extends StatelessWidget {
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => onSend(),
               decoration: InputDecoration(
-                hintText: 'Message',
+                hintText: context.l10n.chatMessageHint,
                 filled: true,
                 fillColor: AppColors.surfaceContainerLowest,
                 contentPadding: EdgeInsets.symmetric(
@@ -350,7 +353,7 @@ class _Composer extends StatelessWidget {
           ),
           SizedBox(width: 4.w),
           IconButton(
-            tooltip: 'Send',
+            tooltip: context.l10n.chatSend,
             onPressed: sending ? null : onSend,
             icon: sending
                 ? SizedBox(

@@ -10,6 +10,7 @@ import 'package:fitlink_user/features/subscriptions/domain/entities/subscription
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 
 enum _SubscriptionListTab { pending, active, all }
 
@@ -51,7 +52,7 @@ class _CoachRequestsScreenState extends State<CoachRequestsScreen> {
                         SizedBox(width: 8.w),
                       Expanded(
                         child: Text(
-                          'Subscriptions',
+                          context.l10n.plansSubscriptions,
                           style: Styles.headlineMd,
                         ),
                       ),
@@ -60,7 +61,7 @@ class _CoachRequestsScreenState extends State<CoachRequestsScreen> {
                           () => _tab = _SubscriptionListTab.all,
                         ),
                         child: Text(
-                          'View all',
+                          context.l10n.commonViewAll,
                           style: Styles.labelLg.copyWith(
                             color: _tab == _SubscriptionListTab.all
                                 ? AppColors.primary
@@ -77,7 +78,7 @@ class _CoachRequestsScreenState extends State<CoachRequestsScreen> {
                     children: [
                       Expanded(
                         child: _SubscriptionTab(
-                          label: 'Pending',
+                          label: context.l10n.statusPending,
                           selected: _tab == _SubscriptionListTab.pending,
                           badge: pendingCount,
                           onTap: () => setState(
@@ -88,7 +89,7 @@ class _CoachRequestsScreenState extends State<CoachRequestsScreen> {
                       SizedBox(width: 8.w),
                       Expanded(
                         child: _SubscriptionTab(
-                          label: 'Active',
+                          label: context.l10n.plansActive,
                           selected: _tab == _SubscriptionListTab.active,
                           onTap: () => setState(
                             () => _tab = _SubscriptionListTab.active,
@@ -109,8 +110,8 @@ class _CoachRequestsScreenState extends State<CoachRequestsScreen> {
                             children: [
                               CoachEmptyState(
                                 icon: Icons.inbox_outlined,
-                                title: _emptyTitle,
-                                message: _emptyMessage,
+                                title: _emptyTitle(context.l10n),
+                                message: _emptyMessage(context.l10n),
                               ),
                             ],
                           )
@@ -153,25 +154,25 @@ class _CoachRequestsScreenState extends State<CoachRequestsScreen> {
     }
   }
 
-  String get _emptyTitle {
+  String _emptyTitle(AppLocalizations l10n) {
     switch (_tab) {
       case _SubscriptionListTab.pending:
-        return 'No pending requests';
+        return l10n.crqNoPending;
       case _SubscriptionListTab.active:
-        return 'No active subscriptions';
+        return l10n.crqNoActive;
       case _SubscriptionListTab.all:
-        return 'No subscriptions';
+        return l10n.crqNoSubs;
     }
   }
 
-  String get _emptyMessage {
+  String _emptyMessage(AppLocalizations l10n) {
     switch (_tab) {
       case _SubscriptionListTab.pending:
-        return 'New requests will show here.';
+        return l10n.crqNewHere;
       case _SubscriptionListTab.active:
-        return 'Accepted subscriptions will show here.';
+        return l10n.crqAcceptedHere;
       case _SubscriptionListTab.all:
-        return 'Subscription history will show here.';
+        return l10n.crqHistoryHere;
     }
   }
 }

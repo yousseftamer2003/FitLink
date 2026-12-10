@@ -4,6 +4,7 @@ import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 Future<List<SpecializationEntity>?> showSpecializationPicker({
   required BuildContext context,
@@ -71,10 +72,10 @@ class _SpecializationPickerSheetState extends State<_SpecializationPickerSheet> 
             ),
           ),
           SizedBox(height: 16.h),
-          Text('Browse by Specialty', style: Styles.titleLg),
+          Text(context.l10n.spsTitle, style: Styles.titleLg),
           SizedBox(height: 8.h),
           Text(
-            'Choose one or more specialties to find matching coaches.',
+            context.l10n.spsSubtitle,
             style: Styles.bodyMd,
           ),
           SizedBox(height: 16.h),
@@ -112,12 +113,12 @@ class _SpecializationPickerSheetState extends State<_SpecializationPickerSheet> 
           ),
           SizedBox(height: 24.h),
           PrimaryButton(
-            label: 'Show coaches',
+            label: context.l10n.spsShow,
             onPressed: () {
               if (_selected.isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Select at least one specialty.'),
+                  SnackBar(
+                    content: Text(context.l10n.spsError),
                     behavior: SnackBarBehavior.floating,
                   ),
                 );

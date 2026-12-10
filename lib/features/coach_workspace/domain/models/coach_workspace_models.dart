@@ -1,3 +1,5 @@
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
+
 enum CoachPlanStatus { draft, active, archived }
 
 enum CoachMealType {
@@ -44,6 +46,7 @@ class CoachWorkspaceProfile {
     required this.skills,
     required this.certificates,
     required this.transformations,
+    this.publicUrl = '',
     this.pendingApproval = false,
   });
 
@@ -62,6 +65,7 @@ class CoachWorkspaceProfile {
   final List<String> skills;
   final List<CoachCertificate> certificates;
   final List<String> transformations;
+  final String publicUrl;
   final bool pendingApproval;
 
   CoachWorkspaceProfile copyWith({
@@ -77,6 +81,7 @@ class CoachWorkspaceProfile {
     String? availabilityDays,
     List<String>? specializations,
     List<String>? skills,
+    String? publicUrl,
   }) {
     return CoachWorkspaceProfile(
       id: id,
@@ -94,6 +99,7 @@ class CoachWorkspaceProfile {
       skills: skills ?? this.skills,
       certificates: certificates,
       transformations: transformations,
+      publicUrl: publicUrl ?? this.publicUrl,
       pendingApproval: pendingApproval,
     );
   }
@@ -130,13 +136,13 @@ class CoachPlanMeal {
   final int? carbsG;
   final int? fatG;
 
-  String get mealTypeLabel => switch (mealType) {
-        CoachMealType.breakfast => 'Breakfast',
-        CoachMealType.lunch => 'Lunch',
-        CoachMealType.dinner => 'Dinner',
-        CoachMealType.snack => 'Snack',
-        CoachMealType.preWorkout => 'Pre-workout',
-        CoachMealType.postWorkout => 'Post-workout',
+  String mealTypeLabel(AppLocalizations l10n) => switch (mealType) {
+        CoachMealType.breakfast => l10n.mtBreakfast,
+        CoachMealType.lunch => l10n.mtLunch,
+        CoachMealType.dinner => l10n.mtDinner,
+        CoachMealType.snack => l10n.mtSnack,
+        CoachMealType.preWorkout => l10n.mtPreWorkout,
+        CoachMealType.postWorkout => l10n.mtPostWorkout,
       };
 }
 
@@ -161,22 +167,22 @@ class CoachPlanExercise {
   final CoachMuscleGroup muscleGroup;
   final CoachExerciseEquipment equipment;
 
-  String get muscleLabel => switch (muscleGroup) {
-        CoachMuscleGroup.chest => 'Chest',
-        CoachMuscleGroup.back => 'Back',
-        CoachMuscleGroup.legs => 'Legs',
-        CoachMuscleGroup.shoulders => 'Shoulders',
-        CoachMuscleGroup.arms => 'Arms',
-        CoachMuscleGroup.core => 'Core',
-        CoachMuscleGroup.fullBody => 'Full body',
+  String muscleLabel(AppLocalizations l10n) => switch (muscleGroup) {
+        CoachMuscleGroup.chest => l10n.mgChest,
+        CoachMuscleGroup.back => l10n.mgBack,
+        CoachMuscleGroup.legs => l10n.mgLegs,
+        CoachMuscleGroup.shoulders => l10n.mgShoulders,
+        CoachMuscleGroup.arms => l10n.mgArms,
+        CoachMuscleGroup.core => l10n.mgCore,
+        CoachMuscleGroup.fullBody => l10n.mgFullBody,
       };
 
-  String get equipmentLabel => switch (equipment) {
-        CoachExerciseEquipment.bodyweight => 'Bodyweight',
-        CoachExerciseEquipment.dumbbell => 'Dumbbell',
-        CoachExerciseEquipment.bar => 'Bar',
-        CoachExerciseEquipment.machine => 'Machine',
-        CoachExerciseEquipment.none => 'None',
+  String equipmentLabel(AppLocalizations l10n) => switch (equipment) {
+        CoachExerciseEquipment.bodyweight => l10n.eqBodyweight,
+        CoachExerciseEquipment.dumbbell => l10n.eqDumbbell,
+        CoachExerciseEquipment.bar => l10n.eqBar,
+        CoachExerciseEquipment.machine => l10n.eqMachine,
+        CoachExerciseEquipment.none => l10n.eqNone,
       };
 }
 
@@ -207,10 +213,10 @@ class CoachPlan {
   final List<CoachPlanMeal> meals;
   final List<CoachPlanExercise> exercises;
 
-  String get statusLabel => switch (status) {
-        CoachPlanStatus.draft => 'Draft',
-        CoachPlanStatus.active => 'Active',
-        CoachPlanStatus.archived => 'Archived',
+  String statusLabel(AppLocalizations l10n) => switch (status) {
+        CoachPlanStatus.draft => l10n.psDraft,
+        CoachPlanStatus.active => l10n.plansActive,
+        CoachPlanStatus.archived => l10n.psArchived,
       };
 
   CoachPlan copyWith({
@@ -310,17 +316,17 @@ class CoachClient {
 }
 
 extension CoachPlanFilterX on CoachPlanFilter {
-  String get label => switch (this) {
-        CoachPlanFilter.all => 'All',
-        CoachPlanFilter.draft => 'Draft',
-        CoachPlanFilter.active => 'Active',
-        CoachPlanFilter.archived => 'Archived',
+  String label(AppLocalizations l10n) => switch (this) {
+        CoachPlanFilter.all => l10n.filterAll,
+        CoachPlanFilter.draft => l10n.psDraft,
+        CoachPlanFilter.active => l10n.plansActive,
+        CoachPlanFilter.archived => l10n.psArchived,
       };
 }
 
 extension CoachRequestFilterX on CoachRequestFilter {
-  String get label => switch (this) {
-        CoachRequestFilter.pending => 'Pending',
-        CoachRequestFilter.all => 'All',
+  String label(AppLocalizations l10n) => switch (this) {
+        CoachRequestFilter.pending => l10n.statusPending,
+        CoachRequestFilter.all => l10n.filterAll,
       };
 }

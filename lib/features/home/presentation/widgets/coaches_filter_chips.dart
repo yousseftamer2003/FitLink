@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/auth/domain/entities/specialization_entity
 import 'package:fitlink_user/features/home/domain/models/coaches_browse_filter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class CoachesFilterChips extends StatelessWidget {
   const CoachesFilterChips({
@@ -32,7 +33,7 @@ class CoachesFilterChips extends StatelessWidget {
             return Padding(
               padding: EdgeInsets.only(right: 8.w),
               child: _Chip(
-                label: option.label,
+                label: option.label(context.l10n),
                 isSelected: option == selected,
                 onTap: () => onSelected(option),
               ),

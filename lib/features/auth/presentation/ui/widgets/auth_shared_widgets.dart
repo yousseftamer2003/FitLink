@@ -5,6 +5,7 @@ import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.da
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class AuthCard extends StatelessWidget {
   const AuthCard({
@@ -48,9 +49,9 @@ class AuthCard extends StatelessWidget {
 }
 
 class AuthDivider extends StatelessWidget {
-  const AuthDivider({super.key, this.label = 'OR CONTINUE WITH'});
+  const AuthDivider({super.key, this.label});
 
-  final String label;
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +60,10 @@ class AuthDivider extends StatelessWidget {
         Expanded(child: Divider(color: AppColors.outlineVariant, height: 1.h)),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Text(label, style: Styles.authDividerLabel),
+          child: Text(
+            label ?? context.l10n.authOrContinue,
+            style: Styles.authDividerLabel,
+          ),
         ),
         Expanded(child: Divider(color: AppColors.outlineVariant, height: 1.h)),
       ],
@@ -86,7 +90,7 @@ class AuthPrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PrimaryButton(
-      label: isLoading ? 'Please wait...' : label,
+      label: isLoading ? context.l10n.authPleaseWait : label,
       onPressed: isLoading ? () {} : (onPressed ?? () {}),
       icon: Icons.arrow_forward_rounded,
       backgroundColor: AppColors.primary,

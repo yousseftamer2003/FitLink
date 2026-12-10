@@ -7,6 +7,7 @@ import 'package:fitlink_user/features/profile/presentation/constants/profile_ass
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class ProfileHeroCard extends StatelessWidget {
   const ProfileHeroCard({
@@ -184,7 +185,7 @@ class ProfileStatsGrid extends StatelessWidget {
                 iconWidth: 44.w,
                 iconHeight: 50.h,
                 value: '${profile.activePlans}',
-                label: 'Active Plans',
+                label: context.l10n.pwActivePlans,
               ),
             ),
             SizedBox(width: 16.w),
@@ -194,7 +195,7 @@ class ProfileStatsGrid extends StatelessWidget {
                 iconWidth: 46.w,
                 iconHeight: 42.h,
                 value: '${profile.workoutsDone}',
-                label: 'Workouts Done',
+                label: context.l10n.pwWorkoutsDone,
               ),
             ),
           ],
@@ -205,7 +206,7 @@ class ProfileStatsGrid extends StatelessWidget {
           iconWidth: 42.w,
           iconHeight: 51.h,
           value: '${profile.trainingHours}h',
-          label: 'Training Time',
+          label: context.l10n.pwTrainingTime,
         ),
       ],
     );
@@ -295,7 +296,7 @@ class ProfileSettingsCard extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 17.h),
-            child: Text('Account Settings', style: Styles.titleLg),
+            child: Text(context.l10n.pwAccountSettings, style: Styles.titleLg),
           ),
           Divider(
             height: 1.h,
@@ -432,7 +433,7 @@ class ProfileLogoutButton extends StatelessWidget {
               ),
               SizedBox(width: 8.w),
               Text(
-                'Logout',
+                context.l10n.profileLogout,
                 style: Styles.titleLg.copyWith(color: AppColors.error),
               ),
             ],

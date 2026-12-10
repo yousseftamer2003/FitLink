@@ -1,0 +1,899 @@
+{
+  "@@locale": "en",
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navCoaches": "Coaches",
+  "navProfile": "Profile",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingGetStarted": "Get Started",
+  "onboardingPage1Title": "Your Fitness Journey\nStarts Here",
+  "onboardingPage1Subtitle": "Find certified coaches across the Arab world and train on your terms.",
+  "onboardingStatCoaches": "500+ Coaches",
+  "onboardingStatArabWorld": "Arab World",
+  "onboardingStatVerified": "Verified Pros",
+  "onboardingPage2Title": "Work with Professional\nCoaches",
+  "onboardingPage2Subtitle": "Elite training tailored to your goals.",
+  "onboardingFeatureWorkoutTitle": "Workout Plans",
+  "onboardingFeatureWorkoutSubtitle": "Routines built for you.",
+  "onboardingFeatureNutritionTitle": "Nutrition Plans",
+  "onboardingFeatureNutritionSubtitle": "Fuel for performance.",
+  "onboardingFeatureFollowUpTitle": "Daily Follow-up",
+  "onboardingFeatureFollowUpSubtitle": "Chat with your coach.",
+  "onboardingPage3Title": "Become a Coach",
+  "onboardingPage3Subtitle": "Grow your fitness business and reach thousands of clients across the Arab world.",
+  "onboardingStatGrowRevenue": "Grow Revenue",
+  "onboardingStatManageClients": "Manage Clients",
+  "onboardingStatBuildBrand": "Build Brand",
+  "roleChoosePath": "Choose Your Path",
+  "roleQuestion": "How would you like to use FitLink?",
+  "roleClientTitle": "I am a Client",
+  "roleClientSubtitle": "Find a coach and start training.",
+  "roleCoachTitle": "I am a Coach",
+  "roleCoachSubtitle": "Manage clients and grow your business.",
+  "roleContinue": "Continue",
+  "authAlreadyHaveAccount": "Already have an account? ",
+  "authLogin": "Login",
+  "shareProfileLink": "Share my profile link",
+  "shareProfileSubject": "My FitLink profile",
+  "shareProfileMessage": "Train with me on FitLink: {url}",
+  "@shareProfileMessage": {
+    "description": "Share text for the coach public profile link.",
+    "placeholders": {
+      "url": {
+        "type": "String",
+        "example": "https://fitlink.soft-ora.com/c/mona-adel"
+      }
+    }
+  },
+  "shareLinkCopied": "Link copied",
+  "shareLinkUnavailable": "Your public link is not ready yet.",
+  "currencyEgp": "EGP",
+  "languageToggleLabel": "Language",
+  "authWelcomeBack": "Welcome Back",
+  "authSignInSubtitle": "Sign in to continue your journey.",
+  "authPhoneNumber": "Phone Number",
+  "authPassword": "Password",
+  "authForgotPassword": "Forgot Password?",
+  "authPasswordRecoveryUnavailable": "Password recovery is not available yet. Contact support if you need help signing in.",
+  "authSignIn": "Sign In",
+  "authNoAccount": "Don't have an account? ",
+  "authRegister": "Register",
+  "authEnterCredentials": "Please enter your phone number and password.",
+  "homeBrowseBySpecialty": "Browse by Specialty",
+  "homeSeeAll": "See All",
+  "homeFeaturedCoaches": "Featured Coaches",
+  "homeTopRated": "Top Rated This Week",
+  "homeSpecialtiesUnavailable": "Specialties are not available yet. Try again.",
+  "homeTodayDay": "Today · Day {day}",
+  "@homeTodayDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMealsExercises": "{meals} meals · {exercises} exercises",
+  "@homeMealsExercises": {
+    "placeholders": {
+      "meals": {
+        "type": "int"
+      },
+      "exercises": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGoodMorning": "Good morning,",
+  "authMale": "Male",
+  "authFemale": "Female",
+  "authGoalLoseWeight": "Lose Weight",
+  "authGoalBuildMuscle": "Build Muscle",
+  "authGoalStayFit": "Stay Fit",
+  "authGoalEndurance": "Endurance",
+  "authLevelBeginner": "Beginner",
+  "authLevelIntermediate": "Intermediate",
+  "authLevelAdvanced": "Advanced",
+  "authCreateAccount": "Create Account",
+  "authCreateAccountSubtitle": "Join the premier fitness community.",
+  "authFullName": "Full Name",
+  "authNameHint": "Name",
+  "authEmail": "Email",
+  "authConfirmPassword": "Confirm Password",
+  "authGender": "Gender",
+  "authSelectGender": "Select gender",
+  "authDateOfBirth": "Date of Birth",
+  "authHeightCm": "Height (cm)",
+  "authWeightKg": "Weight (kg)",
+  "authGoal": "Goal",
+  "authSelectGoal": "Select your goal",
+  "authExperienceLevel": "Experience Level",
+  "authSelectExperience": "Select experience",
+  "authRegisterButton": "Register",
+  "authFillRequired": "Please fill in all required fields.",
+  "authPasswordsMismatch": "Passwords do not match.",
+  "authAgreeTerms": "Please agree to the Terms & Conditions.",
+  "authTermsAgreePrefix": "I agree to the ",
+  "authTermsAndConditions": "Terms & Conditions",
+  "authAnd": " and ",
+  "authPrivacyPolicy": "Privacy Policy",
+  "authTermsSuffix": " of FitLink.",
+  "coachRegTitle": "Create Coach Account",
+  "coachRegSubtitle": "Submit your profile for admin approval.",
+  "coachRegNameHint": "Your name",
+  "coachRegEmailLabel": "Email Address",
+  "coachRegBio": "Bio",
+  "coachRegBioHint": "Tell clients about your coaching",
+  "coachRegYears": "Years of Experience",
+  "coachRegMonthly": "Monthly Subscription",
+  "coachRegSpecializations": "Specializations",
+  "coachRegSpecializationsHint": "Select one or more areas you coach in.",
+  "coachRegSpecializationsError": "Could not load specializations. Tap to retry.",
+  "coachRegOnline": "Available online",
+  "coachRegInPerson": "Available in person",
+  "coachRegCertificate": "Certificate",
+  "coachRegCertTitle": "Certificate Title",
+  "coachRegCertTitleHint": "Certified Personal Trainer",
+  "coachRegIssuer": "Issuer",
+  "coachRegUploadImage": "Upload image",
+  "coachRegMissingFields": "Please fill in name, phone, password, and a certificate with an image.",
+  "coachRegPickSpecialization": "Please select at least one specialization.",
+  "coachRegPriceRequired": "Please enter a monthly subscription price.",
+  "coachRegSubmitted": "Registration submitted. Your account is pending admin approval.",
+  "plansTitle": "Plans & subscriptions",
+  "plansEmpty": "You have no subscriptions or plans yet. Subscribe from a coach profile.",
+  "plansSubscriptions": "Subscriptions",
+  "plansSubscriptionsHint": "Monthly coaching and ready-made plans you requested from coaches.",
+  "plansNoSubscriptions": "No subscriptions yet.",
+  "plansActive": "Active",
+  "commonMessage": "Message",
+  "commonCoach": "Coach",
+  "plansPendingReview": "Pending coach review",
+  "plansPastRequests": "Past requests",
+  "plansAssigned": "Assigned plans",
+  "plansNoAssignments": "No active plan assignments.",
+  "commonPlan": "Plan",
+  "plansStatusDay": "Status: {status} · Day {day}",
+  "plansRequests": "Plan requests",
+  "plansNoRequests": "No pending plan requests.",
+  "plansPlanRequest": "Plan request",
+  "plansDetails": "Plan details",
+  "plansSummaryOnly": "Summary only until the coach accepts.",
+  "commonDay": "Day {day}",
+  "plansMeals": "Meals",
+  "plansDayMeal": "Day {day} · {type}",
+  "plansExercises": "Exercises",
+  "plansDayExercise": "Day {day} · {sets}x{reps}",
+  "wsSubDetails": "Subscription details",
+  "wsSubNotFound": "Subscription not found",
+  "wsSubType": "TYPE",
+  "wsSubOffering": "OFFERING",
+  "wsSubPrice": "PRICE",
+  "wsSubClient": "CLIENT",
+  "wsSubStatus": "Status",
+  "wsSubGoal": "Goal: {goal}",
+  "wsSubMonthlyUntil": "Monthly coaching runs until {date}.",
+  "wsSubPlanStatus": "This plan subscription is {status}.",
+  "wsSubReadyMade": "Ready-made plan",
+  "wsSubMonthlyCoaching": "Monthly online coaching",
+  "wsSubOnlineCoachingPlan": "Online coaching plan",
+  "wsSubAcceptMonthly": "Accept to start one month of online coaching at the saved price.",
+  "wsSubAcceptPlan": "Accept to assign this plan and unlock meals and exercises for the client.",
+  "wsSubMessageClient": "Message client",
+  "wsSubAcceptTitle": "Accept subscription?",
+  "wsSubRejectTitle": "Reject subscription?",
+  "wsSubAcceptedFor": "Accepted for {name}",
+  "wsSubRejected": "Subscription rejected",
+  "wsSubRejectWillNot": "{name} will not receive {title}.",
+  "wsSubAcceptPrompt": "Start one month of online coaching with {name} at {price}?",
+  "commonAccept": "Accept",
+  "commonReject": "Reject",
+  "commonCancel": "Cancel",
+  "wsSubTheEndDate": "the end date",
+  "wsSubClientFallback": "Client",
+  "@plansStatusDay": {
+    "placeholders": {
+      "status": {
+        "type": "Object"
+      },
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "@commonDay": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "@plansDayMeal": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "type": {
+        "type": "Object"
+      }
+    }
+  },
+  "@plansDayExercise": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "sets": {
+        "type": "Object"
+      },
+      "reps": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubMonthlyUntil": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubPlanStatus": {
+    "placeholders": {
+      "status": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubAcceptedFor": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubRejectWillNot": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubAcceptPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "langEnglish": "English",
+  "langArabic": "Arabic",
+  "commonMessages": "Messages",
+  "commonNotifications": "Notifications",
+  "commonDelete": "Delete",
+  "commonSubmitting": "Submitting…",
+  "statusPending": "Pending",
+  "statusRejected": "Rejected",
+  "statusGetPlan": "Get plan",
+  "profilePersonalInfo": "Personal Information",
+  "profileLanguage": "Language",
+  "profileLanguageHint": "Choose the language the app shows.",
+  "profileDeleteAccount": "Delete account",
+  "profileDeleteAccountTitle": "Delete account?",
+  "profileDeleteAccountBody": "This permanently deletes your account. Enter your password to confirm.",
+  "profileLogoutTitle": "Log out?",
+  "profileLogoutClientBody": "You will need to sign in again to access your account.",
+  "profileLogoutCoachBody": "You will need to sign in again to access your coach workspace.",
+  "profileLogout": "Logout",
+  "profileDeleteCoachTitle": "Delete coach account?",
+  "profileDeleteCoachBody": "Account deletion will be wired to the API later.",
+  "hubTitle": "Coach profile",
+  "hubYearsSpecializations": "{years} years · {specializations}",
+  "hubHourly": "Hourly",
+  "hubMonthly": "Monthly",
+  "hubOnline": "Online",
+  "hubInPerson": "In person",
+  "hubCertificates": "Certificates",
+  "hubCertLine": "{title} · {issuer}",
+  "hubEditPublicProfile": "Edit public profile",
+  "hubSpecializations": "Specializations & skills",
+  "cpAbout": "About",
+  "cpSpecializations": "Specializations",
+  "cpExperience": "Experience",
+  "cpCertifications": "Certifications",
+  "cpPlans": "Plans",
+  "cpRateThisCoach": "Rate this coach",
+  "cpPricing": "Pricing",
+  "cpTransformations": "Transformations",
+  "cpAwaitingVerification": "This coach is awaiting identity verification.",
+  "cpRatingHint": "Tap the stars to choose a rating. The submit button will appear after you select one.",
+  "cpSubmitRating": "Submit rating",
+  "cpYearsCoaching": "{years}+ years coaching",
+  "cpTitle": "Coach Profile",
+  "cpFavoritesUnavailable": "Favorites are not available in this API version.",
+  "cpSharingUnavailable": "Sharing is not available yet.",
+  "cpBrowseReadyPlans": "Browse ready plans",
+  "cpOnlineCoaching": "Online coaching",
+  "cpSubscribe": "Subscribe",
+  "cpReadyMadePlans": "Ready-made plans",
+  "@hubYearsSpecializations": {
+    "placeholders": {
+      "years": {
+        "type": "Object"
+      },
+      "specializations": {
+        "type": "Object"
+      }
+    }
+  },
+  "@hubCertLine": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      },
+      "issuer": {
+        "type": "Object"
+      }
+    }
+  },
+  "@cpYearsCoaching": {
+    "placeholders": {
+      "years": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonViewAll": "View all",
+  "chSubtitle": "Manage plans, subscription requests, and active clients.",
+  "chPendingRequests": "{count} pending {word}",
+  "chSubscriptionOne": "subscription",
+  "chSubscriptionMany": "subscriptions",
+  "chEarningsSubtitle": "Monthly coaching and plan purchases",
+  "chActivePlans": "Active plans",
+  "chPendingSubscriptions": "Pending subscriptions",
+  "chActiveClients": "Active clients",
+  "chQuickActions": "Quick actions",
+  "chCreatePlan": "Create plan",
+  "chRequests": "Requests",
+  "chClients": "Clients",
+  "chEditProfile": "Edit profile",
+  "chLatestRequests": "Latest requests",
+  "chNoPendingRequests": "No pending requests. Published plans will appear here when clients request them.",
+  "chHelloCoach": "Hello, Coach {name}",
+  "chNotificationsUnread": "Notifications, {count} unread",
+  "crNotFound": "Request not found",
+  "crDetails": "Request details",
+  "crPlanLabel": "PLAN",
+  "crTheBrief": "The brief",
+  "crAcceptHint": "The client requested this plan. Accept to assign it and unlock full details for them.",
+  "crAcceptTitle": "Accept this request?",
+  "crAssignedTo": "Assigned to {name}",
+  "crRejectTitle": "Reject this request?",
+  "crRejected": "Request rejected",
+  "@chPendingRequests": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "word": {
+        "type": "Object"
+      }
+    }
+  },
+  "@chHelloCoach": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@chNotificationsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@crAssignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonAdd": "Add",
+  "commonName": "Name",
+  "commonEmail": "Email",
+  "commonBio": "Bio",
+  "pdNotFound": "Plan not found",
+  "pdEditPlan": "Edit plan",
+  "pdNoDescription": "No description yet.",
+  "pdDays": "{days} days",
+  "pdNoExercises": "No exercises yet. Add day, sets, reps, muscle group, and equipment.",
+  "pdExerciseLine": "Day {day} · {name}",
+  "pdNoMeals": "No meals yet. Add a day number, name, and meal type.",
+  "pdMealLine": "Day {day} · {type}",
+  "pdMacros": "{calories} kcal · P{protein} C{carbs} F{fat}",
+  "pdNotes": "Notes",
+  "pdDeletePlan": "Delete plan",
+  "pdDeleteTitle": "Delete {title}?",
+  "pdDeleteBody": "This removes the plan and its meals and exercises from this workspace.",
+  "pdAddMeal": "Add meal",
+  "pdDayNumber": "Day number",
+  "pdSaveMeal": "Save meal",
+  "pdAddExercise": "Add exercise",
+  "pdSaveExercise": "Save exercise",
+  "epTitle": "Edit coach profile",
+  "epSubtitle": "These fields match the coach profile API. Photo and intro video will upload later.",
+  "epFullName": "Full name",
+  "epPhone": "Phone",
+  "epYears": "Years of experience",
+  "epHourlyPrice": "Hourly price",
+  "epMonthlyPrice": "Monthly subscription price",
+  "epAvailability": "Availability days",
+  "epSkills": "Skills (comma separated)",
+  "epSaveProfile": "Save profile",
+  "@pdDays": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "@pdExerciseLine": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@pdMealLine": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "type": {
+        "type": "Object"
+      }
+    }
+  },
+  "@pdMacros": {
+    "placeholders": {
+      "calories": {
+        "type": "Object"
+      },
+      "protein": {
+        "type": "Object"
+      },
+      "carbs": {
+        "type": "Object"
+      },
+      "fat": {
+        "type": "Object"
+      }
+    }
+  },
+  "@pdDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "peTitlePriceRequired": "Title and price are required.",
+  "peCreatePlan": "Create plan",
+  "peTitle": "Title",
+  "peTitleHint": "4-week fat loss",
+  "pePrice": "Price",
+  "peDescription": "Description",
+  "peDescriptionHint": "What this plan includes",
+  "peGoal": "Goal",
+  "peGoalHint": "Lose weight",
+  "peDuration": "Duration (days)",
+  "peLevel": "Experience level",
+  "peLevelHint": "Beginner",
+  "peNotes": "Notes",
+  "peNotesHint": "Internal coaching notes",
+  "peStatus": "Status",
+  "peSave": "Save plan",
+  "ntUnreadUpdates": "{count} unread updates",
+  "ntSubtitle": "Booking, message, and payment updates",
+  "ntFindCoach": "Find a coach",
+  "ntToday": "TODAY",
+  "ntEarlier": "EARLIER",
+  "ntEmptyAll": "When a coach replies, confirms a session, or a payment lands, it will show up here.",
+  "ntEmptyBookings": "No booking updates in this list. New session times and confirmations will appear here.",
+  "ntEmptyMessages": "No message alerts right now. Replies from coaches will land in this filter.",
+  "ntEmptyPayments": "No payment updates in this list. Charges and receipts will appear here.",
+  "commonBack": "Back",
+  "ntMarkAllRead": "Mark all read",
+  "ntMarkAsRead": "Mark as read",
+  "@ntUnreadUpdates": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "profileEditTitle": "Edit Profile",
+  "profileEditSubtitle": "Update your photo and personal details.",
+  "profileLocation": "Location",
+  "profileSaveChanges": "Save Changes",
+  "profilePhotoLater": "Photo upload will be available in a later update.",
+  "ntNew": "NEW",
+  "ntRead": "Read",
+  "ntUnread": "Unread",
+  "ntBookingTag": "BOOKING",
+  "ntMessagesTag": "MESSAGES",
+  "ntPaymentTag": "PAYMENT",
+  "ntFitlinkTag": "FITLINK",
+  "ntJustNow": "Just now",
+  "ntMinutesAgo": "{count}m ago",
+  "ntHoursAgo": "{count}h ago",
+  "ntYesterday": "Yesterday",
+  "ntDaysAgo": "{count}d ago",
+  "@ntMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@ntHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@ntDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "mtBreakfast": "Breakfast",
+  "mtLunch": "Lunch",
+  "mtDinner": "Dinner",
+  "mtSnack": "Snack",
+  "mtPreWorkout": "Pre-workout",
+  "mtPostWorkout": "Post-workout",
+  "mgChest": "Chest",
+  "mgBack": "Back",
+  "mgLegs": "Legs",
+  "mgShoulders": "Shoulders",
+  "mgArms": "Arms",
+  "mgCore": "Core",
+  "mgFullBody": "Full body",
+  "eqBodyweight": "Bodyweight",
+  "eqDumbbell": "Dumbbell",
+  "eqBar": "Bar",
+  "eqMachine": "Machine",
+  "eqNone": "None",
+  "psDraft": "Draft",
+  "psArchived": "Archived",
+  "filterAll": "All",
+  "pdExerciseMeta": "{sets}×{reps} · {rest}s rest · {muscle} · {equipment}",
+  "@pdExerciseMeta": {
+    "placeholders": {
+      "sets": {
+        "type": "Object"
+      },
+      "reps": {
+        "type": "Object"
+      },
+      "rest": {
+        "type": "Object"
+      },
+      "muscle": {
+        "type": "Object"
+      },
+      "equipment": {
+        "type": "Object"
+      }
+    }
+  },
+  "ccSubtitle": "People currently assigned to one of your plans.",
+  "ccSearchHint": "Search clients by name or goal...",
+  "ccShowingResults": "Showing results for “{query}”",
+  "ccNoClients": "No assigned clients",
+  "ccNoClientsBody": "Accept a plan request to assign a client. You can also assign a plan later from the API.",
+  "ccSearchTitle": "Search clients",
+  "ccSearchFieldHint": "Name, goal, or plan",
+  "ccSearch": "Search",
+  "crqNoPending": "No pending requests",
+  "crqNoActive": "No active subscriptions",
+  "crqNoSubs": "No subscriptions",
+  "crqNewHere": "New requests will show here.",
+  "crqAcceptedHere": "Accepted subscriptions will show here.",
+  "crqHistoryHere": "Subscription history will show here.",
+  "cpwNoCerts": "No certifications added yet.",
+  "cpwCertLine": "{issuer} · {year}",
+  "cpwGallerySoon": "Transformation gallery coming soon.",
+  "cpwBefore": "Before",
+  "cpwAfter": "After",
+  "cpwMonthlyPlan": "Monthly coaching plan",
+  "cpwMonthlyPlanBody": "Includes programming, check-ins & chat support",
+  "cpwReviews": "{count} reviews",
+  "cpwYears": "Years",
+  "@ccShowingResults": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "@cpwCertLine": {
+    "placeholders": {
+      "issuer": {
+        "type": "Object"
+      },
+      "year": {
+        "type": "Object"
+      }
+    }
+  },
+  "@cpwReviews": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "mccReviews": "({count} reviews)",
+  "mccViewProfileOf": "View {name} profile",
+  "mccViewProfile": "View Profile",
+  "mccScheduleWith": "Schedule with {name}",
+  "mccVerified": "Verified",
+  "mccTopRated": "Top Rated",
+  "mccRemoveSaved": "Remove {name} from saved",
+  "mccSave": "Save {name}",
+  "trsSubtitle": "Based on client reviews this week",
+  "trsTopPick": "Top Pick",
+  "trsViewCoach": "View Coach",
+  "srCoachesFound": "{count} Coaches Found",
+  "srSubtitle": "Top-tier experts matching your fitness goals and schedule.",
+  "srEmpty": "No coaches match this search yet.",
+  "srLoading": "Loading…",
+  "srLoadMore": "Load More Results",
+  "srSpecialtiesUnavailable": "Specialties are not available yet. Try again.",
+  "@mccReviews": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@mccViewProfileOf": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@mccScheduleWith": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@mccRemoveSaved": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@mccSave": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@srCoachesFound": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "chatLivePaused": "Live updates paused. New messages still send.",
+  "chatSayHello": "Say hello to {name}",
+  "chatPhotoTooLarge": "Photos must be 5 MB or smaller",
+  "chatPhoto": "Photo",
+  "chatSeen": "{time} · Seen",
+  "chatSendPhoto": "Send a photo",
+  "chatMessageHint": "Message",
+  "chatSend": "Send",
+  "convEmpty": "No chats yet. Messaging opens after a coach accepts your subscription.",
+  "convNoMessages": "No messages yet",
+  "convChat": "Chat",
+  "convUnpin": "Unpin",
+  "convPin": "Pin",
+  "chatErrLoadAccount": "Could not load your account",
+  "chatErrOpenChat": "Could not open chat",
+  "chatErrTooLong": "Message must be 5000 characters or less",
+  "chatErrNoSubscription": "Open this chat from an active subscription",
+  "@chatSayHello": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@chatSeen": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "cwDays": "{days} days",
+  "cwPlanMeta": "{exercises} exercises · {meals} meals",
+  "cwNewRequest": "NEW REQUEST",
+  "cwPlanDay": "PLAN DAY",
+  "cwGoal": "GOAL",
+  "pwActivePlans": "Active Plans",
+  "pwWorkoutsDone": "Workouts Done",
+  "pwTrainingTime": "Training Time",
+  "pwAccountSettings": "Account Settings",
+  "sePopularGoals": "Popular Goals",
+  "seRecentSearches": "Recent Searches",
+  "seClearAll": "Clear all",
+  "seTrendingCoaches": "Trending Coaches",
+  "sePrompt": "Search to see matching coaches.",
+  "seFieldHint": "Search coaches, specialties...",
+  "seRecentEmpty": "Your recent searches will appear here.",
+  "csFindCoach": "Find your coach",
+  "csNoMatch": "No coaches match this filter yet.",
+  "csCount": "{count} coaches ready to train you — tap a pitch that fits.",
+  "csNoCoaches": "No coaches in this filter",
+  "csNoCoachesBody": "Try another specialty, or browse everyone and save the coaches whose pitch stands out.",
+  "csShowAll": "Show all coaches",
+  "hsCoaches": "Coaches",
+  "hsPlans": "Plans",
+  "hsLive": "Live",
+  "hsMarketplace": "Marketplace",
+  "@cwDays": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "@cwPlanMeta": {
+    "placeholders": {
+      "exercises": {
+        "type": "Object"
+      },
+      "meals": {
+        "type": "Object"
+      }
+    }
+  },
+  "@csCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "scMonthlyCoaching": "MONTHLY COACHING",
+  "scReadyPlan": "READY PLAN",
+  "scActiveUntil": "Active until {date}",
+  "subMonthlyCoaching": "Monthly coaching",
+  "subReadyPlan": "Ready plan",
+  "subUntil": "until {date}",
+  "cplansTitle": "Training plans",
+  "cplansSubtitle": "Publish plans clients can request. Add meals and exercises after you save a draft.",
+  "cplansEmpty": "No plans yet",
+  "cplansEmptyBody": "Create a plan with a title and price, then add meals and exercises.",
+  "fpTitle": "Forgot Password?",
+  "fpSubtitle": "No worries! Enter your email and we will send you a reset link.",
+  "fpSendLink": "Send Link",
+  "fpBackToLogin": "Back to Login",
+  "crReviews": "{rating} ({count} reviews)",
+  "crCoachPhoto": "Coach photo placeholder",
+  "fcPhotoPlaceholder": "Photo placeholder",
+  "fcSpecialist": "Specialist: {name}",
+  "fcBookNow": "Book Now",
+  "homeTodayPlan": "Today’s plan",
+  "homeSpecialtiesError": "Could not load specialties. Tap to retry.",
+  "homeNoCoaches": "No coaches are listed yet.",
+  "nfcAll": "All",
+  "nfcBookings": "Bookings",
+  "nfcMessages": "Messages",
+  "nfcPayments": "Payments",
+  "spsTitle": "Browse by Specialty",
+  "spsSubtitle": "Choose one or more specialties to find matching coaches.",
+  "spsShow": "Show coaches",
+  "spsError": "Select at least one specialty.",
+  "bfTopRated": "Top rated",
+  "bfOnline": "Online",
+  "bfInPerson": "In-person",
+  "navSubs": "Subs",
+  "rpTitle": "Reset Password",
+  "rpNew": "New Password",
+  "rpConfirm": "Confirm New Password",
+  "otpTitle": "Verify Your Number",
+  "otpSentPrefix": "We sent a code to ",
+  "otpDidntReceive": "Didn’t receive the code?",
+  "otpResend": "Resend Code in {seconds}s",
+  "otpVerify": "Verify Code",
+  "postCtaTitle": "Post Your Training Needs",
+  "postCtaBody": "Describe your goals — coaches send you personalized offers, like Upwork.",
+  "postCtaButton": "Post",
+  "offerBadge": "20% OFF",
+  "offerTitle": "First month with a Pro coach",
+  "offerSubtitle": "Limited time — tap to claim",
+  "authOrContinue": "OR CONTINUE WITH",
+  "authPleaseWait": "Please wait...",
+  "pwdRuleLength": "At least 8 characters",
+  "pwdRuleUpper": "One uppercase letter & one number",
+  "catCoaches": "{count} coaches",
+  "cpAvailability": "Availability",
+  "@scActiveUntil": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "@subUntil": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "@crReviews": {
+    "placeholders": {
+      "rating": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@fcSpecialist": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@otpResend": {
+    "placeholders": {
+      "seconds": {
+        "type": "Object"
+      }
+    }
+  },
+  "@catCoaches": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  }
+}

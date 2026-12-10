@@ -51,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final password = _passwordController.text;
 
     if (phone.isEmpty || password.isEmpty) {
-      _showMessage('Please enter your phone number and password.');
+      _showMessage(context.l10n.authEnterCredentials);
       return;
     }
 
@@ -99,24 +99,24 @@ class _LoginScreenState extends State<LoginScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Welcome Back',
+                                context.l10n.authWelcomeBack,
                                 style: Styles.authScreenTitle,
                               ),
                               SizedBox(height: 4.h),
                               Text(
-                                'Sign in to continue your journey.',
+                                context.l10n.authSignInSubtitle,
                                 style: Styles.authScreenSubtitle,
                               ),
                               SizedBox(height: 32.h),
                               AuthTextField(
-                                label: 'Phone Number',
+                                label: context.l10n.authPhoneNumber,
                                 hint: '01012345678',
                                 controller: _phoneController,
                                 keyboardType: TextInputType.phone,
                               ),
                               SizedBox(height: 24.h),
                               AuthTextField(
-                                label: 'Password',
+                                label: context.l10n.authPassword,
                                 hint: '••••••••',
                                 controller: _passwordController,
                                 suffixIconPath: AuthAssets.eye,
@@ -131,23 +131,25 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ScaffoldMessenger.of(context)
                                       ..hideCurrentSnackBar()
                                       ..showSnackBar(
-                                        const SnackBar(
+                                        SnackBar(
                                           content: Text(
-                                            'Password recovery is not available yet. Contact support if you need help signing in.',
+                                            context
+                                                .l10n
+                                                .authPasswordRecoveryUnavailable,
                                           ),
                                           behavior: SnackBarBehavior.floating,
                                         ),
                                       );
                                   },
                                   child: Text(
-                                    'Forgot Password?',
+                                    context.l10n.authForgotPassword,
                                     style: Styles.authLink,
                                   ),
                                 ),
                               ),
                               SizedBox(height: 24.h),
                               AuthPrimaryButton(
-                                label: 'Sign In',
+                                label: context.l10n.authSignIn,
                                 isLoading: isLoading,
                                 onPressed: isLoading ? null : _onLogin,
                               ),
@@ -157,8 +159,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               const SocialLoginButton(),
                               SizedBox(height: 16.h),
                               AuthLinkText(
-                                prefix: "Don't have an account? ",
-                                link: 'Register',
+                                prefix: context.l10n.authNoAccount,
+                                link: context.l10n.authRegister,
                                 onLinkTap: () {
                                   context.pushNamed(Routes.roleSelection);
                                 },

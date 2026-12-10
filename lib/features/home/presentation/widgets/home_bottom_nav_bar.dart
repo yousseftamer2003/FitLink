@@ -1,3 +1,4 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:flutter/material.dart';
@@ -38,25 +39,25 @@ class HomeBottomNavBar extends StatelessWidget {
             children: [
               _NavItem(
                 icon: Icons.home_rounded,
-                label: 'Home',
+                label: context.l10n.navHome,
                 isActive: currentTab == HomeTab.home,
                 onTap: () => onTabSelected(HomeTab.home),
               ),
               _NavItem(
                 icon: Icons.search_rounded,
-                label: 'Search',
+                label: context.l10n.navSearch,
                 isActive: currentTab == HomeTab.search,
                 onTap: () => onTabSelected(HomeTab.search),
               ),
               _NavItem(
                 icon: Icons.fitness_center_rounded,
-                label: 'Coaches',
+                label: context.l10n.navCoaches,
                 isActive: currentTab == HomeTab.coaches,
                 onTap: () => onTabSelected(HomeTab.coaches),
               ),
               _NavItem(
                 icon: Icons.person_outline_rounded,
-                label: 'Profile',
+                label: context.l10n.navProfile,
                 isActive: currentTab == HomeTab.profile,
                 onTap: () => onTabSelected(HomeTab.profile),
               ),

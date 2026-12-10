@@ -25,7 +25,7 @@ class CoachPlanDetailScreen extends StatelessWidget {
           builder: (context, state) {
             final plan = state.planById(planId);
             if (plan == null) {
-              return const Center(child: Text('Plan not found'));
+              return Center(child: Text(context.l10n.pdNotFound));
             }
 
             return Column(
@@ -42,7 +42,7 @@ class CoachPlanDetailScreen extends StatelessWidget {
                         child: Text(plan.title, style: Styles.headlineMd),
                       ),
                       IconButton(
-                        tooltip: 'Edit plan',
+                        tooltip: context.l10n.pdEditPlan,
                         onPressed: () => context.pushNamed(
                           Routes.coachPlanEditor,
                           arguments: plan.id,
@@ -60,10 +60,15 @@ class CoachPlanDetailScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(plan.statusLabel, style: Styles.labelSm.copyWith(color: AppColors.primary)),
+                            Text(
+                              plan.statusLabel(context.l10n),
+                              style: Styles.labelSm.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
                             SizedBox(height: 8.h),
                             Text(
-                              plan.description ?? 'No description yet.',
+                              plan.description ?? context.l10n.pdNoDescription,
                               style: Styles.bodyMd,
                             ),
                             SizedBox(height: 16.h),
@@ -71,9 +76,12 @@ class CoachPlanDetailScreen extends StatelessWidget {
                               spacing: 8.w,
                               runSpacing: 8.h,
                               children: [
-                                _MetaChip(label: '\$${plan.price.toStringAsFixed(0)}'),
+                                _MetaChip(
+                                  label:
+                                      '${plan.price.toStringAsFixed(0)} ${context.l10n.currencyEgp}',
+                                ),
                                 if (plan.durationDays != null)
-                                  _MetaChip(label: '${plan.durationDays} days'),
+                                  _MetaChip(label: context.l10n.pdDays(plan.durationDays!)),
                                 if (plan.goal != null) _MetaChip(label: plan.goal!),
                                 if (plan.experienceLevel != null)
                                   _MetaChip(label: plan.experienceLevel!),
@@ -84,14 +92,14 @@ class CoachPlanDetailScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 24.h),
                       CoachSectionHeader(
-                        title: 'Exercises',
-                        actionLabel: 'Add',
+                        title: context.l10n.plansExercises,
+                        actionLabel: context.l10n.commonAdd,
                         onAction: () => _addExercise(context, plan.id),
                       ),
                       SizedBox(height: 12.h),
                       if (plan.exercises.isEmpty)
                         Text(
-                          'No exercises yet. Add day, sets, reps, muscle group, and equipment.',
+                          context.l10n.pdNoExercises,
                           style: Styles.bodyMd,
                         )
                       else
@@ -108,11 +116,17 @@ class CoachPlanDetailScreen extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Day ${exercise.dayNumber} · ${exercise.name}',
+                                          context.l10n.pdExerciseLine(exercise.dayNumber, exercise.name),
                                           style: Styles.coachHeadline,
                                         ),
                                         Text(
-                                          '${exercise.sets}×${exercise.reps} · ${exercise.restSeconds}s rest · ${exercise.muscleLabel} · ${exercise.equipmentLabel}',
+                                          context.l10n.pdExerciseMeta(
+                                            exercise.sets,
+                                            exercise.reps,
+                                            exercise.restSeconds,
+                                            exercise.muscleLabel(context.l10n),
+                                            exercise.equipmentLabel(context.l10n),
+                                          ),
                                           style: Styles.labelSm,
                                         ),
                                       ],
@@ -125,14 +139,14 @@ class CoachPlanDetailScreen extends StatelessWidget {
                         ),
                       SizedBox(height: 24.h),
                       CoachSectionHeader(
-                        title: 'Meals',
-                        actionLabel: 'Add',
+                        title: context.l10n.plansMeals,
+                        actionLabel: context.l10n.commonAdd,
                         onAction: () => _addMeal(context, plan.id),
                       ),
                       SizedBox(height: 12.h),
                       if (plan.meals.isEmpty)
                         Text(
-                          'No meals yet. Add a day number, name, and meal type.',
+                          context.l10n.pdNoMeals,
                           style: Styles.bodyMd,
                         )
                       else
@@ -145,13 +159,21 @@ class CoachPlanDetailScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Day ${meal.dayNumber} · ${meal.mealTypeLabel}',
+                                    context.l10n.pdMealLine(
+                        meal.dayNumber,
+                        meal.mealTypeLabel(context.l10n),
+                      ),
                                     style: Styles.labelSm,
                                   ),
                                   Text(meal.name, style: Styles.coachHeadline),
                                   if (meal.calories != null)
                                     Text(
-                                      '${meal.calories} kcal · P${meal.proteinG ?? 0} C${meal.carbsG ?? 0} F${meal.fatG ?? 0}',
+                                      context.l10n.pdMacros(
+                                        meal.calories ?? 0,
+                                        meal.proteinG ?? 0,
+                                        meal.carbsG ?? 0,
+                                        meal.fatG ?? 0,
+                                      ),
                                       style: Styles.labelSm,
                                     ),
                                 ],
@@ -161,7 +183,7 @@ class CoachPlanDetailScreen extends StatelessWidget {
                         ),
                       if (plan.notes != null) ...[
                         SizedBox(height: 24.h),
-                        Text('Notes', style: Styles.titleLg),
+                        Text(context.l10n.pdNotes, style: Styles.titleLg),
                         SizedBox(height: 8.h),
                         Text(plan.notes!, style: Styles.bodyMd),
                       ],
@@ -176,7 +198,7 @@ class CoachPlanDetailScreen extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          'Delete plan',
+                          context.l10n.pdDeletePlan,
                           style: Styles.labelLg.copyWith(color: AppColors.error),
                         ),
                       ),
@@ -197,15 +219,15 @@ class CoachPlanDetailScreen extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Delete ${plan.title}?', style: Styles.titleLg),
+          title: Text(context.l10n.pdDeleteTitle(plan.title), style: Styles.titleLg),
           content: Text(
-            'This removes the plan and its meals and exercises from this workspace.',
+            context.l10n.pdDeleteBody,
             style: Styles.bodyMd,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.commonCancel),
             ),
             TextButton(
               onPressed: () {
@@ -214,7 +236,7 @@ class CoachPlanDetailScreen extends StatelessWidget {
                 context.pop();
               },
               child: Text(
-                'Delete',
+                context.l10n.commonDelete,
                 style: Styles.labelLg.copyWith(color: AppColors.error),
               ),
             ),
@@ -251,16 +273,16 @@ class CoachPlanDetailScreen extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Add meal', style: Styles.titleLg),
+                  Text(context.l10n.pdAddMeal, style: Styles.titleLg),
                   SizedBox(height: 12.h),
                   TextField(
                     controller: nameController,
-                    decoration: const InputDecoration(labelText: 'Name'),
+                    decoration: InputDecoration(labelText: context.l10n.commonName),
                   ),
                   TextField(
                     controller: dayController,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Day number'),
+                    decoration: InputDecoration(labelText: context.l10n.pdDayNumber),
                   ),
                   DropdownButton<CoachMealType>(
                     value: type,
@@ -275,7 +297,7 @@ class CoachPlanDetailScreen extends StatelessWidget {
                                 dayNumber: 1,
                                 name: '',
                                 mealType: value,
-                              ).mealTypeLabel,
+                              ).mealTypeLabel(context.l10n),
                             ),
                           ),
                         )
@@ -287,7 +309,7 @@ class CoachPlanDetailScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 12.h),
                   PrimaryButton(
-                    label: 'Save meal',
+                    label: context.l10n.pdSaveMeal,
                     onPressed: () => Navigator.pop(sheetContext, true),
                   ),
                 ],
@@ -339,16 +361,16 @@ class CoachPlanDetailScreen extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Add exercise', style: Styles.titleLg),
+                  Text(context.l10n.pdAddExercise, style: Styles.titleLg),
                   SizedBox(height: 12.h),
                   TextField(
                     controller: nameController,
-                    decoration: const InputDecoration(labelText: 'Name'),
+                    decoration: InputDecoration(labelText: context.l10n.commonName),
                   ),
                   TextField(
                     controller: dayController,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Day number'),
+                    decoration: InputDecoration(labelText: context.l10n.pdDayNumber),
                   ),
                   DropdownButton<CoachMuscleGroup>(
                     value: muscle,
@@ -384,7 +406,7 @@ class CoachPlanDetailScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 12.h),
                   PrimaryButton(
-                    label: 'Save exercise',
+                    label: context.l10n.pdSaveExercise,
                     onPressed: () => Navigator.pop(sheetContext, true),
                   ),
                 ],

@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class CoachResultCard extends StatelessWidget {
   const CoachResultCard({
@@ -45,11 +46,11 @@ class CoachResultCard extends StatelessWidget {
                 left: 12.w,
                 child: Row(
                   children: [
-                    if (coach.isVerified) _StatusChip(label: 'Verified', icon: Icons.verified_rounded),
+                    if (coach.isVerified) _StatusChip(label: context.l10n.mccVerified, icon: Icons.verified_rounded),
                     if (coach.isTopRated) ...[
                       SizedBox(width: 6.w),
                       _StatusChip(
-                        label: 'Top Rated',
+                        label: context.l10n.mccTopRated,
                         icon: Icons.star_rounded,
                         isOrange: true,
                       ),
@@ -104,7 +105,7 @@ class CoachResultCard extends StatelessWidget {
                     Icon(Icons.star_rounded, color: AppColors.tertiaryContainer, size: 18.sp),
                     SizedBox(width: 4.w),
                     Text(
-                      '${coach.rating} (${coach.reviewCount} reviews)',
+                      context.l10n.crReviews(coach.rating, coach.reviewCount),
                       style: Styles.textWeight500.copyWith(fontSize: 14.sp),
                     ),
                   ],
@@ -142,7 +143,7 @@ class CoachResultCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12.r),
                             ),
                             child: Center(
-                              child: Text('View Profile', style: Styles.labelLg),
+                              child: Text(context.l10n.mccViewProfile, style: Styles.labelLg),
                             ),
                           ),
                         ),
@@ -205,7 +206,7 @@ class _HeroPlaceholder extends StatelessWidget {
             color: AppColors.onSurfaceVariant.withValues(alpha: 0.4),
           ),
           Text(
-            'Coach photo placeholder',
+            context.l10n.crCoachPhoto,
             style: Styles.labelSm.copyWith(
               color: AppColors.onSurfaceVariant.withValues(alpha: 0.5),
             ),

@@ -8,6 +8,7 @@ import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_w
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_text_field.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_top_bar.dart';
 import 'package:flutter/gestures.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,23 +21,27 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  static const _genders = [
-    _RegisterOption(value: 'male', label: 'Male'),
-    _RegisterOption(value: 'female', label: 'Female'),
-  ];
+  // Values stay in English because they are sent to the API.
+  List<_RegisterOption> _genderOptions(AppLocalizations l10n) => [
+        _RegisterOption(value: 'male', label: l10n.authMale),
+        _RegisterOption(value: 'female', label: l10n.authFemale),
+      ];
 
-  static const _goals = [
-    _RegisterOption(value: 'Lose Weight', label: 'Lose Weight'),
-    _RegisterOption(value: 'Build muscle', label: 'Build Muscle'),
-    _RegisterOption(value: 'Stay Fit', label: 'Stay Fit'),
-    _RegisterOption(value: 'Endurance', label: 'Endurance'),
-  ];
+  List<_RegisterOption> _goalOptions(AppLocalizations l10n) => [
+        _RegisterOption(value: 'Lose Weight', label: l10n.authGoalLoseWeight),
+        _RegisterOption(value: 'Build muscle', label: l10n.authGoalBuildMuscle),
+        _RegisterOption(value: 'Stay Fit', label: l10n.authGoalStayFit),
+        _RegisterOption(value: 'Endurance', label: l10n.authGoalEndurance),
+      ];
 
-  static const _experienceLevels = [
-    _RegisterOption(value: 'beginner', label: 'Beginner'),
-    _RegisterOption(value: 'intermediate', label: 'Intermediate'),
-    _RegisterOption(value: 'advanced', label: 'Advanced'),
-  ];
+  List<_RegisterOption> _experienceLevelOptions(AppLocalizations l10n) => [
+        _RegisterOption(value: 'beginner', label: l10n.authLevelBeginner),
+        _RegisterOption(
+          value: 'intermediate',
+          label: l10n.authLevelIntermediate,
+        ),
+        _RegisterOption(value: 'advanced', label: l10n.authLevelAdvanced),
+      ];
 
   late final TextEditingController _nameController;
   late final TextEditingController _emailController;
@@ -221,17 +226,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
         weight == null ||
         _goal == null ||
         _experienceLevel == null) {
-      _showMessage('Please fill in all required fields.');
+      _showMessage(context.l10n.authFillRequired);
       return;
     }
 
     if (password != confirmPassword) {
-      _showMessage('Passwords do not match.');
+      _showMessage(context.l10n.authPasswordsMismatch);
       return;
     }
 
     if (!_acceptedTerms) {
-      _showMessage('Please agree to the Terms & Conditions.');
+      _showMessage(context.l10n.authAgreeTerms);
       return;
     }
 
@@ -288,16 +293,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Create Account', style: Styles.authScreenTitle),
+                      Text(
+                        context.l10n.authCreateAccount,
+                        style: Styles.authScreenTitle,
+                      ),
                       SizedBox(height: 4.h),
                       Text(
-                        'Join the premier fitness community.',
+                        context.l10n.authCreateAccountSubtitle,
                         style: Styles.authScreenSubtitle,
                       ),
                       SizedBox(height: 24.h),
                       AuthTextField(
-                        label: 'Full Name',
-                        hint: 'Name',
+                        label: context.l10n.authFullName,
+                        hint: context.l10n.authNameHint,
                         controller: _nameController,
                         fillColor: fill,
                         height: 52,
@@ -305,7 +313,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 16.h),
                       AuthTextField(
-                        label: 'Email',
+                        label: context.l10n.authEmail,
                         hint: 'example@fitlink.com',
                         controller: _emailController,
                         fillColor: fill,
@@ -314,7 +322,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 16.h),
                       AuthTextField(
-                        label: 'Phone Number',
+                        label: context.l10n.authPhoneNumber,
                         hint: '01012345678',
                         controller: _phoneController,
                         fillColor: fill,
@@ -328,7 +336,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       // ),
                       SizedBox(height: 16.h),
                       AuthTextField(
-                        label: 'Password',
+                        label: context.l10n.authPassword,
                         hint: '••••••••',
                         controller: _passwordController,
                         fillColor: fill,
@@ -337,7 +345,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 16.h),
                       AuthTextField(
-                        label: 'Confirm Password',
+                        label: context.l10n.authConfirmPassword,
                         hint: '••••••••',
                         controller: _confirmPasswordController,
                         fillColor: fill,
@@ -346,12 +354,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 16.h),
                       AuthDropdownField(
-                        label: 'Gender',
-                        value: _labelFor(_genders, _gender),
-                        hint: 'Select gender',
+                        label: context.l10n.authGender,
+                        value: _labelFor(_genderOptions(context.l10n), _gender),
+                        hint: context.l10n.authSelectGender,
                         onTap: () => _pickOption(
-                          title: 'Gender',
-                          options: _genders,
+                          title: context.l10n.authGender,
+                          options: _genderOptions(context.l10n),
                           selectedValue: _gender,
                           onSelected: (value) =>
                               setState(() => _gender = value),
@@ -359,7 +367,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 16.h),
                       AuthDropdownField(
-                        label: 'Date of Birth',
+                        label: context.l10n.authDateOfBirth,
                         value: _birthDate == null ? null : _birthDateLabel,
                         hint: 'DD/MM/YYYY',
                         onTap: _pickBirthDate,
@@ -369,7 +377,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         children: [
                           Expanded(
                             child: AuthTextField(
-                              label: 'Height (cm)',
+                              label: context.l10n.authHeightCm,
                               hint: '175',
                               controller: _heightController,
                               fillColor: fill,
@@ -383,7 +391,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           SizedBox(width: 8.w),
                           Expanded(
                             child: AuthTextField(
-                              label: 'Weight (kg)',
+                              label: context.l10n.authWeightKg,
                               hint: '70',
                               controller: _weightController,
                               fillColor: fill,
@@ -398,24 +406,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 16.h),
                       AuthDropdownField(
-                        label: 'Goal',
-                        value: _labelFor(_goals, _goal),
-                        hint: 'Select your goal',
+                        label: context.l10n.authGoal,
+                        value: _labelFor(_goalOptions(context.l10n), _goal),
+                        hint: context.l10n.authSelectGoal,
                         onTap: () => _pickOption(
-                          title: 'Goal',
-                          options: _goals,
+                          title: context.l10n.authGoal,
+                          options: _goalOptions(context.l10n),
                           selectedValue: _goal,
                           onSelected: (value) => setState(() => _goal = value),
                         ),
                       ),
                       SizedBox(height: 16.h),
                       AuthDropdownField(
-                        label: 'Experience Level',
-                        value: _labelFor(_experienceLevels, _experienceLevel),
-                        hint: 'Select experience',
+                        label: context.l10n.authExperienceLevel,
+                        value: _labelFor(_experienceLevelOptions(context.l10n), _experienceLevel),
+                        hint: context.l10n.authSelectExperience,
                         onTap: () => _pickOption(
-                          title: 'Experience Level',
-                          options: _experienceLevels,
+                          title: context.l10n.authExperienceLevel,
+                          options: _experienceLevelOptions(context.l10n),
                           selectedValue: _experienceLevel,
                           onSelected: (value) =>
                               setState(() => _experienceLevel = value),
@@ -430,7 +438,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 16.h),
                       AuthPrimaryButton(
-                        label: 'Register',
+                        label: context.l10n.authRegisterButton,
                         isLoading: isLoading,
                         onPressed: isLoading ? null : _onRegister,
                       ),
@@ -440,8 +448,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       SizedBox(height: 24.h),
                       AuthLinkText(
-                        prefix: 'Already have an account? ',
-                        link: 'Login',
+                        prefix: context.l10n.authNoAccount,
+                        link: context.l10n.authLogin,
                         onLinkTap: () {
                           context.pushReplacementNamed(Routes.login);
                         },
@@ -493,7 +501,7 @@ class _RegisterOption {
       children: [
         Padding(
           padding: EdgeInsets.only(left: 4.w, bottom: 4.h),
-          child: Text('Phone Number', style: Styles.authInputLabel),
+          child: Text(context.l10n.authPhoneNumber, style: Styles.authInputLabel),
         ),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -587,19 +595,19 @@ class _TermsCheckbox extends StatelessWidget {
             TextSpan(
               style: Styles.labelSm.copyWith(height: 1.6),
               children: [
-                const TextSpan(text: 'I agree to the '),
+                TextSpan(text: context.l10n.authTermsAgreePrefix),
                 TextSpan(
-                  text: 'Terms & Conditions',
+                  text: context.l10n.authTermsAndConditions,
                   style: Styles.authLink.copyWith(fontSize: 12.sp),
                   recognizer: TapGestureRecognizer()..onTap = () {},
                 ),
-                const TextSpan(text: ' and '),
+                TextSpan(text: context.l10n.authAnd),
                 TextSpan(
-                  text: 'Privacy Policy',
+                  text: context.l10n.authPrivacyPolicy,
                   style: Styles.authLink.copyWith(fontSize: 12.sp),
                   recognizer: TapGestureRecognizer()..onTap = () {},
                 ),
-                const TextSpan(text: ' of FitLink.'),
+                TextSpan(text: context.l10n.authTermsSuffix),
               ],
             ),
           ),

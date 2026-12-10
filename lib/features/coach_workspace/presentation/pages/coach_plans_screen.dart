@@ -23,7 +23,7 @@ class CoachPlansScreen extends StatelessWidget {
         onPressed: () => context.pushNamed(Routes.coachPlanEditor),
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
-        tooltip: 'Create plan',
+        tooltip: context.l10n.peCreatePlan,
         child: const Icon(Icons.add_rounded),
       ),
       body: SafeArea(
@@ -44,7 +44,7 @@ class CoachPlansScreen extends StatelessWidget {
                       else
                         SizedBox(width: 8.w),
                       Expanded(
-                        child: Text('Training plans', style: Styles.headlineMd),
+                        child: Text(context.l10n.cplansTitle, style: Styles.headlineMd),
                       ),
                     ],
                   ),
@@ -52,7 +52,7 @@ class CoachPlansScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Text(
-                    'Publish plans clients can request. Add meals and exercises after you save a draft.',
+                    context.l10n.cplansSubtitle,
                     style: Styles.bodyMd,
                   ),
                 ),
@@ -62,7 +62,7 @@ class CoachPlansScreen extends StatelessWidget {
                   child: CoachFilterChips<CoachPlanFilter>(
                     options: CoachPlanFilter.values,
                     selected: state.planFilter,
-                    labelOf: (filter) => filter.label,
+                    labelOf: (filter) => filter.label(context.l10n),
                     onSelected: context.read<CoachWorkspaceCubit>().setPlanFilter,
                   ),
                 ),
@@ -76,10 +76,10 @@ class CoachPlansScreen extends StatelessWidget {
                             children: [
                               CoachEmptyState(
                                 icon: Icons.fitness_center_rounded,
-                                title: 'No plans yet',
+                                title: context.l10n.cplansEmpty,
                                 message:
-                                    'Create a plan with a title and price, then add meals and exercises.',
-                                actionLabel: 'Create plan',
+                                    context.l10n.cplansEmptyBody,
+                                actionLabel: context.l10n.peCreatePlan,
                                 onAction: () =>
                                     context.pushNamed(Routes.coachPlanEditor),
                               ),

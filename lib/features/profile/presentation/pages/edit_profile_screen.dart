@@ -114,7 +114,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ),
                   Expanded(
                     child: Text(
-                      'Edit Profile',
+                      context.l10n.profileEditTitle,
                       style: Styles.brandLabel,
                     ),
                   ),
@@ -225,40 +225,40 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    'Update your photo and personal details.',
+                    context.l10n.profileEditSubtitle,
                     textAlign: TextAlign.center,
                     style: Styles.bodyMd,
                   ),
                   SizedBox(height: 32.h),
                   ProfileFormField(
-                    label: 'Full Name',
+                    label: context.l10n.authFullName,
                     controller: _nameController,
                     suffixIconPath: ProfileAssets.fieldPerson,
                     keyboardType: TextInputType.name,
                   ),
                   SizedBox(height: 24.h),
                   ProfileFormField(
-                    label: 'Email Address',
+                    label: context.l10n.coachRegEmailLabel,
                     controller: _emailController,
                     suffixIconPath: ProfileAssets.fieldEmail,
                     keyboardType: TextInputType.emailAddress,
                   ),
                   SizedBox(height: 24.h),
                   ProfileFormField(
-                    label: 'Phone Number',
+                    label: context.l10n.authPhoneNumber,
                     controller: _phoneController,
                     suffixIconPath: ProfileAssets.fieldPhone,
                     keyboardType: TextInputType.phone,
                   ),
                   SizedBox(height: 24.h),
                   ProfileFormField(
-                    label: 'Location',
+                    label: context.l10n.profileLocation,
                     controller: _locationController,
                     suffixIconPath: ProfileAssets.fieldLocation,
                   ),
                   SizedBox(height: 24.h),
                   ProfileFormField(
-                    label: 'Bio',
+                    label: context.l10n.commonBio,
                     controller: _bioController,
                     suffixIconPath: ProfileAssets.fieldBio,
                     maxLines: 5,
@@ -268,7 +268,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ),
                   SizedBox(height: 32.h),
                   PrimaryButton(
-                    label: 'Save Changes',
+                    label: context.l10n.profileSaveChanges,
                     onPressed: _saveChanges,
                   ),
                   SizedBox(height: 16.h),
@@ -287,7 +287,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ),
                       ),
                       child: Text(
-                        'Cancel',
+                        context.l10n.commonCancel,
                         style: Styles.labelLg.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -305,8 +305,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   void _showPhotoComingSoon() {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Photo upload will be available in a later update.'),
+      SnackBar(
+        content: Text(context.l10n.profilePhotoLater),
         behavior: SnackBarBehavior.floating,
       ),
     );

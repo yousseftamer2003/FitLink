@@ -2,23 +2,25 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class HomeSearchBar extends StatelessWidget {
   const HomeSearchBar({
     super.key,
     required this.onTap,
-    this.hint = 'Find your perfect coach...',
+    this.hint,
     this.showFilter = false,
     this.onFilterTap,
   });
 
   final VoidCallback onTap;
-  final String hint;
+  final String? hint;
   final bool showFilter;
   final VoidCallback? onFilterTap;
 
   @override
   Widget build(BuildContext context) {
+    final hintText = hint ?? context.l10n.seFieldHint;
     return Row(
       children: [
         Expanded(
@@ -51,7 +53,7 @@ class HomeSearchBar extends StatelessWidget {
                     ),
                     SizedBox(width: 12.w),
                     Expanded(
-                      child: Text(hint, style: Styles.searchHint),
+                      child: Text(hintText, style: Styles.searchHint),
                     ),
                   ],
                 ),

@@ -240,6 +240,7 @@ class ProfileRepoImpl implements ProfileRepository {
         skills: skills,
         certificates: certificates,
         transformations: transformations,
+        publicUrl: map['public_profile_url']?.toString() ?? '',
         pendingApproval: user.approvalStatus == 'pending',
       ),
     );

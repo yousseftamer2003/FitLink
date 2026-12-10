@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class TopRatedCoachTile extends StatelessWidget {
   const TopRatedCoachTile({
@@ -80,7 +81,7 @@ class TopRatedCoachTile extends StatelessWidget {
                               borderRadius: BorderRadius.circular(4.r),
                             ),
                             child: Text(
-                              'Top Rated',
+                              context.l10n.mccTopRated,
                               style: TextStyle(
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.w600,

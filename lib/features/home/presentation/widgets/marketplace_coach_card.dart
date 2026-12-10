@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class MarketplaceCoachCard extends StatelessWidget {
   const MarketplaceCoachCard({
@@ -131,7 +132,7 @@ class MarketplaceCoachCard extends StatelessWidget {
                         SizedBox(width: 4.w),
                         Flexible(
                           child: Text(
-                            '(${coach.reviewCount} reviews)',
+                            context.l10n.mccReviews(coach.reviewCount),
                             style: Styles.bodyMd.copyWith(fontSize: 14.sp),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -167,7 +168,7 @@ class MarketplaceCoachCard extends StatelessWidget {
                         Expanded(
                           child: Semantics(
                             button: true,
-                            label: 'View ${coach.name} profile',
+                            label: context.l10n.mccViewProfileOf(coach.name),
                             child: Material(
                               color: Colors.transparent,
                               child: InkWell(
@@ -181,7 +182,7 @@ class MarketplaceCoachCard extends StatelessWidget {
                                   ),
                                   child: Center(
                                     child: Text(
-                                      'View Profile',
+                                      context.l10n.mccViewProfile,
                                       style: Styles.labelLg,
                                     ),
                                   ),
@@ -193,7 +194,7 @@ class MarketplaceCoachCard extends StatelessWidget {
                         SizedBox(width: 12.w),
                         Semantics(
                           button: true,
-                          label: 'Schedule with ${coach.name}',
+                          label: context.l10n.mccScheduleWith(coach.name),
                           child: Material(
                             color: Colors.transparent,
                             child: InkWell(
@@ -258,14 +259,14 @@ class _Hero extends StatelessWidget {
             child: Row(
               children: [
                 if (coach.isVerified)
-                  const _StatusChip(
-                    label: 'Verified',
+                  _StatusChip(
+                    label: context.l10n.mccVerified,
                     icon: Icons.verified_rounded,
                   ),
                 if (coach.isTopRated) ...[
                   SizedBox(width: 6.w),
-                  const _StatusChip(
-                    label: 'Top Rated',
+                  _StatusChip(
+                    label: context.l10n.mccTopRated,
                     icon: Icons.star_rounded,
                     isOrange: true,
                   ),
@@ -279,8 +280,8 @@ class _Hero extends StatelessWidget {
             child: Semantics(
               button: true,
               label: isFavorite
-                  ? 'Remove ${coach.name} from saved'
-                  : 'Save ${coach.name}',
+                  ? context.l10n.mccRemoveSaved(coach.name)
+                  : context.l10n.mccSave(coach.name),
               child: Material(
                 color: AppColors.background.withValues(alpha: 0.8),
                 shape: const CircleBorder(),

@@ -2,6 +2,7 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 enum CoachTab { home, plans, requests, profile }
 
@@ -40,26 +41,26 @@ class CoachBottomNavBar extends StatelessWidget {
             children: [
               _NavItem(
                 icon: Icons.dashboard_rounded,
-                label: 'Home',
+                label: context.l10n.navHome,
                 isActive: currentTab == CoachTab.home,
                 onTap: () => onTabSelected(CoachTab.home),
               ),
               _NavItem(
                 icon: Icons.fitness_center_rounded,
-                label: 'Plans',
+                label: context.l10n.hsPlans,
                 isActive: currentTab == CoachTab.plans,
                 onTap: () => onTabSelected(CoachTab.plans),
               ),
               _NavItem(
                 icon: Icons.inbox_rounded,
-                label: 'Subs',
+                label: context.l10n.navSubs,
                 isActive: currentTab == CoachTab.requests,
                 badge: requestBadge,
                 onTap: () => onTabSelected(CoachTab.requests),
               ),
               _NavItem(
                 icon: Icons.person_outline_rounded,
-                label: 'Profile',
+                label: context.l10n.navProfile,
                 isActive: currentTab == CoachTab.profile,
                 onTap: () => onTabSelected(CoachTab.profile),
               ),

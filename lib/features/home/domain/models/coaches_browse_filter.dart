@@ -1,16 +1,18 @@
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
+
 enum CoachesBrowseFilter { all, topRated, online, inPerson }
 
 extension CoachesBrowseFilterX on CoachesBrowseFilter {
-  String get label {
+  String label(AppLocalizations l10n) {
     switch (this) {
       case CoachesBrowseFilter.all:
-        return 'All';
+        return l10n.nfcAll;
       case CoachesBrowseFilter.topRated:
-        return 'Top rated';
+        return l10n.bfTopRated;
       case CoachesBrowseFilter.online:
-        return 'Online';
+        return l10n.bfOnline;
       case CoachesBrowseFilter.inPerson:
-        return 'In-person';
+        return l10n.bfInPerson;
     }
   }
 }

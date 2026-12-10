@@ -1,5 +1,10 @@
 import 'package:fitlink_user/core/router/routes.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+
+extension Localization on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this);
+}
 
 extension Navigation on BuildContext {
   Future<dynamic> pushNamed(String routeName, {Object? arguments}) {

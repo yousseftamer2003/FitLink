@@ -4,6 +4,7 @@ import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class CoachSurfaceCard extends StatelessWidget {
   const CoachSurfaceCard({
@@ -254,7 +255,7 @@ class CoachPlanCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(999.r),
                 ),
                 child: Text(
-                  plan.statusLabel,
+                  plan.statusLabel(context.l10n),
                   style: Styles.labelSm.copyWith(color: statusColor),
                 ),
               ),
@@ -273,12 +274,15 @@ class CoachPlanCard extends StatelessWidget {
               ),
               SizedBox(width: 16.w),
               Text(
-                '${plan.durationDays ?? '—'} days',
+                context.l10n.cwDays(plan.durationDays ?? '—'),
                 style: Styles.labelSm,
               ),
               SizedBox(width: 16.w),
               Text(
-                '${plan.exercises.length} exercises · ${plan.meals.length} meals',
+                context.l10n.cwPlanMeta(
+                plan.exercises.length,
+                plan.meals.length,
+              ),
                 style: Styles.labelSm,
               ),
             ],
@@ -311,7 +315,9 @@ class CoachRequestCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                pending ? 'NEW REQUEST' : request.status.name.toUpperCase(),
+                pending
+            ? context.l10n.cwNewRequest
+            : request.status.name.toUpperCase(),
                 style: Styles.labelSm.copyWith(
                   color: pending ? AppColors.primary : AppColors.outline,
                   letterSpacing: 0.6,
@@ -326,7 +332,7 @@ class CoachRequestCard extends StatelessWidget {
           Text(request.planTitle, style: Styles.titleLg),
           SizedBox(height: 4.h),
           Text(
-            '${request.clientName} · ${request.clientGoal}',
+            context.l10n.hubCertLine(request.clientName, request.clientGoal ?? ''),
             style: Styles.bodyMd,
           ),
           if (request.clientNote != null) ...[
@@ -389,7 +395,7 @@ class CoachClientCard extends StatelessWidget {
               ),
               Text(
                 client.status == CoachAssignmentStatus.active
-                    ? 'Active'
+                    ? context.l10n.plansActive
                     : client.status.name[0].toUpperCase() +
                         client.status.name.substring(1),
                 style: Styles.labelSm.copyWith(
@@ -405,14 +411,14 @@ class CoachClientCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _MiniStat(
-                  label: 'PLAN DAY',
+                  label: context.l10n.cwPlanDay,
                   value: '${client.currentDay}/${client.durationDays}',
                 ),
               ),
               SizedBox(width: 16.w),
               Expanded(
                 child: _MiniStat(
-                  label: 'GOAL',
+                  label: context.l10n.cwGoal,
                   value: client.goal,
                 ),
               ),

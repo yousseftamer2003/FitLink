@@ -12,6 +12,7 @@ import 'package:fitlink_user/features/plans/data/models/plan_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 
 class CoachProfileScreen extends StatelessWidget {
   const CoachProfileScreen({super.key, required this.coachId});
@@ -65,7 +66,7 @@ class CoachProfileScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 24.h),
                             CoachProfileSection(
-                              title: 'About',
+                              title: context.l10n.cpAbout,
                               child: Text(
                                 profile.bio,
                                 style: Styles.bodyMd.copyWith(height: 1.6),
@@ -73,26 +74,26 @@ class CoachProfileScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 28.h),
                             CoachProfileSection(
-                              title: 'Specializations',
+                              title: context.l10n.cpSpecializations,
                               child: CoachSpecializationChips(
                                 items: profile.specializations,
                               ),
                             ),
                             SizedBox(height: 28.h),
                             CoachProfileSection(
-                              title: 'Experience',
+                              title: context.l10n.cpExperience,
                               child: _ExperienceCard(profile: profile),
                             ),
                             SizedBox(height: 28.h),
                             CoachProfileSection(
-                              title: 'Certifications',
+                              title: context.l10n.cpCertifications,
                               child: CoachCertificationsList(
                                 certifications: profile.certifications,
                               ),
                             ),
                             SizedBox(height: 28.h),
                             CoachProfileSection(
-                              title: 'Plans',
+                              title: context.l10n.cpPlans,
                               child: plans.isEmpty
                                   ? Text(
                                       'This coach has no public plans yet. You can still subscribe for monthly online coaching below.',
@@ -121,6 +122,7 @@ class CoachProfileScreen extends StatelessWidget {
                                                         ),
                                                 child: Text(
                                                   _planActionLabel(
+                                                    context.l10n,
                                                     plan.requestStatus,
                                                   ),
                                                 ),
@@ -132,7 +134,7 @@ class CoachProfileScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 28.h),
                             CoachProfileSection(
-                              title: 'Rate this coach',
+                              title: context.l10n.cpRateThisCoach,
                               child: _RateCoachSection(
                                 savedRating: raw.userRating?.rating,
                                 isSubmitting: isSubmitting,
@@ -140,7 +142,7 @@ class CoachProfileScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 28.h),
                             CoachProfileSection(
-                              title: 'Pricing',
+                              title: context.l10n.cpPricing,
                               child: CoachMonthlyPriceCard(
                                 monthlyPrice: profile.monthlyPrice,
                                 hourlyPrice: profile.hourlyPrice,
@@ -148,14 +150,14 @@ class CoachProfileScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 28.h),
                             CoachProfileSection(
-                              title: 'Transformations',
+                              title: context.l10n.cpTransformations,
                               child: CoachTransformationGallery(
                                 transformations: profile.transformations,
                               ),
                             ),
                             SizedBox(height: 28.h),
                             // CoachProfileSection(
-                            //   title: 'Availability',
+                            //   title: context.l10n.cpAvailability,
                             //   child: CoachAvailabilityGrid(
                             //     slots: profile.availability,
                             //   ),
@@ -233,7 +235,7 @@ class _ProfileHero extends StatelessWidget {
               if (profile.verificationStatus == VerificationStatus.pending) ...[
                 SizedBox(height: 10.h),
                 Text(
-                  'This coach is awaiting identity verification.',
+                  context.l10n.cpAwaitingVerification,
                   style: Styles.labelSm.copyWith(color: AppColors.tertiary),
                 ),
               ],
@@ -393,13 +395,13 @@ class _RateCoachSectionState extends State<_RateCoachSection> {
         SizedBox(height: 8.h),
         if (!_hasChosen)
           Text(
-            'Tap the stars to choose a rating. The submit button will appear after you select one.',
+            context.l10n.cpRatingHint,
             style: Styles.bodyMd,
           )
         else ...[
           SizedBox(height: 4.h),
           PrimaryButton(
-            label: widget.isSubmitting ? 'Submitting…' : 'Submit rating',
+            label: widget.isSubmitting ? context.l10n.commonSubmitting : context.l10n.cpSubmitRating,
             enabled: !widget.isSubmitting,
             onPressed: () {
               final rating = _selectedRating;
@@ -436,7 +438,7 @@ class _ExperienceCard extends StatelessWidget {
               Icon(Icons.timeline_rounded, color: AppColors.primary, size: 20.sp),
               SizedBox(width: 8.w),
               Text(
-                '${profile.experienceYears}+ years coaching',
+                context.l10n.cpYearsCoaching(profile.experienceYears),
                 style: Styles.textWeight600.copyWith(fontSize: 15.sp),
               ),
             ],
@@ -473,7 +475,7 @@ class _ProfileTopBar extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    'Coach Profile',
+                    context.l10n.cpTitle,
                     style: Styles.titleLg,
                     textAlign: TextAlign.center,
                   ),
@@ -481,8 +483,8 @@ class _ProfileTopBar extends StatelessWidget {
                 IconButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Favorites are not available in this API version.'),
+                      SnackBar(
+                        content: Text(context.l10n.cpFavoritesUnavailable),
                         behavior: SnackBarBehavior.floating,
                       ),
                     );
@@ -492,8 +494,8 @@ class _ProfileTopBar extends StatelessWidget {
                 IconButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Sharing is not available yet.'),
+                      SnackBar(
+                        content: Text(context.l10n.cpSharingUnavailable),
                         behavior: SnackBarBehavior.floating,
                       ),
                     );
@@ -549,7 +551,7 @@ class _ProfileBottomBar extends StatelessWidget {
             children: [
               if (plans.isNotEmpty) ...[
                 PrimaryButton(
-                  label: isSubmitting ? 'Submitting…' : 'Browse ready plans',
+                  label: isSubmitting ? context.l10n.commonSubmitting : context.l10n.cpBrowseReadyPlans,
                   enabled: !isSubmitting,
                   onPressed: () => _showPlanPicker(context, cubit, plans),
                   icon: Icons.menu_book_rounded,
@@ -568,7 +570,7 @@ class _ProfileBottomBar extends StatelessWidget {
                         style: Styles.coachPrice.copyWith(fontSize: 22.sp),
                       ),
                       Text(
-                        'Online coaching',
+                        context.l10n.cpOnlineCoaching,
                         style: Styles.labelSm,
                       ),
                     ],
@@ -576,7 +578,7 @@ class _ProfileBottomBar extends StatelessWidget {
                   SizedBox(width: 16.w),
                   Expanded(
                     child: PrimaryButton(
-                      label: isSubmitting ? 'Submitting…' : 'Subscribe',
+                      label: isSubmitting ? context.l10n.commonSubmitting : context.l10n.cpSubscribe,
                       enabled: !isSubmitting,
                       onPressed: cubit.subscribeMonthly,
                       icon: Icons.calendar_month_rounded,
@@ -611,7 +613,7 @@ void _showPlanPicker(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Ready-made plans', style: Styles.titleLg),
+              Text(context.l10n.cpReadyMadePlans, style: Styles.titleLg),
               SizedBox(height: 8.h),
               Text(
                 'Purchase a published plan at its listed price. Meals and workouts unlock after the coach accepts.',
@@ -639,7 +641,12 @@ void _showPlanPicker(
                                 Navigator.of(sheetContext).pop();
                                 cubit.subscribeToPlan(plan.id);
                               },
-                        child: Text(_planActionLabel(plan.requestStatus)),
+                        child: Text(
+                          _planActionLabel(
+                            sheetContext.l10n,
+                            plan.requestStatus,
+                          ),
+                        ),
                       ),
                     );
                   },
@@ -653,16 +660,16 @@ void _showPlanPicker(
   );
 }
 
-String _planActionLabel(String? requestStatus) {
+String _planActionLabel(AppLocalizations l10n, String? requestStatus) {
   switch (requestStatus) {
     case 'pending':
-      return 'Pending';
+      return l10n.statusPending;
     case 'active':
-      return 'Active';
+      return l10n.plansActive;
     case 'rejected':
-      return 'Rejected';
+      return l10n.statusRejected;
     default:
-      return 'Get plan';
+      return l10n.statusGetPlan;
   }
 }
 

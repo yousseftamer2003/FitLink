@@ -80,7 +80,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: ListView(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     children: [
-                      Text('Popular Goals', style: Styles.titleLg),
+                      Text(context.l10n.sePopularGoals, style: Styles.titleLg),
                       SizedBox(height: 16.h),
                       GoalChipWrap(
                         goals: MockHomeData.popularGoals,
@@ -96,13 +96,13 @@ class _SearchScreenState extends State<SearchScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: Text('Recent Searches', style: Styles.titleLg),
+                            child: Text(context.l10n.seRecentSearches, style: Styles.titleLg),
                           ),
                           if (state.recentSearches.isNotEmpty)
                             TextButton(
                               onPressed: context.read<SearchCubit>().clearRecentSearches,
                               child: Text(
-                                'Clear all',
+                                context.l10n.seClearAll,
                                 style: Styles.sectionAction.copyWith(fontSize: 16.sp),
                               ),
                             ),
@@ -125,11 +125,11 @@ class _SearchScreenState extends State<SearchScreen> {
                           ),
                         ),
                       SizedBox(height: 32.h),
-                      Text('Trending Coaches', style: Styles.titleLg),
+                      Text(context.l10n.seTrendingCoaches, style: Styles.titleLg),
                       SizedBox(height: 16.h),
                       if (state.results.isEmpty)
                         Text(
-                          'Search to see matching coaches.',
+                          context.l10n.sePrompt,
                           style: Styles.bodyMd,
                         )
                       else
@@ -203,7 +203,7 @@ class _ActiveSearchField extends StatelessWidget {
                   onSubmitted: onSubmitted,
                   style: Styles.bodyMd.copyWith(color: AppColors.onSurface),
                   decoration: InputDecoration(
-                    hintText: 'Search coaches, specialties...',
+                    hintText: context.l10n.seFieldHint,
                     hintStyle: Styles.searchHint,
                     border: InputBorder.none,
                     isDense: true,
@@ -275,7 +275,7 @@ class _EmptyRecentSearches extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Text(
-        'Your recent searches will appear here.',
+        context.l10n.seRecentEmpty,
         style: Styles.bodyMd,
         textAlign: TextAlign.center,
       ),

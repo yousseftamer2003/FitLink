@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class FeaturedCoachCard extends StatelessWidget {
   const FeaturedCoachCard({
@@ -67,7 +68,7 @@ class FeaturedCoachCard extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
-                  'Specialist: ${coach.specialty}',
+                  context.l10n.fcSpecialist(coach.specialty),
                   style: Styles.coachSpecialty,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -133,7 +134,7 @@ class _CoachImagePlaceholder extends StatelessWidget {
           ),
           SizedBox(height: 4.h),
           Text(
-            'Photo placeholder',
+            context.l10n.fcPhotoPlaceholder,
             style: Styles.labelSm.copyWith(
               color: AppColors.onSurfaceVariant.withValues(alpha: 0.6),
             ),
@@ -190,7 +191,7 @@ class _VerifiedBadge extends StatelessWidget {
           Icon(Icons.verified_rounded, size: 12.sp, color: AppColors.onPrimary),
           SizedBox(width: 4.w),
           Text(
-            'Verified',
+            context.l10n.mccVerified,
             style: Styles.labelSm.copyWith(
               color: AppColors.onPrimary,
               fontWeight: FontWeight.w600,
@@ -222,7 +223,7 @@ class _BookButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Text(
-            'Book Now',
+            context.l10n.fcBookNow,
             style: Styles.labelLg.copyWith(fontSize: 13.sp),
           ),
         ),

@@ -7,6 +7,7 @@ import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_backgrou
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_text_field.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_top_bar.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,10 +22,11 @@ class CoachRegisterScreen extends StatefulWidget {
 }
 
 class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
-  static const _genders = [
-    _CoachOption(value: 'male', label: 'Male'),
-    _CoachOption(value: 'female', label: 'Female'),
-  ];
+  // Values stay in English because they are sent to the API.
+  List<_CoachOption> _genderOptions(AppLocalizations l10n) => [
+        _CoachOption(value: 'male', label: l10n.authMale),
+        _CoachOption(value: 'female', label: l10n.authFemale),
+      ];
 
   late final TextEditingController _nameController;
   late final TextEditingController _emailController;
@@ -131,9 +133,9 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Gender', style: Styles.titleLg),
+                Text(context.l10n.authGender, style: Styles.titleLg),
                 SizedBox(height: 12.h),
-                ..._genders.map(
+                ..._genderOptions(context.l10n).map(
                   (option) => ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(option.label, style: Styles.bodyMd),
@@ -184,29 +186,27 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
         confirmPassword.isEmpty ||
         certificateTitle.isEmpty ||
         _certificateImagePath == null) {
-      _showMessage(
-        'Please fill in name, phone, password, and a certificate with an image.',
-      );
+      _showMessage(context.l10n.coachRegMissingFields);
       return;
     }
 
     if (_selectedSpecializationIds.isEmpty) {
-      _showMessage('Please select at least one specialization.');
+      _showMessage(context.l10n.coachRegPickSpecialization);
       return;
     }
 
     if (monthlySubscription == null) {
-      _showMessage('Please enter a monthly subscription price.');
+      _showMessage(context.l10n.coachRegPriceRequired);
       return;
     }
 
     if (password != confirmPassword) {
-      _showMessage('Passwords do not match.');
+      _showMessage(context.l10n.authPasswordsMismatch);
       return;
     }
 
     if (!_acceptedTerms) {
-      _showMessage('Please agree to the Terms & Conditions.');
+      _showMessage(context.l10n.authAgreeTerms);
       return;
     }
 
@@ -240,7 +240,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
         state.whenOrNull(
           registerCoachSuccess: (_) {
             _showMessage(
-              'Registration submitted. Your account is pending admin approval.',
+              context.l10n.coachRegSubmitted,
             );
             context.pushNamedAndRemoveUntil(Routes.login);
           },
@@ -279,25 +279,25 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Create Coach Account',
+                            context.l10n.coachRegTitle,
                             style: Styles.authScreenTitle,
                           ),
                           SizedBox(height: 4.h),
                           Text(
-                            'Submit your profile for admin approval.',
+                            context.l10n.coachRegSubtitle,
                             style: Styles.authScreenSubtitle,
                           ),
                           SizedBox(height: 24.h),
                           AuthTextField(
-                            label: 'Full Name',
-                            hint: 'Your name',
+                            label: context.l10n.authFullName,
+                            hint: context.l10n.coachRegNameHint,
                             controller: _nameController,
                             fillColor: fill,
                             keyboardType: TextInputType.name,
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Phone Number',
+                            label: context.l10n.authPhoneNumber,
                             hint: '01012345678',
                             controller: _phoneController,
                             fillColor: fill,
@@ -305,7 +305,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Email Address',
+                            label: context.l10n.coachRegEmailLabel,
                             hint: 'name@example.com',
                             controller: _emailController,
                             fillColor: fill,
@@ -313,7 +313,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Password',
+                            label: context.l10n.authPassword,
                             hint: '••••••••',
                             controller: _passwordController,
                             fillColor: fill,
@@ -321,7 +321,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Confirm Password',
+                            label: context.l10n.authConfirmPassword,
                             hint: '••••••••',
                             controller: _confirmPasswordController,
                             fillColor: fill,
@@ -329,32 +329,32 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 16.h),
                           AuthDropdownField(
-                            label: 'Gender',
-                            hint: 'Select gender',
+                            label: context.l10n.authGender,
+                            hint: context.l10n.authSelectGender,
                             value: _gender == 'male'
-                                ? 'Male'
+                                ? context.l10n.authMale
                                 : _gender == 'female'
-                                ? 'Female'
+                                ? context.l10n.authFemale
                                 : null,
                             onTap: _pickGender,
                           ),
                           SizedBox(height: 16.h),
                           AuthDropdownField(
-                            label: 'Date of Birth',
+                            label: context.l10n.authDateOfBirth,
                             hint: 'DD/MM/YYYY',
                             value: _birthDate == null ? null : _birthDateLabel,
                             onTap: _pickBirthDate,
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Bio',
-                            hint: 'Tell clients about your coaching',
+                            label: context.l10n.coachRegBio,
+                            hint: context.l10n.coachRegBioHint,
                             controller: _bioController,
                             fillColor: fill,
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Years of Experience',
+                            label: context.l10n.coachRegYears,
                             hint: '5',
                             controller: _yearsController,
                             fillColor: fill,
@@ -362,17 +362,20 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Monthly Subscription',
+                            label: context.l10n.coachRegMonthly,
                             hint: '250 EGP',
                             controller: _priceController,
                             fillColor: fill,
                             keyboardType: TextInputType.number,
                           ),
                           SizedBox(height: 16.h),
-                          Text('Specializations', style: Styles.authInputLabel),
+                          Text(
+                            context.l10n.coachRegSpecializations,
+                            style: Styles.authInputLabel,
+                          ),
                           SizedBox(height: 8.h),
                           Text(
-                            'Select one or more areas you coach in.',
+                            context.l10n.coachRegSpecializationsHint,
                             style: Styles.authScreenSubtitle,
                           ),
                           SizedBox(height: 12.h),
@@ -391,7 +394,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                                   .read<AuthCubit>()
                                   .loadSpecializations(),
                               child: Text(
-                                'Could not load specializations. Tap to retry.',
+                                context.l10n.coachRegSpecializationsError,
                                 style: Styles.authLink,
                               ),
                             )
@@ -435,7 +438,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                             ),
                           SizedBox(height: 16.h),
                           _CoachToggleRow(
-                            label: 'Available online',
+                            label: context.l10n.coachRegOnline,
                             value: _availableOnline,
                             onChanged: (value) {
                               setState(() => _availableOnline = value);
@@ -443,7 +446,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 8.h),
                           _CoachToggleRow(
-                            label: 'Available in person',
+                            label: context.l10n.coachRegInPerson,
                             value: _availableInPerson,
                             onChanged: (value) {
                               setState(() => _availableInPerson = value);
@@ -451,29 +454,29 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 16.h),
                           Text(
-                            'Certificate',
+                            context.l10n.coachRegCertificate,
                             style: Styles.authScreenSubtitle.copyWith(
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           SizedBox(height: 8.h),
                           AuthTextField(
-                            label: 'Certificate Title',
-                            hint: 'Certified Personal Trainer',
+                            label: context.l10n.coachRegCertTitle,
+                            hint: context.l10n.coachRegCertTitleHint,
                             controller: _certificateTitleController,
                             fillColor: fill,
                           ),
                           SizedBox(height: 16.h),
                           AuthTextField(
-                            label: 'Issuer',
+                            label: context.l10n.coachRegIssuer,
                             hint: 'ISSA',
                             controller: _certificateIssuerController,
                             fillColor: fill,
                           ),
                           SizedBox(height: 16.h),
                           AuthDropdownField(
-                            label: 'Certificate Image',
-                            hint: _certificateImageName ?? 'Upload image',
+                            label: context.l10n.coachRegCertificate,
+                            hint: _certificateImageName ?? context.l10n.coachRegUploadImage,
                             value: _certificateImageName,
                             onTap: _pickCertificateImage,
                           ),
@@ -486,7 +489,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 16.h),
                           AuthPrimaryButton(
-                            label: 'Register',
+                            label: context.l10n.authRegisterButton,
                             isLoading: isLoading,
                             onPressed: isLoading ? null : _onRegister,
                           ),
@@ -498,8 +501,8 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           ),
                           SizedBox(height: 24.h),
                           AuthLinkText(
-                            prefix: 'Already have an account? ',
-                            link: 'Login',
+                            prefix: context.l10n.authNoAccount,
+                            link: context.l10n.authLogin,
                             onLinkTap: () {
                               context.pushReplacementNamed(Routes.login);
                             },
@@ -585,19 +588,19 @@ class _CoachTermsCheckbox extends StatelessWidget {
             TextSpan(
               style: Styles.labelSm.copyWith(height: 1.6),
               children: [
-                const TextSpan(text: 'I agree to the '),
+                TextSpan(text: context.l10n.authTermsAgreePrefix),
                 TextSpan(
-                  text: 'Terms & Conditions',
+                  text: context.l10n.authTermsAndConditions,
                   style: Styles.authLink.copyWith(fontSize: 12.sp),
                   recognizer: TapGestureRecognizer()..onTap = () {},
                 ),
-                const TextSpan(text: ' and '),
+                TextSpan(text: context.l10n.authAnd),
                 TextSpan(
-                  text: 'Privacy Policy',
+                  text: context.l10n.authPrivacyPolicy,
                   style: Styles.authLink.copyWith(fontSize: 12.sp),
                   recognizer: TapGestureRecognizer()..onTap = () {},
                 ),
-                const TextSpan(text: ' of FitLink.'),
+                TextSpan(text: context.l10n.authTermsSuffix),
               ],
             ),
           ),

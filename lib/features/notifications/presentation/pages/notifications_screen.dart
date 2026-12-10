@@ -46,8 +46,8 @@ class NotificationsScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   state.hasUnread
-                                      ? '${state.unreadCount} unread updates'
-                                      : 'Booking, message, and payment updates',
+                                      ? context.l10n.ntUnreadUpdates(state.unreadCount)
+                                      : context.l10n.ntSubtitle,
                                   style: Styles.bodyMd,
                                 ),
                                 SizedBox(height: 16.h),
@@ -63,9 +63,9 @@ class NotificationsScreen extends StatelessWidget {
                         if (state.visibleItems.isEmpty)
                           SliverToBoxAdapter(
                             child: NotificationsEmptyState(
-                              message: _emptyCopy(state.filter),
+                              message: _emptyCopy(context, state.filter),
                               actionLabel: state.filter == NotificationFilter.all
-                                  ? 'Find a coach'
+                                  ? context.l10n.ntFindCoach
                                   : null,
                               onAction: state.filter == NotificationFilter.all
                                   ? () => context.pushNamed(Routes.search)
@@ -76,13 +76,13 @@ class NotificationsScreen extends StatelessWidget {
                           if (state.todayItems.isNotEmpty)
                             ..._section(
                               context,
-                              title: 'TODAY',
+                              title: context.l10n.ntToday,
                               items: state.todayItems,
                             ),
                           if (state.earlierItems.isNotEmpty)
                             ..._section(
                               context,
-                              title: 'EARLIER',
+                              title: context.l10n.ntEarlier,
                               items: state.earlierItems,
                             ),
                           SliverToBoxAdapter(child: SizedBox(height: 24.h)),
@@ -147,16 +147,16 @@ class NotificationsScreen extends StatelessWidget {
     }
   }
 
-  String _emptyCopy(NotificationFilter filter) {
+  String _emptyCopy(BuildContext context, NotificationFilter filter) {
     return switch (filter) {
       NotificationFilter.all =>
-        'When a coach replies, confirms a session, or a payment lands, it will show up here.',
+        context.l10n.ntEmptyAll,
       NotificationFilter.booking =>
-        'No booking updates in this list. New session times and confirmations will appear here.',
+        context.l10n.ntEmptyBookings,
       NotificationFilter.message =>
-        'No message alerts right now. Replies from coaches will land in this filter.',
+        context.l10n.ntEmptyMessages,
       NotificationFilter.payment =>
-        'No payment updates in this list. Charges and receipts will appear here.',
+        context.l10n.ntEmptyPayments,
     };
   }
 }
@@ -178,7 +178,7 @@ class _NotificationsHeader extends StatelessWidget {
         children: [
           IconButton(
             onPressed: () => context.pop(),
-            tooltip: 'Back',
+            tooltip: context.l10n.commonBack,
             icon: AuthIcon(
               assetPath: AuthAssets.back,
               width: 16.w,
@@ -187,7 +187,7 @@ class _NotificationsHeader extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text('Notifications', style: Styles.brandLabel),
+            child: Text(context.l10n.commonNotifications, style: Styles.brandLabel),
           ),
           if (onMarkAllRead != null)
             TextButton(
@@ -197,7 +197,9 @@ class _NotificationsHeader extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 8.w),
               ),
               child: Text(
-                unreadCount > 1 ? 'Mark all read' : 'Mark as read',
+                unreadCount > 1
+                  ? context.l10n.ntMarkAllRead
+                  : context.l10n.ntMarkAsRead,
                 style: Styles.sectionAction,
               ),
             ),

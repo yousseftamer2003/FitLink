@@ -36,7 +36,7 @@ class CoachHomeScreen extends StatelessWidget {
                     sliver: SliverList(
                       delegate: SliverChildListDelegate([
                         Text(
-                          'Manage plans, subscription requests, and active clients.',
+                          context.l10n.chSubtitle,
                           style: Styles.bodyMd,
                         ),
                         SizedBox(height: 24.h),
@@ -71,13 +71,18 @@ class CoachHomeScreen extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        '${state.pendingRequestCount} pending ${state.pendingRequestCount == 1 ? 'subscription' : 'subscriptions'}',
+                                        context.l10n.chPendingRequests(
+                                          state.pendingRequestCount,
+                                          state.pendingRequestCount == 1
+                                              ? context.l10n.chSubscriptionOne
+                                              : context.l10n.chSubscriptionMany,
+                                        ),
                                         style: Styles.titleLg.copyWith(
                                           color: AppColors.onPrimaryContainer,
                                         ),
                                       ),
                                       Text(
-                                        'Monthly coaching and plan purchases',
+                                        context.l10n.chEarningsSubtitle,
                                         style: Styles.labelLg.copyWith(
                                           color: AppColors.onPrimaryContainer,
                                         ),
@@ -97,14 +102,14 @@ class CoachHomeScreen extends StatelessWidget {
                         ],
                         CoachStatTile(
                           icon: Icons.fitness_center_rounded,
-                          label: 'Active plans',
+                          label: context.l10n.chActivePlans,
                           value: '${state.activePlanCount}',
                           onTap: () => context.pushNamed(Routes.coachPlans),
                         ),
                         SizedBox(height: 12.h),
                         CoachStatTile(
                           icon: Icons.inbox_rounded,
-                          label: 'Pending subscriptions',
+                          label: context.l10n.chPendingSubscriptions,
                           value: '${state.pendingRequestCount}',
                           iconColor: AppColors.tertiary,
                           onTap: () => context.pushNamed(Routes.coachRequests),
@@ -112,19 +117,19 @@ class CoachHomeScreen extends StatelessWidget {
                         SizedBox(height: 12.h),
                         CoachStatTile(
                           icon: Icons.groups_rounded,
-                          label: 'Active clients',
+                          label: context.l10n.chActiveClients,
                           value: '${state.activeClientCount}',
                           onTap: () => context.pushNamed(Routes.coachClients),
                         ),
                         SizedBox(height: 32.h),
-                        const CoachSectionHeader(title: 'Quick actions'),
+                        CoachSectionHeader(title: context.l10n.chQuickActions),
                         SizedBox(height: 16.h),
                         Row(
                           children: [
                             Expanded(
                               child: _QuickAction(
                                 icon: Icons.add_rounded,
-                                label: 'Create plan',
+                                label: context.l10n.chCreatePlan,
                                 filled: true,
                                 onTap: () => context.pushNamed(
                                   Routes.coachPlanEditor,
@@ -135,7 +140,7 @@ class CoachHomeScreen extends StatelessWidget {
                             Expanded(
                               child: _QuickAction(
                                 icon: Icons.inbox_outlined,
-                                label: 'Requests',
+                                label: context.l10n.chRequests,
                                 onTap: () =>
                                     context.pushNamed(Routes.coachRequests),
                               ),
@@ -148,7 +153,7 @@ class CoachHomeScreen extends StatelessWidget {
                             Expanded(
                               child: _QuickAction(
                                 icon: Icons.people_outline_rounded,
-                                label: 'Clients',
+                                label: context.l10n.chClients,
                                 onTap: () =>
                                     context.pushNamed(Routes.coachClients),
                               ),
@@ -157,7 +162,7 @@ class CoachHomeScreen extends StatelessWidget {
                             Expanded(
                               child: _QuickAction(
                                 icon: Icons.edit_outlined,
-                                label: 'Edit profile',
+                                label: context.l10n.chEditProfile,
                                 onTap: () => context.pushNamed(
                                   Routes.coachEditProfile,
                                 ),
@@ -167,15 +172,15 @@ class CoachHomeScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 32.h),
                         CoachSectionHeader(
-                          title: 'Latest requests',
-                          actionLabel: 'View all',
+                          title: context.l10n.chLatestRequests,
+                          actionLabel: context.l10n.commonViewAll,
                           onAction: () =>
                               context.pushNamed(Routes.coachRequests),
                         ),
                         SizedBox(height: 12.h),
                         if (state.visibleRequests.isEmpty)
                           Text(
-                            'No pending requests. Published plans will appear here when clients request them.',
+                            context.l10n.chNoPendingRequests,
                             style: Styles.bodyMd,
                           )
                         else
@@ -235,7 +240,10 @@ class _CoachHomeHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('FitLink', style: Styles.brandLabel.copyWith(fontSize: 16.sp, height: 24 / 16)),
-                Text('Hello, Coach $name', style: Styles.homeUserName),
+                Text(
+                  context.l10n.chHelloCoach(name),
+                  style: Styles.homeUserName,
+                ),
               ],
             ),
           ),
@@ -245,8 +253,8 @@ class _CoachHomeHeader extends StatelessWidget {
               return Semantics(
                 button: true,
                 label: unread > 0
-                    ? 'Notifications, $unread unread'
-                    : 'Notifications',
+                    ? context.l10n.chNotificationsUnread(unread)
+                    : context.l10n.commonNotifications,
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(

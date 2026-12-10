@@ -1,6 +1,7 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
+import 'package:fitlink_user/core/localization/app_locale.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/async_state_views.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
@@ -114,27 +115,38 @@ class _ProfileBody extends StatelessWidget {
                   SizedBox(height: 32.h),
                   ProfileSettingsCard(
                     children: [
+                              ProfileMenuTile(
+                                icon: Icons.translate_rounded,
+                                label: context.l10n.languageToggleLabel,
+                                trailing: Text(
+                                  AppLocale.instance.isArabic
+                                      ? 'العربية'
+                                      : 'English',
+                                  style: Styles.labelSm,
+                                ),
+                                onTap: () => AppLocale.instance.toggle(),
+                              ),
                       ProfileMenuTile(
                         iconPath: ProfileAssets.menuPerson,
-                        label: 'Personal Information',
+                        label: context.l10n.profilePersonalInfo,
                         showDivider: false,
                         onTap: () => context.pushNamed(Routes.editProfile),
                       ),
                       ProfileMenuTile(
                         iconPath: ProfileAssets.menuSubscription,
-                        label: 'Plans & subscriptions',
+                        label: context.l10n.plansTitle,
                         onTap: () => context.pushNamed(Routes.userPlans),
                       ),
                       ProfileMenuTile(
                         icon: Icons.chat_bubble_outline_rounded,
-                        label: 'Messages',
+                        label: context.l10n.commonMessages,
                         onTap: () => context.pushNamed(Routes.conversations),
                       ),
                       BlocBuilder<NotificationsCubit, NotificationsState>(
                         builder: (context, state) {
                           return ProfileMenuTile(
                             iconPath: ProfileAssets.menuNotifications,
-                            label: 'Notifications',
+                            label: context.l10n.commonNotifications,
                             showUnreadDot: state.hasUnread,
                             onTap: () => context.openNotifications(),
                           );
@@ -142,7 +154,7 @@ class _ProfileBody extends StatelessWidget {
                       ),
                       ProfileMenuTile(
                         iconPath: ProfileAssets.menuLanguage,
-                        label: 'Language',
+                        label: context.l10n.profileLanguage,
                         trailing: Text(
                           profile.language,
                           style: Styles.labelLg.copyWith(
@@ -153,7 +165,7 @@ class _ProfileBody extends StatelessWidget {
                       ),
                       ProfileMenuTile(
                         iconPath: ProfileAssets.menuSupport,
-                        label: 'Delete account',
+                        label: context.l10n.profileDeleteAccount,
                         onTap: () => _confirmDelete(context),
                       ),
                     ],
@@ -176,26 +188,26 @@ class _ProfileBody extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Delete account?', style: Styles.titleLg),
+          title: Text(context.l10n.profileDeleteAccountTitle, style: Styles.titleLg),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'This permanently deletes your account. Enter your password to confirm.',
+                context.l10n.profileDeleteAccountBody,
                 style: Styles.bodyMd,
               ),
               SizedBox(height: 12.h),
               TextField(
                 controller: controller,
                 obscureText: true,
-                decoration: const InputDecoration(hintText: 'Password'),
+                decoration: InputDecoration(hintText: context.l10n.authPassword),
               ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.commonCancel),
             ),
             TextButton(
               onPressed: () {
@@ -203,23 +215,13 @@ class _ProfileBody extends StatelessWidget {
                 context.read<ProfileCubit>().deleteAccount(controller.text);
               },
               child: Text(
-                'Delete',
+                context.l10n.commonDelete,
                 style: Styles.labelLg.copyWith(color: AppColors.error),
               ),
             ),
           ],
         );
       },
-    );
-  }
-
-  void _showComingSoon(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$feature will be available in a later update.'),
-        behavior: SnackBarBehavior.floating,
-      ),
     );
   }
 
@@ -238,35 +240,44 @@ class _ProfileBody extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Language', style: Styles.titleLg),
+                Text(context.l10n.profileLanguage, style: Styles.titleLg),
                 SizedBox(height: 8.h),
-                Text(
-                  'Localization will be wired in a later update.',
-                  style: Styles.bodyMd,
-                ),
+                Text(context.l10n.profileLanguageHint, style: Styles.bodyMd),
                 SizedBox(height: 16.h),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(
-                    'English',
+                    context.l10n.langEnglish,
                     style: Styles.bodyLg.copyWith(color: AppColors.onSurface),
                   ),
-                  trailing: Icon(
-                    Icons.check_rounded,
-                    color: AppColors.primary,
-                    size: 22.sp,
-                  ),
-                  onTap: () => Navigator.pop(sheetContext),
+                  trailing: AppLocale.instance.isArabic
+                      ? null
+                      : Icon(
+                          Icons.check_rounded,
+                          color: AppColors.primary,
+                          size: 22.sp,
+                        ),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    AppLocale.instance.change(const Locale('en'));
+                  },
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(
-                    'Arabic',
+                    context.l10n.langArabic,
                     style: Styles.bodyLg.copyWith(color: AppColors.onSurface),
                   ),
+                  trailing: AppLocale.instance.isArabic
+                      ? Icon(
+                          Icons.check_rounded,
+                          color: AppColors.primary,
+                          size: 22.sp,
+                        )
+                      : null,
                   onTap: () {
                     Navigator.pop(sheetContext);
-                    _showComingSoon(context, 'Arabic');
+                    AppLocale.instance.change(const Locale('ar'));
                   },
                 ),
               ],
@@ -283,16 +294,16 @@ class _ProfileBody extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Log out?', style: Styles.titleLg),
+          title: Text(context.l10n.profileLogoutTitle, style: Styles.titleLg),
           content: Text(
-            'You will need to sign in again to access your account.',
+            context.l10n.profileLogoutClientBody,
             style: Styles.bodyMd,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                'Cancel',
+                context.l10n.commonCancel,
                 style: Styles.labelLg.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -304,7 +315,7 @@ class _ProfileBody extends StatelessWidget {
                 context.read<AuthCubit>().logout();
               },
               child: Text(
-                'Logout',
+                context.l10n.profileLogout,
                 style: Styles.labelLg.copyWith(color: AppColors.error),
               ),
             ),

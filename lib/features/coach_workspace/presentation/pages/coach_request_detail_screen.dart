@@ -8,6 +8,7 @@ import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class CoachRequestDetailScreen extends StatelessWidget {
   const CoachRequestDetailScreen({super.key, required this.requestId});
@@ -23,7 +24,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
           builder: (context, state) {
             final request = state.requestById(requestId);
             if (request == null) {
-              return const Center(child: Text('Request not found'));
+              return Center(child: Text(context.l10n.crNotFound));
             }
 
             final pending = request.status == CoachAssignmentStatus.pending;
@@ -40,7 +41,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
                       ),
                       Expanded(
                         child: Text(
-                          'Request details',
+                          context.l10n.crDetails,
                           style: Styles.headlineMd,
                         ),
                       ),
@@ -56,19 +57,19 @@ class CoachRequestDetailScreen extends StatelessWidget {
                           children: [
                             _DetailRow(
                               icon: Icons.fitness_center_rounded,
-                              label: 'PLAN',
+                              label: context.l10n.crPlanLabel,
                               value: request.planTitle,
                             ),
                             SizedBox(height: 16.h),
                             _DetailRow(
                               icon: Icons.payments_outlined,
-                              label: 'PRICE',
+                              label: context.l10n.wsSubPrice,
                               value: '\$${request.planPrice.toStringAsFixed(0)}',
                             ),
                             SizedBox(height: 16.h),
                             _DetailRow(
                               icon: Icons.person_outline_rounded,
-                              label: 'CLIENT',
+                              label: context.l10n.wsSubClient,
                               value: request.clientName,
                             ),
                           ],
@@ -81,7 +82,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                Text('The brief', style: Styles.titleLg),
+                                Text(context.l10n.crTheBrief, style: Styles.titleLg),
                                 const Spacer(),
                                 Text(
                                   request.status.name,
@@ -95,7 +96,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 8.h),
                             Text(
-                              'Goal: ${request.clientGoal}',
+                              context.l10n.wsSubGoal(request.clientGoal),
                               style: Styles.bodyMd.copyWith(
                                 color: AppColors.onSurface,
                                 fontWeight: FontWeight.w600,
@@ -104,7 +105,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
                             SizedBox(height: 8.h),
                             Text(
                               request.clientNote ??
-                                  'The client requested this plan. Accept to assign it and unlock full details for them.',
+                                  context.l10n.crAcceptHint,
                               style: Styles.bodyMd,
                             ),
                           ],
@@ -129,7 +130,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              'Reject',
+                              context.l10n.commonReject,
                               style: Styles.labelLg.copyWith(
                                 color: AppColors.error,
                               ),
@@ -139,7 +140,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
                         SizedBox(width: 12.w),
                         Expanded(
                           child: PrimaryButton(
-                            label: 'Accept',
+                            label: context.l10n.commonAccept,
                             onPressed: () => _confirmAccept(context, request),
                           ),
                         ),
@@ -160,7 +161,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Accept this request?', style: Styles.titleLg),
+          title: Text(context.l10n.crAcceptTitle, style: Styles.titleLg),
           content: Text(
             'This assigns ${request.planTitle} to ${request.clientName} and cancels their previous active assignment.',
             style: Styles.bodyMd,
@@ -169,7 +170,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                'Cancel',
+                context.l10n.commonCancel,
                 style: Styles.labelLg.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -182,13 +183,13 @@ class CoachRequestDetailScreen extends StatelessWidget {
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Assigned to ${request.clientName}'),
+                    content: Text(context.l10n.crAssignedTo(request.clientName)),
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
               },
               child: Text(
-                'Accept',
+                context.l10n.commonAccept,
                 style: Styles.labelLg.copyWith(color: AppColors.primary),
               ),
             ),
@@ -204,7 +205,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Reject this request?', style: Styles.titleLg),
+          title: Text(context.l10n.crRejectTitle, style: Styles.titleLg),
           content: Text(
             '${request.clientName} will not be assigned ${request.planTitle}. This cannot be undone in the UI.',
             style: Styles.bodyMd,
@@ -213,7 +214,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                'Cancel',
+                context.l10n.commonCancel,
                 style: Styles.labelLg.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -225,14 +226,14 @@ class CoachRequestDetailScreen extends StatelessWidget {
                 context.read<CoachWorkspaceCubit>().rejectRequest(request.id);
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Request rejected'),
+                  SnackBar(
+                    content: Text(context.l10n.crRejected),
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
               },
               child: Text(
-                'Reject',
+                context.l10n.commonReject,
                 style: Styles.labelLg.copyWith(color: AppColors.error),
               ),
             ),

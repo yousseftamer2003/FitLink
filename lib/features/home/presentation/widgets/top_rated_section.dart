@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class TopRatedSection extends StatelessWidget {
   const TopRatedSection({
@@ -31,7 +32,7 @@ class TopRatedSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Based on client reviews this week',
+          context.l10n.trsSubtitle,
           style: Styles.labelSm.copyWith(color: AppColors.outline),
         ),
         SizedBox(height: 16.h),
@@ -112,7 +113,7 @@ class _LeaderCard extends StatelessWidget {
                     _RankBadge(rank: rank, isLeader: true),
                     SizedBox(width: 8.w),
                     Text(
-                      'Top Pick',
+                      context.l10n.trsTopPick,
                       style: Styles.textWeight600.copyWith(
                         fontSize: 13.sp,
                         color: AppColors.primary,
@@ -151,8 +152,15 @@ class _LeaderCard extends StatelessWidget {
                             spacing: 6.w,
                             runSpacing: 6.h,
                             children: [
-                              if (coach.isVerified) const _TrustChip(label: 'Verified', icon: Icons.verified_rounded),
-                              if (coach.isTopRated) const _TrustChip(label: 'Top Rated', icon: Icons.emoji_events_rounded, isAccent: true),
+                              if (coach.isVerified) _TrustChip(
+            label: context.l10n.mccVerified,
+            icon: Icons.verified_rounded,
+          ),
+                              if (coach.isTopRated) _TrustChip(
+            label: context.l10n.mccTopRated,
+            icon: Icons.emoji_events_rounded,
+            isAccent: true,
+          ),
                               _TrustChip(label: coach.serviceType, icon: Icons.language_rounded),
                             ],
                           ),
@@ -176,7 +184,10 @@ class _LeaderCard extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    _QuickActionButton(label: 'View Coach', onTap: onTap),
+                    _QuickActionButton(
+            label: context.l10n.trsViewCoach,
+            onTap: onTap,
+          ),
                   ],
                 ),
               ),

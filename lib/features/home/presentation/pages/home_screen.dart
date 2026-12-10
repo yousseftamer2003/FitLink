@@ -67,7 +67,7 @@ class HomeScreen extends StatelessWidget {
                             SizedBox(height: 16.h),
                             if (today != null) ...[
                               _TodayPlanCard(
-                                title: today.plan?.title ?? 'Today’s plan',
+                                title: today.plan?.title ?? context.l10n.homeTodayPlan,
                                 dayNumber: today.dayNumber,
                                 meals: today.meals.length,
                                 exercises: today.exercises.length,
@@ -83,8 +83,8 @@ class HomeScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 32.h),
                             SectionHeader(
-                              title: 'Browse by Specialty',
-                              actionLabel: 'See All',
+                              title: context.l10n.homeBrowseBySpecialty,
+                              actionLabel: context.l10n.homeSeeAll,
                               onAction: () => _openSpecialtyPicker(context),
                             ),
                             SizedBox(height: 16.h),
@@ -112,7 +112,7 @@ class HomeScreen extends StatelessWidget {
                                         .read<AuthCubit>()
                                         .loadSpecializations(),
                                     child: Text(
-                                      'Could not load specialties. Tap to retry.',
+                                      context.l10n.homeSpecialtiesError,
                                       style: Styles.bodyMd.copyWith(
                                         color: AppColors.primary,
                                       ),
@@ -136,14 +136,14 @@ class HomeScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 32.h),
                             SectionHeader(
-                              title: 'Featured Coaches',
-                              actionLabel: 'See All',
+                              title: context.l10n.homeFeaturedCoaches,
+                              actionLabel: context.l10n.homeSeeAll,
                               onAction: () => _openSearchResults(context),
                             ),
                             SizedBox(height: 16.h),
                             if (featured.isEmpty)
-                              const AsyncEmptyView(
-                                message: 'No coaches are listed yet.',
+                              AsyncEmptyView(
+                                message: context.l10n.homeNoCoaches,
                               )
                             else
                               SizedBox(
@@ -167,8 +167,8 @@ class HomeScreen extends StatelessWidget {
                               ),
                             SizedBox(height: 32.h),
                             SectionHeader(
-                              title: 'Top Rated This Week',
-                              actionLabel: 'See All',
+                              title: context.l10n.homeTopRated,
+                              actionLabel: context.l10n.homeSeeAll,
                               onAction: () => _openSearchResults(context),
                             ),
                             SizedBox(height: 8.h),
@@ -211,8 +211,8 @@ class HomeScreen extends StatelessWidget {
     final latest = context.read<AuthCubit>().specializations;
     if (latest.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Specialties are not available yet. Try again.'),
+        SnackBar(
+          content: Text(context.l10n.homeSpecialtiesUnavailable),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -278,12 +278,15 @@ class _TodayPlanCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Today · Day $dayNumber', style: Styles.labelSm),
+                    Text(
+                      context.l10n.homeTodayDay(dayNumber),
+                      style: Styles.labelSm,
+                    ),
                     SizedBox(height: 4.h),
                     Text(title, style: Styles.titleLg),
                     SizedBox(height: 4.h),
                     Text(
-                      '$meals meals · $exercises exercises',
+                      context.l10n.homeMealsExercises(meals, exercises),
                       style: Styles.bodyMd,
                     ),
                   ],
@@ -328,7 +331,7 @@ class _HomeHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Good morning,', style: Styles.homeGreeting),
+                Text(context.l10n.homeGoodMorning, style: Styles.homeGreeting),
                 Text(userName, style: Styles.homeUserName),
               ],
             ),
@@ -339,8 +342,8 @@ class _HomeHeader extends StatelessWidget {
               return Semantics(
                 button: true,
                 label: unread > 0
-                    ? 'Notifications, $unread unread'
-                    : 'Notifications',
+                    ? context.l10n.chNotificationsUnread(unread)
+                    : context.l10n.commonNotifications,
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(

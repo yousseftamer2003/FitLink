@@ -7,6 +7,8 @@ import 'package:fitlink_user/features/profile/presentation/constants/profile_ass
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 
 class NotificationTile extends StatelessWidget {
   const NotificationTile({
@@ -20,12 +22,13 @@ class NotificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final visual = _visualFor(notification.type);
+    final l10n = context.l10n;
+    final visual = _visualFor(notification.type, l10n);
     final unread = !notification.isRead;
 
     return Semantics(
       button: true,
-      label: _semanticLabel,
+      label: _semanticLabelFor(context.l10n),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -83,7 +86,10 @@ class NotificationTile extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              formatNotificationTime(notification.createdAt),
+                              formatNotificationTime(
+                                notification.createdAt,
+                                context.l10n,
+                              ),
                               style: Styles.labelSm,
                             ),
                           ],
@@ -109,7 +115,7 @@ class NotificationTile extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(4.r),
                                 ),
                                 child: Text(
-                                  'NEW',
+                                  context.l10n.ntNew,
                                   style: Styles.offerBadge,
                                 ),
                               ),
@@ -145,22 +151,22 @@ class NotificationTile extends StatelessWidget {
     );
   }
 
-  String get _semanticLabel {
-    final status = notification.isRead ? 'Read' : 'Unread';
+  String _semanticLabelFor(AppLocalizations l10n) {
+    final status = notification.isRead ? l10n.ntRead : l10n.ntUnread;
     return [
       status,
       notification.title,
       notification.body,
-      formatNotificationTime(notification.createdAt),
+      formatNotificationTime(notification.createdAt, l10n),
       if (notification.actionLabel != null) notification.actionLabel!,
     ].join('. ');
   }
 
-  _NotificationVisual _visualFor(NotificationType type) {
+  _NotificationVisual _visualFor(NotificationType type, AppLocalizations l10n) {
     switch (type) {
       case NotificationType.booking:
         return _NotificationVisual(
-          categoryLabel: 'BOOKING',
+          categoryLabel: l10n.ntBookingTag,
           background: AppColors.primaryContainer.withValues(alpha: 0.2),
           icon: Icon(
             Icons.event_available_rounded,
@@ -170,7 +176,7 @@ class NotificationTile extends StatelessWidget {
         );
       case NotificationType.message:
         return _NotificationVisual(
-          categoryLabel: 'MESSAGES',
+          categoryLabel: l10n.ntMessagesTag,
           background: AppColors.primaryContainer.withValues(alpha: 0.2),
           icon: Icon(
             Icons.chat_bubble_rounded,
@@ -180,7 +186,7 @@ class NotificationTile extends StatelessWidget {
         );
       case NotificationType.payment:
         return _NotificationVisual(
-          categoryLabel: 'PAYMENT',
+          categoryLabel: l10n.ntPaymentTag,
           background: AppColors.secondaryContainer.withValues(alpha: 0.5),
           icon: AuthIcon(
             assetPath: ProfileAssets.menuWallet,
@@ -191,7 +197,7 @@ class NotificationTile extends StatelessWidget {
         );
       case NotificationType.system:
         return _NotificationVisual(
-          categoryLabel: 'FITLINK',
+          categoryLabel: l10n.ntFitlinkTag,
           background: AppColors.surfaceContainerHigh,
           icon: SvgPicture.asset(
             HomeAssets.notifications,
@@ -215,17 +221,17 @@ class _NotificationVisual {
   final Widget icon;
 }
 
-String formatNotificationTime(DateTime createdAt) {
+String formatNotificationTime(DateTime createdAt, AppLocalizations l10n) {
   final now = DateTime.now();
   final diff = now.difference(createdAt);
-  if (diff.inMinutes < 1) return 'Just now';
-  if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
+  if (diff.inMinutes < 1) return l10n.ntJustNow;
+  if (diff.inMinutes < 60) return l10n.ntMinutesAgo(diff.inMinutes);
   if (diff.inHours < 24 && now.day == createdAt.day) {
-    return '${diff.inHours}h ago';
+    return l10n.ntHoursAgo(diff.inHours);
   }
   if (diff.inDays == 1 ||
       (now.day - createdAt.day == 1 && diff.inHours < 48)) {
-    return 'Yesterday';
+    return l10n.ntYesterday;
   }
-  return '${diff.inDays}d ago';
+  return l10n.ntDaysAgo(diff.inDays);
 }

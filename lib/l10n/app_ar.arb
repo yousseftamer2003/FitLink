@@ -1,0 +1,873 @@
+{
+  "@@locale": "ar",
+  "navHome": "الرئيسية",
+  "navSearch": "بحث",
+  "navCoaches": "الكباتن",
+  "navProfile": "حسابي",
+  "onboardingSkip": "تخطي",
+  "onboardingNext": "التالي",
+  "onboardingGetStarted": "يلا نبدأ",
+  "onboardingPage1Title": "رحلتك الرياضية\nتبدأ من هنا",
+  "onboardingPage1Subtitle": "لاقي كوتش معتمد واتمرن على مزاجك.",
+  "onboardingStatCoaches": "+500 كوتش",
+  "onboardingStatArabWorld": "العالم العربي",
+  "onboardingStatVerified": "كباتن معتمدين",
+  "onboardingPage2Title": "اتمرن مع كباتن\nمحترفين",
+  "onboardingPage2Subtitle": "تدريب على أعلى مستوى ومظبوط على هدفك.",
+  "onboardingFeatureWorkoutTitle": "خطط تمرين",
+  "onboardingFeatureWorkoutSubtitle": "روتين معمول لك انت.",
+  "onboardingFeatureNutritionTitle": "خطط تغذية",
+  "onboardingFeatureNutritionSubtitle": "أكل يظبط أداءك.",
+  "onboardingFeatureFollowUpTitle": "متابعة يومية",
+  "onboardingFeatureFollowUpSubtitle": "كلم كوتشك في أي وقت.",
+  "onboardingPage3Title": "ابقى كوتش",
+  "onboardingPage3Subtitle": "كبّر شغلك في التدريب ووصل لآلاف العملاء في العالم العربي.",
+  "onboardingStatGrowRevenue": "كبّر دخلك",
+  "onboardingStatManageClients": "دير عملاءك",
+  "onboardingStatBuildBrand": "ابني اسمك",
+  "roleChoosePath": "اختار طريقك",
+  "roleQuestion": "عايز تستخدم FitLink إزاي؟",
+  "roleClientTitle": "أنا متدرب",
+  "roleClientSubtitle": "لاقي كوتش وابدأ تتمرن.",
+  "roleCoachTitle": "أنا كوتش",
+  "roleCoachSubtitle": "دير عملاءك وكبّر شغلك.",
+  "roleContinue": "كمّل",
+  "authAlreadyHaveAccount": "عندك حساب بالفعل؟ ",
+  "authLogin": "تسجيل الدخول",
+  "shareProfileLink": "شير لينك ملفي",
+  "shareProfileSubject": "ملفي على FitLink",
+  "shareProfileMessage": "اتمرن معايا على FitLink: {url}",
+  "shareLinkCopied": "تم نسخ اللينك",
+  "shareLinkUnavailable": "لينك ملفك العام لسه مش جاهز.",
+  "currencyEgp": "ج.م",
+  "languageToggleLabel": "اللغة",
+  "authWelcomeBack": "أهلاً بيك تاني",
+  "authSignInSubtitle": "سجّل دخولك وكمّل رحلتك.",
+  "authPhoneNumber": "رقم الموبايل",
+  "authPassword": "كلمة المرور",
+  "authForgotPassword": "نسيت كلمة المرور؟",
+  "authPasswordRecoveryUnavailable": "استرجاع كلمة المرور لسه مش متاح. كلم الدعم لو محتاج مساعدة في الدخول.",
+  "authSignIn": "دخول",
+  "authNoAccount": "معندكش حساب؟ ",
+  "authRegister": "سجّل",
+  "authEnterCredentials": "ادخل رقم الموبايل وكلمة المرور.",
+  "homeBrowseBySpecialty": "اتفرج حسب التخصص",
+  "homeSeeAll": "شوف الكل",
+  "homeFeaturedCoaches": "كباتن مميزين",
+  "homeTopRated": "الأعلى تقييماً الأسبوع ده",
+  "homeSpecialtiesUnavailable": "التخصصات مش متاحة لسه. جرب تاني.",
+  "homeTodayDay": "النهاردة · يوم {day}",
+  "homeMealsExercises": "{meals} وجبة · {exercises} تمرين",
+  "homeGoodMorning": "صباح الخير،",
+  "authMale": "ذكر",
+  "authFemale": "أنثى",
+  "authGoalLoseWeight": "خسارة وزن",
+  "authGoalBuildMuscle": "بناء عضلات",
+  "authGoalStayFit": "الحفاظ على اللياقة",
+  "authGoalEndurance": "التحمل",
+  "authLevelBeginner": "مبتدئ",
+  "authLevelIntermediate": "متوسط",
+  "authLevelAdvanced": "متقدم",
+  "authCreateAccount": "إنشاء حساب",
+  "authCreateAccountSubtitle": "انضم لأقوى مجتمع رياضي.",
+  "authFullName": "الاسم بالكامل",
+  "authNameHint": "الاسم",
+  "authEmail": "البريد الإلكتروني",
+  "authConfirmPassword": "تأكيد كلمة المرور",
+  "authGender": "النوع",
+  "authSelectGender": "اختار النوع",
+  "authDateOfBirth": "تاريخ الميلاد",
+  "authHeightCm": "الطول (سم)",
+  "authWeightKg": "الوزن (كجم)",
+  "authGoal": "الهدف",
+  "authSelectGoal": "اختار هدفك",
+  "authExperienceLevel": "مستوى الخبرة",
+  "authSelectExperience": "اختار المستوى",
+  "authRegisterButton": "سجّل",
+  "authFillRequired": "من فضلك كمّل كل الحقول المطلوبة.",
+  "authPasswordsMismatch": "كلمتين المرور مش متطابقين.",
+  "authAgreeTerms": "لازم توافق على الشروط والأحكام.",
+  "authTermsAgreePrefix": "موافق على ",
+  "authTermsAndConditions": "الشروط والأحكام",
+  "authAnd": " و ",
+  "authPrivacyPolicy": "سياسة الخصوصية",
+  "authTermsSuffix": " الخاصة بـ FitLink.",
+  "coachRegTitle": "إنشاء حساب كابتن",
+  "coachRegSubtitle": "ابعت ملفك للمراجعة من الإدارة.",
+  "coachRegNameHint": "اسمك",
+  "coachRegEmailLabel": "البريد الإلكتروني",
+  "coachRegBio": "نبذة عنك",
+  "coachRegBioHint": "احكي للعملاء عن تدريبك",
+  "coachRegYears": "سنين الخبرة",
+  "coachRegMonthly": "الاشتراك الشهري",
+  "coachRegSpecializations": "التخصصات",
+  "coachRegSpecializationsHint": "اختار مجال أو أكتر بتدرب فيه.",
+  "coachRegSpecializationsError": "مش قادرين نحمّل التخصصات. اضغط للمحاولة تاني.",
+  "coachRegOnline": "متاح أونلاين",
+  "coachRegInPerson": "متاح حضورياً",
+  "coachRegCertificate": "الشهادة",
+  "coachRegCertTitle": "اسم الشهادة",
+  "coachRegCertTitleHint": "مدرب شخصي معتمد",
+  "coachRegIssuer": "الجهة المانحة",
+  "coachRegUploadImage": "ارفع صورة",
+  "coachRegMissingFields": "كمّل الاسم والرقم وكلمة المرور وارفع صورة الشهادة.",
+  "coachRegPickSpecialization": "اختار تخصص واحد على الأقل.",
+  "coachRegPriceRequired": "اكتب سعر الاشتراك الشهري.",
+  "coachRegSubmitted": "تم إرسال التسجيل. حسابك مستني موافقة الإدارة.",
+  "plansTitle": "الخطط والاشتراكات",
+  "plansEmpty": "لسه مفيش اشتراكات أو خطط. اشترك من بروفايل كابتن.",
+  "plansSubscriptions": "الاشتراكات",
+  "plansSubscriptionsHint": "تدريب شهري وخطط جاهزة طلبتها من الكباتن.",
+  "plansNoSubscriptions": "لسه مفيش اشتراكات.",
+  "plansActive": "شغّال",
+  "commonMessage": "رسالة",
+  "commonCoach": "كابتن",
+  "plansPendingReview": "مستني مراجعة الكابتن",
+  "plansPastRequests": "الطلبات السابقة",
+  "plansAssigned": "الخطط المسندة",
+  "plansNoAssignments": "مفيش خطط مسندة شغالة.",
+  "commonPlan": "خطة",
+  "plansStatusDay": "الحالة: {status} · يوم {day}",
+  "plansRequests": "طلبات الخطط",
+  "plansNoRequests": "مفيش طلبات خطط معلقة.",
+  "plansPlanRequest": "طلب خطة",
+  "plansDetails": "تفاصيل الخطة",
+  "plansSummaryOnly": "ملخص بس لحد ما الكابتن يوافق.",
+  "commonDay": "يوم {day}",
+  "plansMeals": "الوجبات",
+  "plansDayMeal": "يوم {day} · {type}",
+  "plansExercises": "التمارين",
+  "plansDayExercise": "يوم {day} · {sets}×{reps}",
+  "wsSubDetails": "تفاصيل الاشتراك",
+  "wsSubNotFound": "الاشتراك مش موجود",
+  "wsSubType": "النوع",
+  "wsSubOffering": "العرض",
+  "wsSubPrice": "السعر",
+  "wsSubClient": "العميل",
+  "wsSubStatus": "الحالة",
+  "wsSubGoal": "الهدف: {goal}",
+  "wsSubMonthlyUntil": "التدريب الشهري شغال لحد {date}.",
+  "wsSubPlanStatus": "اشتراك الخطة ده {status}.",
+  "wsSubReadyMade": "خطة جاهزة",
+  "wsSubMonthlyCoaching": "تدريب أونلاين شهري",
+  "wsSubOnlineCoachingPlan": "خطة تدريب أونلاين",
+  "wsSubAcceptMonthly": "اقبل لتبدأ شهر تدريب أونلاين بالسعر المحفوظ.",
+  "wsSubAcceptPlan": "اقبل لتحويل الخطة دي وفتح الوجبات والتمارين للعميل.",
+  "wsSubMessageClient": "كلّم العميل",
+  "wsSubAcceptTitle": "تقبل الاشتراك؟",
+  "wsSubRejectTitle": "ترفض الاشتراك؟",
+  "wsSubAcceptedFor": "تم القبول لـ {name}",
+  "wsSubRejected": "تم رفض الاشتراك",
+  "wsSubRejectWillNot": "{name} مش هيوصله {title}.",
+  "wsSubAcceptPrompt": "تبدأ شهر تدريب أونلاين مع {name} بـ {price}؟",
+  "commonAccept": "اقبل",
+  "commonReject": "ارفض",
+  "commonCancel": "إلغاء",
+  "wsSubTheEndDate": "تاريخ النهاية",
+  "wsSubClientFallback": "عميل",
+  "@plansStatusDay": {
+    "placeholders": {
+      "status": {
+        "type": "Object"
+      },
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "@commonDay": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      }
+    }
+  },
+  "@plansDayMeal": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "type": {
+        "type": "Object"
+      }
+    }
+  },
+  "@plansDayExercise": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "sets": {
+        "type": "Object"
+      },
+      "reps": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubMonthlyUntil": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubPlanStatus": {
+    "placeholders": {
+      "status": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubAcceptedFor": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubRejectWillNot": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "@wsSubAcceptPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "langEnglish": "English",
+  "langArabic": "العربية",
+  "commonMessages": "الرسائل",
+  "commonNotifications": "الإشعارات",
+  "commonDelete": "حذف",
+  "commonSubmitting": "جاري الإرسال…",
+  "statusPending": "مستني",
+  "statusRejected": "مرفوض",
+  "statusGetPlan": "احصل على الخطة",
+  "profilePersonalInfo": "المعلومات الشخصية",
+  "profileLanguage": "اللغة",
+  "profileLanguageHint": "اختار اللغة اللي التطبيق يظهر بيها.",
+  "profileDeleteAccount": "حذف الحساب",
+  "profileDeleteAccountTitle": "تحذف الحساب؟",
+  "profileDeleteAccountBody": "ده هيمسح حسابك نهائي. اكتب كلمة المرور للتأكيد.",
+  "profileLogoutTitle": "تسجيل الخروج؟",
+  "profileLogoutClientBody": "هتحتاج تسجّل دخول تاني عشان توصل لحسابك.",
+  "profileLogoutCoachBody": "هتحتاج تسجّل دخول تاني عشان توصل لمساحة الكابتن.",
+  "profileLogout": "تسجيل الخروج",
+  "profileDeleteCoachTitle": "تحذف حساب الكابتن؟",
+  "profileDeleteCoachBody": "حذف الحساب هيتوصل بالـ API بعدين.",
+  "hubTitle": "بروفايل الكابتن",
+  "hubYearsSpecializations": "{years} سنة · {specializations}",
+  "hubHourly": "بالساعة",
+  "hubMonthly": "شهري",
+  "hubOnline": "أونلاين",
+  "hubInPerson": "حضوري",
+  "hubCertificates": "الشهادات",
+  "hubCertLine": "{title} · {issuer}",
+  "hubEditPublicProfile": "تعديل البروفايل العام",
+  "hubSpecializations": "التخصصات والمهارات",
+  "cpAbout": "نبذة",
+  "cpSpecializations": "التخصصات",
+  "cpExperience": "الخبرة",
+  "cpCertifications": "الشهادات",
+  "cpPlans": "الخطط",
+  "cpRateThisCoach": "قيّم الكابتن",
+  "cpPricing": "الأسعار",
+  "cpTransformations": "التحولات",
+  "cpAwaitingVerification": "الكابتن ده مستني توثيق الهوية.",
+  "cpRatingHint": "اضغط على النجوم عشان تختار التقييم. زر الإرسال هيظهر بعد ما تختار.",
+  "cpSubmitRating": "أرسل التقييم",
+  "cpYearsCoaching": "{years}+ سنة تدريب",
+  "cpTitle": "بروفايل الكابتن",
+  "cpFavoritesUnavailable": "المفضلة مش متاحة في النسخة دي من الـ API.",
+  "cpSharingUnavailable": "المشاركة لسه مش متاحة.",
+  "cpBrowseReadyPlans": "اتفرج على الخطط الجاهزة",
+  "cpOnlineCoaching": "تدريب أونلاين",
+  "cpSubscribe": "اشترك",
+  "cpReadyMadePlans": "خطط جاهزة",
+  "@hubYearsSpecializations": {
+    "placeholders": {
+      "years": {
+        "type": "Object"
+      },
+      "specializations": {
+        "type": "Object"
+      }
+    }
+  },
+  "@hubCertLine": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      },
+      "issuer": {
+        "type": "Object"
+      }
+    }
+  },
+  "@cpYearsCoaching": {
+    "placeholders": {
+      "years": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonViewAll": "شوف الكل",
+  "chSubtitle": "إدارة الخطط وطلبات الاشتراك والعملاء الشغالين.",
+  "chPendingRequests": "{count} {word} مستنية",
+  "chSubscriptionOne": "اشتراك",
+  "chSubscriptionMany": "اشتراكات",
+  "chEarningsSubtitle": "تدريب شهري ومشتريات خطط",
+  "chActivePlans": "خطط شغالة",
+  "chPendingSubscriptions": "اشتراكات مستنية",
+  "chActiveClients": "عملاء شغالين",
+  "chQuickActions": "إجراءات سريعة",
+  "chCreatePlan": "اعمل خطة",
+  "chRequests": "الطلبات",
+  "chClients": "العملاء",
+  "chEditProfile": "تعديل البروفايل",
+  "chLatestRequests": "آخر الطلبات",
+  "chNoPendingRequests": "مفيش طلبات معلقة. الخطط المنشورة هتظهر هنا لما العملاء يطلبوها.",
+  "chHelloCoach": "أهلاً يا كابتن {name}",
+  "chNotificationsUnread": "الإشعارات، {count} غير مقروء",
+  "crNotFound": "الطلب مش موجود",
+  "crDetails": "تفاصيل الطلب",
+  "crPlanLabel": "الخطة",
+  "crTheBrief": "التفاصيل",
+  "crAcceptHint": "العميل طلب الخطة دي. اقبلها عشان تسندها وتفتحله كل التفاصيل.",
+  "crAcceptTitle": "تقبل الطلب ده؟",
+  "crAssignedTo": "تم الإسناد لـ {name}",
+  "crRejectTitle": "ترفض الطلب ده؟",
+  "crRejected": "تم رفض الطلب",
+  "@chPendingRequests": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "word": {
+        "type": "Object"
+      }
+    }
+  },
+  "@chHelloCoach": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@chNotificationsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@crAssignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonAdd": "ضيف",
+  "commonName": "الاسم",
+  "commonEmail": "البريد الإلكتروني",
+  "commonBio": "نبذة",
+  "pdNotFound": "الخطة مش موجودة",
+  "pdEditPlan": "تعديل الخطة",
+  "pdNoDescription": "لسه مفيش وصف.",
+  "pdDays": "{days} يوم",
+  "pdNoExercises": "لسه مفيش تمارين. ضيف اليوم والمجموعات والتكرارات والعضلة والأداة.",
+  "pdExerciseLine": "يوم {day} · {name}",
+  "pdNoMeals": "لسه مفيش وجبات. ضيف رقم اليوم والاسم ونوع الوجبة.",
+  "pdMealLine": "يوم {day} · {type}",
+  "pdMacros": "{calories} سعرة · بروتين {protein} كارب {carbs} دهون {fat}",
+  "pdNotes": "ملاحظات",
+  "pdDeletePlan": "حذف الخطة",
+  "pdDeleteTitle": "تحذف {title}؟",
+  "pdDeleteBody": "ده هيشيل الخطة ووجباتها وتمارينها من مساحة الشغل.",
+  "pdAddMeal": "ضيف وجبة",
+  "pdDayNumber": "رقم اليوم",
+  "pdSaveMeal": "احفظ الوجبة",
+  "pdAddExercise": "ضيف تمرين",
+  "pdSaveExercise": "احفظ التمرين",
+  "epTitle": "تعديل بروفايل الكابتن",
+  "epSubtitle": "الحقول دي مطابقة لـ API بروفايل الكابتن. الصورة وفيديو التعريف هيترفعوا بعدين.",
+  "epFullName": "الاسم بالكامل",
+  "epPhone": "رقم الموبايل",
+  "epYears": "سنين الخبرة",
+  "epHourlyPrice": "سعر الساعة",
+  "epMonthlyPrice": "سعر الاشتراك الشهري",
+  "epAvailability": "أيام الإتاحة",
+  "epSkills": "المهارات (بفاصلة بينهم)",
+  "epSaveProfile": "احفظ البروفايل",
+  "@pdDays": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "@pdExerciseLine": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@pdMealLine": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "type": {
+        "type": "Object"
+      }
+    }
+  },
+  "@pdMacros": {
+    "placeholders": {
+      "calories": {
+        "type": "Object"
+      },
+      "protein": {
+        "type": "Object"
+      },
+      "carbs": {
+        "type": "Object"
+      },
+      "fat": {
+        "type": "Object"
+      }
+    }
+  },
+  "@pdDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "peTitlePriceRequired": "العنوان والسعر مطلوبين.",
+  "peCreatePlan": "اعمل خطة",
+  "peTitle": "العنوان",
+  "peTitleHint": "خسارة دهون في 4 أسابيع",
+  "pePrice": "السعر",
+  "peDescription": "الوصف",
+  "peDescriptionHint": "الخطة دي فيها إيه",
+  "peGoal": "الهدف",
+  "peGoalHint": "خسارة وزن",
+  "peDuration": "المدة (بالأيام)",
+  "peLevel": "مستوى الخبرة",
+  "peLevelHint": "مبتدئ",
+  "peNotes": "ملاحظات",
+  "peNotesHint": "ملاحظات تدريب داخلية",
+  "peStatus": "الحالة",
+  "peSave": "احفظ الخطة",
+  "ntUnreadUpdates": "{count} تحديث غير مقروء",
+  "ntSubtitle": "تحديثات الحجوزات والرسايل والدفع",
+  "ntFindCoach": "لاقي كابتن",
+  "ntToday": "النهاردة",
+  "ntEarlier": "أقدم",
+  "ntEmptyAll": "لما الكابتن يرد أو يأكد جلسة أو يوصلك دفع، هيظهر هنا.",
+  "ntEmptyBookings": "مفيش تحديثات حجوزات في القائمة دي. مواعيد الجلسات والتأكيدات هتظهر هنا.",
+  "ntEmptyMessages": "مفيش تنبيهات رسايل دلوقتي. ردود الكباتن هتظهر في الفلتر ده.",
+  "ntEmptyPayments": "مفيش تحديثات دفع في القائمة دي. المدفوعات والإيصالات هتظهر هنا.",
+  "commonBack": "رجوع",
+  "ntMarkAllRead": "علّم الكل كمقروء",
+  "ntMarkAsRead": "علّمه كمقروء",
+  "@ntUnreadUpdates": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "profileEditTitle": "تعديل البروفايل",
+  "profileEditSubtitle": "حدّث صورتك وبياناتك الشخصية.",
+  "profileLocation": "المكان",
+  "profileSaveChanges": "احفظ التعديلات",
+  "profilePhotoLater": "رفع الصور هيبقى متاح في تحديث بعدين.",
+  "ntNew": "جديد",
+  "ntRead": "مقروء",
+  "ntUnread": "غير مقروء",
+  "ntBookingTag": "حجز",
+  "ntMessagesTag": "رسايل",
+  "ntPaymentTag": "دفع",
+  "ntFitlinkTag": "فيت لينك",
+  "ntJustNow": "دلوقتي",
+  "ntMinutesAgo": "من {count} د",
+  "ntHoursAgo": "من {count} س",
+  "ntYesterday": "امبارح",
+  "ntDaysAgo": "من {count} يوم",
+  "@ntMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@ntHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@ntDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "mtBreakfast": "فطار",
+  "mtLunch": "غدا",
+  "mtDinner": "عشا",
+  "mtSnack": "سناك",
+  "mtPreWorkout": "قبل التمرين",
+  "mtPostWorkout": "بعد التمرين",
+  "mgChest": "صدر",
+  "mgBack": "ضهر",
+  "mgLegs": "رجل",
+  "mgShoulders": "كتف",
+  "mgArms": "دراع",
+  "mgCore": "وسط",
+  "mgFullBody": "الجسم كله",
+  "eqBodyweight": "وزن الجسم",
+  "eqDumbbell": "دامبل",
+  "eqBar": "بار",
+  "eqMachine": "جهاز",
+  "eqNone": "بدون",
+  "psDraft": "مسودة",
+  "psArchived": "مؤرشفة",
+  "filterAll": "الكل",
+  "pdExerciseMeta": "{sets}×{reps} · راحة {rest} ث · {muscle} · {equipment}",
+  "@pdExerciseMeta": {
+    "placeholders": {
+      "sets": {
+        "type": "Object"
+      },
+      "reps": {
+        "type": "Object"
+      },
+      "rest": {
+        "type": "Object"
+      },
+      "muscle": {
+        "type": "Object"
+      },
+      "equipment": {
+        "type": "Object"
+      }
+    }
+  },
+  "ccSubtitle": "الناس المسندين لخطة من خططك.",
+  "ccSearchHint": "ابحث عن عميل بالاسم أو الهدف...",
+  "ccShowingResults": "نتايج البحث عن “{query}”",
+  "ccNoClients": "مفيش عملاء مسندين",
+  "ccNoClientsBody": "اقبل طلب خطة عشان تسند عميل. تقدر كمان تسند خطة بعدين من الـ API.",
+  "ccSearchTitle": "ابحث عن عملاء",
+  "ccSearchFieldHint": "الاسم أو الهدف أو الخطة",
+  "ccSearch": "بحث",
+  "crqNoPending": "مفيش طلبات معلقة",
+  "crqNoActive": "مفيش اشتراكات شغالة",
+  "crqNoSubs": "مفيش اشتراكات",
+  "crqNewHere": "الطلبات الجديدة هتظهر هنا.",
+  "crqAcceptedHere": "الاشتراكات المقبولة هتظهر هنا.",
+  "crqHistoryHere": "سجل الاشتراكات هيظهر هنا.",
+  "cpwNoCerts": "لسه مفيش شهادات مضافة.",
+  "cpwCertLine": "{issuer} · {year}",
+  "cpwGallerySoon": "معرض التحولات قريب.",
+  "cpwBefore": "قبل",
+  "cpwAfter": "بعد",
+  "cpwMonthlyPlan": "خطة تدريب شهري",
+  "cpwMonthlyPlanBody": "بتشمل برنامج تدريبي ومتابعة ودعم بالشات",
+  "cpwReviews": "{count} تقييم",
+  "cpwYears": "سنين",
+  "@ccShowingResults": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "@cpwCertLine": {
+    "placeholders": {
+      "issuer": {
+        "type": "Object"
+      },
+      "year": {
+        "type": "Object"
+      }
+    }
+  },
+  "@cpwReviews": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "mccReviews": "({count} تقييم)",
+  "mccViewProfileOf": "شوف بروفايل {name}",
+  "mccViewProfile": "شوف البروفايل",
+  "mccScheduleWith": "احجز مع {name}",
+  "mccVerified": "موثّق",
+  "mccTopRated": "الأعلى تقييماً",
+  "mccRemoveSaved": "شيل {name} من المحفوظين",
+  "mccSave": "احفظ {name}",
+  "trsSubtitle": "على حسب تقييمات العملاء الأسبوع ده",
+  "trsTopPick": "اختيارنا",
+  "trsViewCoach": "شوف الكابتن",
+  "srCoachesFound": "لقينا {count} كابتن",
+  "srSubtitle": "خبراء على أعلى مستوى يناسبوا أهدافك ومواعيدك.",
+  "srEmpty": "مفيش كباتن مطابقين للبحث ده لسه.",
+  "srLoading": "جاري التحميل…",
+  "srLoadMore": "حمّل نتايج أكتر",
+  "srSpecialtiesUnavailable": "التخصصات لسه مش متاحة. جرّب تاني.",
+  "@mccReviews": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@mccViewProfileOf": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@mccScheduleWith": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@mccRemoveSaved": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@mccSave": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@srCoachesFound": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "chatLivePaused": "التحديث المباشر واقف. الرسايل الجديدة بتتبعت عادي.",
+  "chatSayHello": "سلّم على {name}",
+  "chatPhotoTooLarge": "الصور لازم تكون 5 ميجا أو أقل",
+  "chatPhoto": "صورة",
+  "chatSeen": "{time} · اتقرأت",
+  "chatSendPhoto": "ابعت صورة",
+  "chatMessageHint": "رسالة",
+  "chatSend": "ابعت",
+  "convEmpty": "لسه مفيش محادثات. الرسايل بتفتح بعد ما الكابتن يقبل اشتراكك.",
+  "convNoMessages": "لسه مفيش رسايل",
+  "convChat": "محادثة",
+  "convUnpin": "شيل التثبيت",
+  "convPin": "ثبّت",
+  "chatErrLoadAccount": "مش قادرين نحمّل حسابك",
+  "chatErrOpenChat": "مش قادرين نفتح المحادثة",
+  "chatErrTooLong": "الرسالة لازم تكون 5000 حرف أو أقل",
+  "chatErrNoSubscription": "افتح المحادثة دي من اشتراك شغال",
+  "@chatSayHello": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@chatSeen": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "cwDays": "{days} يوم",
+  "cwPlanMeta": "{exercises} تمرين · {meals} وجبة",
+  "cwNewRequest": "طلب جديد",
+  "cwPlanDay": "يوم الخطة",
+  "cwGoal": "الهدف",
+  "pwActivePlans": "خطط شغالة",
+  "pwWorkoutsDone": "تمارين خلصتها",
+  "pwTrainingTime": "وقت التدريب",
+  "pwAccountSettings": "إعدادات الحساب",
+  "sePopularGoals": "أهداف مشهورة",
+  "seRecentSearches": "بحثك الأخير",
+  "seClearAll": "امسح الكل",
+  "seTrendingCoaches": "كباتن تريند",
+  "sePrompt": "ابحث عشان تشوف الكباتن المناسبين.",
+  "seFieldHint": "ابحث عن كباتن أو تخصصات...",
+  "seRecentEmpty": "بحثك الأخير هيظهر هنا.",
+  "csFindCoach": "لاقي الكابتن بتاعك",
+  "csNoMatch": "مفيش كباتن مطابقين للفلتر ده لسه.",
+  "csCount": "{count} كابتن جاهزين يدربوك — اضغط على العرض اللي يناسبك.",
+  "csNoCoaches": "مفيش كباتن في الفلتر ده",
+  "csNoCoachesBody": "جرّب تخصص تاني، أو اتفرج على الكل واحفظ الكباتن اللي عرضهم عاجبك.",
+  "csShowAll": "اعرض كل الكباتن",
+  "hsCoaches": "كباتن",
+  "hsPlans": "خطط",
+  "hsLive": "شغال",
+  "hsMarketplace": "السوق",
+  "@cwDays": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "@cwPlanMeta": {
+    "placeholders": {
+      "exercises": {
+        "type": "Object"
+      },
+      "meals": {
+        "type": "Object"
+      }
+    }
+  },
+  "@csCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "scMonthlyCoaching": "تدريب شهري",
+  "scReadyPlan": "خطة جاهزة",
+  "scActiveUntil": "شغال لحد {date}",
+  "subMonthlyCoaching": "تدريب شهري",
+  "subReadyPlan": "خطة جاهزة",
+  "subUntil": "لحد {date}",
+  "cplansTitle": "خطط التدريب",
+  "cplansSubtitle": "انشر خطط العملاء يطلبوها. ضيف الوجبات والتمارين بعد ما تحفظ المسودة.",
+  "cplansEmpty": "لسه مفيش خطط",
+  "cplansEmptyBody": "اعمل خطة بعنوان وسعر، وبعدين ضيف الوجبات والتمارين.",
+  "fpTitle": "نسيت كلمة المرور؟",
+  "fpSubtitle": "ولا يهمك! اكتب بريدك وإحنا هنبعتلك لينك لتعيين كلمة المرور.",
+  "fpSendLink": "ابعت اللينك",
+  "fpBackToLogin": "رجوع لتسجيل الدخول",
+  "crReviews": "{rating} ({count} تقييم)",
+  "crCoachPhoto": "صورة الكابتن",
+  "fcPhotoPlaceholder": "صورة",
+  "fcSpecialist": "تخصص: {name}",
+  "fcBookNow": "احجز دلوقتي",
+  "homeTodayPlan": "خطة النهاردة",
+  "homeSpecialtiesError": "مش قادرين نحمّل التخصصات. اضغط للمحاولة تاني.",
+  "homeNoCoaches": "لسه مفيش كباتن معروضين.",
+  "nfcAll": "الكل",
+  "nfcBookings": "الحجوزات",
+  "nfcMessages": "الرسايل",
+  "nfcPayments": "المدفوعات",
+  "spsTitle": "اتفرج حسب التخصص",
+  "spsSubtitle": "اختار تخصص أو أكتر عشان تلاقي كباتن مناسبين.",
+  "spsShow": "اعرض الكباتن",
+  "spsError": "اختار تخصص واحد على الأقل.",
+  "bfTopRated": "الأعلى تقييماً",
+  "bfOnline": "أونلاين",
+  "bfInPerson": "حضوري",
+  "navSubs": "الاشتراكات",
+  "rpTitle": "تعيين كلمة المرور",
+  "rpNew": "كلمة المرور الجديدة",
+  "rpConfirm": "أكد كلمة المرور الجديدة",
+  "otpTitle": "أكد رقمك",
+  "otpSentPrefix": "بعتنا كود على ",
+  "otpDidntReceive": "مجالكش الكود؟",
+  "otpResend": "ابعت الكود تاني بعد {seconds} ث",
+  "otpVerify": "أكد الكود",
+  "postCtaTitle": "انشر احتياجك التدريبي",
+  "postCtaBody": "اوصف أهدافك — الكباتن هيبعتولك عروض مخصوصة، زي Upwork.",
+  "postCtaButton": "انشر",
+  "offerBadge": "خصم 20%",
+  "offerTitle": "أول شهر مع كابتن برو",
+  "offerSubtitle": "لفترة محدودة — اضغط عشان تاخده",
+  "authOrContinue": "أو كمّل بـ",
+  "authPleaseWait": "استنى شوية...",
+  "pwdRuleLength": "8 حروف على الأقل",
+  "pwdRuleUpper": "حرف كبير ورقم على الأقل",
+  "catCoaches": "{count} كابتن",
+  "cpAvailability": "الإتاحة",
+  "@scActiveUntil": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "@subUntil": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "@crReviews": {
+    "placeholders": {
+      "rating": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@fcSpecialist": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "@otpResend": {
+    "placeholders": {
+      "seconds": {
+        "type": "Object"
+      }
+    }
+  },
+  "@catCoaches": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  }
+}

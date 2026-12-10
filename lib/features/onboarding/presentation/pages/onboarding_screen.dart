@@ -35,8 +35,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  void _onNext(int currentPage) {
-    if (currentPage < onboardingPages.length - 1) {
+  void _onNext(int currentPage, int pageCount) {
+    if (currentPage < pageCount - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 450),
         curve: Curves.easeInOutCubic,
@@ -52,6 +52,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final pages = onboardingPages(context.l10n);
+
     return BlocListener<OnboardingCubit, OnboardingState>(
       listenWhen: (prev, curr) => prev.isCompleted != curr.isCompleted,
       listener: (context, state) {
@@ -68,11 +70,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Expanded(
                 child: PageView.builder(
                   controller: _pageController,
-                  itemCount: onboardingPages.length,
+                  itemCount: pages.length,
                   onPageChanged: context.read<OnboardingCubit>().onPageChanged,
                   itemBuilder: (context, index) {
                     return _OnboardingPageContent(
-                      page: onboardingPages[index],
+                      page: pages[index],
                       pageIndex: index,
                     );
                   },
@@ -83,20 +85,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: BlocBuilder<OnboardingCubit, OnboardingState>(
                   builder: (context, state) {
                     final isLastPage =
-                        state.currentPage == onboardingPages.length - 1;
+                        state.currentPage == pages.length - 1;
                     return Column(
                       children: [
                         OnboardingPageIndicator(
                           controller: _pageController,
-                          count: onboardingPages.length,
+                          count: pages.length,
                         ),
                         SizedBox(height: 24.h),
                         PrimaryButton(
-                          label: isLastPage ? 'Get Started' : 'Next',
+                          label: isLastPage
+                              ? context.l10n.onboardingGetStarted
+                              : context.l10n.onboardingNext,
                           icon: isLastPage
                               ? null
                               : Icons.arrow_forward_rounded,
-                          onPressed: () => _onNext(state.currentPage),
+                          onPressed: () =>
+                              _onNext(state.currentPage, pages.length),
                           backgroundColor: AppColors.primary,
                         ),
                       ],
@@ -131,7 +136,7 @@ class _OnboardingHeader extends StatelessWidget {
               minimumSize: Size(48.w, 48.h),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: Text('Skip', style: Styles.skipLabel),
+            child: Text(context.l10n.onboardingSkip, style: Styles.skipLabel),
           ),
         ],
       ),

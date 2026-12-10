@@ -19,7 +19,7 @@ class UserPlansScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text('Plans & subscriptions', style: Styles.titleLg),
+        title: Text(context.l10n.plansTitle, style: Styles.titleLg),
         backgroundColor: AppColors.background,
         elevation: 0,
       ),
@@ -42,9 +42,8 @@ class UserPlansScreen extends StatelessWidget {
               if (assigned.isEmpty &&
                   requests.isEmpty &&
                   subscriptions.isEmpty) {
-                return const AsyncEmptyView(
-                  message:
-                      'You have no subscriptions or plans yet. Subscribe from a coach profile.',
+                return AsyncEmptyView(
+                  message: context.l10n.plansEmpty,
                 );
               }
 
@@ -54,18 +53,18 @@ class UserPlansScreen extends StatelessWidget {
                 child: ListView(
                   padding: EdgeInsets.all(16.w),
                   children: [
-                    Text('Subscriptions', style: Styles.sectionTitle),
+                    Text(context.l10n.plansSubscriptions, style: Styles.sectionTitle),
                     SizedBox(height: 8.h),
                     Text(
-                      'Monthly coaching and ready-made plans you requested from coaches.',
+                      context.l10n.plansSubscriptionsHint,
                       style: Styles.bodyMd,
                     ),
                     SizedBox(height: 12.h),
                     if (subscriptions.isEmpty)
-                      Text('No subscriptions yet.', style: Styles.bodyMd)
+                      Text(context.l10n.plansNoSubscriptions, style: Styles.bodyMd)
                     else ...[
                       if (active.isNotEmpty) ...[
-                        Text('Active', style: Styles.labelLg),
+                        Text(context.l10n.plansActive, style: Styles.labelLg),
                         SizedBox(height: 8.h),
                         ...active.map(
                           (item) => SubscriptionListTile(
@@ -78,12 +77,12 @@ class UserPlansScreen extends StatelessWidget {
                                     )
                                 : null,
                             trailing: IconButton(
-                              tooltip: 'Message',
+                              tooltip: context.l10n.commonMessage,
                               onPressed: () => context.pushNamed(
                                 Routes.chatThread,
                                 arguments: ChatThreadArgs(
                                   receiverId: item.coachId,
-                                  peerName: item.coachName ?? 'Coach',
+                                  peerName: item.coachName ?? context.l10n.commonCoach,
                                 ),
                               ),
                               icon: Icon(
@@ -96,7 +95,7 @@ class UserPlansScreen extends StatelessWidget {
                         SizedBox(height: 16.h),
                       ],
                       if (pending.isNotEmpty) ...[
-                        Text('Pending coach review', style: Styles.labelLg),
+                        Text(context.l10n.plansPendingReview, style: Styles.labelLg),
                         SizedBox(height: 8.h),
                         ...pending.map(
                           (item) => SubscriptionListTile(subscription: item),
@@ -104,7 +103,7 @@ class UserPlansScreen extends StatelessWidget {
                         SizedBox(height: 16.h),
                       ],
                       if (inactive.isNotEmpty) ...[
-                        Text('Past requests', style: Styles.labelLg),
+                        Text(context.l10n.plansPastRequests, style: Styles.labelLg),
                         SizedBox(height: 8.h),
                         ...inactive.map(
                           (item) => SubscriptionListTile(subscription: item),
@@ -113,17 +112,17 @@ class UserPlansScreen extends StatelessWidget {
                       ],
                     ],
                     SizedBox(height: 8.h),
-                    Text('Assigned plans', style: Styles.sectionTitle),
+                    Text(context.l10n.plansAssigned, style: Styles.sectionTitle),
                     SizedBox(height: 12.h),
                     if (assigned.isEmpty)
-                      Text('No active plan assignments.', style: Styles.bodyMd)
+                      Text(context.l10n.plansNoAssignments, style: Styles.bodyMd)
                     else
                       ...assigned.map(
                         (item) => ListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(item.parsedPlan?.title ?? 'Plan'),
+                          title: Text(item.parsedPlan?.title ?? context.l10n.commonPlan),
                           subtitle: Text(
-                            'Status: ${item.status} · Day ${item.currentDay}',
+                            context.l10n.plansStatusDay(item.status, item.currentDay),
                           ),
                           onTap: () => context.pushNamed(
                             Routes.userPlanDetail,
@@ -132,15 +131,15 @@ class UserPlansScreen extends StatelessWidget {
                         ),
                       ),
                     SizedBox(height: 24.h),
-                    Text('Plan requests', style: Styles.sectionTitle),
+                    Text(context.l10n.plansRequests, style: Styles.sectionTitle),
                     SizedBox(height: 12.h),
                     if (requests.isEmpty)
-                      Text('No pending plan requests.', style: Styles.bodyMd)
+                      Text(context.l10n.plansNoRequests, style: Styles.bodyMd)
                     else
                       ...requests.map(
                         (item) => ListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(item.parsedPlan?.title ?? 'Plan request'),
+                          title: Text(item.parsedPlan?.title ?? context.l10n.plansPlanRequest),
                           subtitle: Text(item.status),
                         ),
                       ),
@@ -165,7 +164,7 @@ class UserPlanDetailScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text('Plan details', style: Styles.titleLg),
+        title: Text(context.l10n.plansDetails, style: Styles.titleLg),
         backgroundColor: AppColors.background,
         elevation: 0,
       ),
@@ -182,32 +181,36 @@ class UserPlanDetailScreen extends StatelessWidget {
               return ListView(
                 padding: EdgeInsets.all(16.w),
                 children: [
-                  Text(parsed?.title ?? 'Plan', style: Styles.headlineMd),
+                  Text(parsed?.title ?? context.l10n.commonPlan, style: Styles.headlineMd),
                   SizedBox(height: 8.h),
                   Text(
                     parsed?.description ??
-                        'Summary only until the coach accepts.',
+                        context.l10n.plansSummaryOnly,
                     style: Styles.bodyMd,
                   ),
                   SizedBox(height: 16.h),
-                  Text('Day ${plan.currentDay}', style: Styles.labelLg),
+                  Text(context.l10n.commonDay(plan.currentDay), style: Styles.labelLg),
                   SizedBox(height: 24.h),
-                  Text('Meals', style: Styles.sectionTitle),
+                  Text(context.l10n.plansMeals, style: Styles.sectionTitle),
                   ...?parsed?.meals.map(
                     (meal) => ListTile(
                       title: Text(meal.name),
                       subtitle: Text(
-                        'Day ${meal.dayNumber} · ${meal.mealType}',
+                        context.l10n.plansDayMeal(meal.dayNumber, meal.mealType),
                       ),
                     ),
                   ),
                   SizedBox(height: 16.h),
-                  Text('Exercises', style: Styles.sectionTitle),
+                  Text(context.l10n.plansExercises, style: Styles.sectionTitle),
                   ...?parsed?.exercises.map(
                     (exercise) => ListTile(
                       title: Text(exercise.name),
                       subtitle: Text(
-                        'Day ${exercise.dayNumber} · ${exercise.sets}x${exercise.reps}',
+                        context.l10n.plansDayExercise(
+                          exercise.dayNumber,
+                          exercise.sets ?? 0,
+                          exercise.reps ?? 0,
+                        ),
                       ),
                     ),
                   ),

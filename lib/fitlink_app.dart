@@ -1,6 +1,7 @@
 import 'package:fitlink_user/core/apis/api_result.dart';
 import 'package:fitlink_user/core/di/dependency_injection.dart';
 import 'package:fitlink_user/core/helpers/local_storage_helper.dart';
+import 'package:fitlink_user/core/localization/app_locale.dart';
 import 'package:fitlink_user/core/router/app_navigator.dart';
 import 'package:fitlink_user/core/router/app_router.dart';
 import 'package:fitlink_user/core/router/routes.dart';
@@ -8,6 +9,7 @@ import 'package:fitlink_user/core/theme/app_theme.dart';
 import 'package:fitlink_user/core/widgets/async_state_views.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -20,13 +22,21 @@ class FitlinkApp extends StatelessWidget {
       designSize: const Size(390, 844),
       minTextAdapt: true,
       builder: (context, child) {
-        return MaterialApp(
-          title: 'FitLink',
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.light,
-          navigatorKey: AppNavigator.key,
-          onGenerateRoute: AppRouter().generateRoute,
-          home: const SessionBootstrap(),
+        return AnimatedBuilder(
+          animation: AppLocale.instance,
+          builder: (context, child) {
+            return MaterialApp(
+              title: 'FitLink',
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light,
+              navigatorKey: AppNavigator.key,
+              onGenerateRoute: AppRouter().generateRoute,
+              locale: AppLocale.instance.locale,
+              supportedLocales: AppLocale.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              home: const SessionBootstrap(),
+            );
+          },
         );
       },
     );

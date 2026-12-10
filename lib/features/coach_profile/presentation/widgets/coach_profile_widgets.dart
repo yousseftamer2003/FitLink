@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/coach_profile/domain/models/coach_profile_
 import 'package:fitlink_user/features/coach_profile/domain/models/verification_status.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class CoachProfileSection extends StatelessWidget {
   const CoachProfileSection({
@@ -155,7 +156,7 @@ class CoachCertificationsList extends StatelessWidget {
     if (certifications.isEmpty) {
       return _EmptySectionHint(
         icon: Icons.workspace_premium_outlined,
-        message: 'No certifications added yet.',
+        message: context.l10n.cpwNoCerts,
       );
     }
 
@@ -189,7 +190,9 @@ class CoachCertificationsList extends StatelessWidget {
                     children: [
                       Text(cert.title, style: Styles.textWeight600.copyWith(fontSize: 15.sp)),
                       Text(
-                        cert.year != null ? '${cert.issuer} · ${cert.year}' : cert.issuer,
+                        cert.year != null
+              ? context.l10n.cpwCertLine(cert.issuer, cert.year!)
+              : cert.issuer,
                         style: Styles.labelSm,
                       ),
                     ],
@@ -214,7 +217,7 @@ class CoachTransformationGallery extends StatelessWidget {
     if (transformations.isEmpty) {
       return _EmptySectionHint(
         icon: Icons.photo_library_outlined,
-        message: 'Transformation gallery coming soon.',
+        message: context.l10n.cpwGallerySoon,
       );
     }
 
@@ -240,9 +243,9 @@ class CoachTransformationGallery extends StatelessWidget {
                 Expanded(
                   child: Row(
                     children: [
-                      Expanded(child: _GalleryPlaceholder(label: 'Before')),
+                      Expanded(child: _GalleryPlaceholder(label: context.l10n.cpwBefore)),
                       Container(width: 1, color: AppColors.outlineVariant),
-                      Expanded(child: _GalleryPlaceholder(label: 'After')),
+                      Expanded(child: _GalleryPlaceholder(label: context.l10n.cpwAfter)),
                     ],
                   ),
                 ),
@@ -348,12 +351,12 @@ class CoachMonthlyPriceCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Monthly coaching plan',
+                  context.l10n.cpwMonthlyPlan,
                   style: Styles.textWeight600.copyWith(fontSize: 15.sp),
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'Includes programming, check-ins & chat support',
+                  context.l10n.cpwMonthlyPlanBody,
                   style: Styles.labelSm,
                 ),
               ],
@@ -405,14 +408,14 @@ class CoachProfileStatsRow extends StatelessWidget {
         children: [
           _StatCell(
             value: rating.toStringAsFixed(1),
-            label: '$reviewCount reviews',
+            label: context.l10n.cpwReviews(reviewCount),
             icon: Icons.star_rounded,
             iconColor: AppColors.tertiaryContainer,
           ),
           _verticalDivider(),
-          _StatCell(value: '$clientCount', label: 'Clients'),
+          _StatCell(value: '$clientCount', label: context.l10n.chClients),
           _verticalDivider(),
-          _StatCell(value: '$experienceYears+', label: 'Years'),
+          _StatCell(value: '$experienceYears+', label: context.l10n.cpwYears),
         ],
       ),
     );

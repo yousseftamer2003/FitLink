@@ -2,6 +2,7 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class CreatePostCtaCard extends StatelessWidget {
   const CreatePostCtaCard({super.key, this.onTap});
@@ -50,12 +51,12 @@ class CreatePostCtaCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Post Your Training Needs',
+                      context.l10n.postCtaTitle,
                       style: Styles.textWeight600.copyWith(fontSize: 17.sp),
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      'Describe your goals — coaches send you personalized offers, like Upwork.',
+                      context.l10n.postCtaBody,
                       style: Styles.bodyMd.copyWith(fontSize: 14.sp),
                     ),
                   ],
@@ -68,7 +69,7 @@ class CreatePostCtaCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Text(
-                  'Post',
+                  context.l10n.postCtaButton,
                   style: Styles.labelLg.copyWith(fontSize: 13.sp),
                 ),
               ),

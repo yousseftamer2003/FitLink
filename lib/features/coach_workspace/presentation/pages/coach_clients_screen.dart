@@ -36,7 +36,7 @@ class CoachClientsScreen extends StatelessWidget {
                         icon: const Icon(Icons.arrow_back_rounded),
                       ),
                       Expanded(
-                        child: Text('Clients', style: Styles.headlineMd),
+                        child: Text(context.l10n.chClients, style: Styles.headlineMd),
                       ),
                     ],
                   ),
@@ -44,7 +44,7 @@ class CoachClientsScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Text(
-                    'People currently assigned to one of your plans.',
+                    context.l10n.ccSubtitle,
                     style: Styles.bodyMd,
                   ),
                 ),
@@ -52,7 +52,7 @@ class CoachClientsScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: HomeSearchBar(
-                    hint: 'Search clients by name or goal...',
+                    hint: context.l10n.ccSearchHint,
                     onTap: () => _openSearch(context, state.clientQuery),
                   ),
                 ),
@@ -61,7 +61,7 @@ class CoachClientsScreen extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
-                      'Showing results for “${state.clientQuery}”',
+                      context.l10n.ccShowingResults(state.clientQuery),
                       style: Styles.labelSm,
                     ),
                   ),
@@ -72,12 +72,11 @@ class CoachClientsScreen extends StatelessWidget {
                       ? const _ClientsSkeleton()
                       : state.visibleClients.isEmpty
                       ? ListView(
-                          children: const [
+                          children: [
                             CoachEmptyState(
                               icon: Icons.groups_outlined,
-                              title: 'No assigned clients',
-                              message:
-                                  'Accept a plan request to assign a client. You can also assign a plan later from the API.',
+                              title: context.l10n.ccNoClients,
+                              message: context.l10n.ccNoClientsBody,
                             ),
                           ],
                         )
@@ -122,7 +121,7 @@ class CoachClientsScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Search clients', style: Styles.titleLg),
+              Text(context.l10n.ccSearchTitle, style: Styles.titleLg),
               SizedBox(height: 12.h),
               TextField(
                 controller: controller,
@@ -130,7 +129,7 @@ class CoachClientsScreen extends StatelessWidget {
                 textInputAction: TextInputAction.search,
                 style: Styles.bodyMd.copyWith(color: AppColors.onSurface),
                 decoration: InputDecoration(
-                  hintText: 'Name, goal, or plan',
+                  hintText: context.l10n.ccSearchFieldHint,
                   filled: true,
                   fillColor: AppColors.surfaceContainerLow,
                   border: OutlineInputBorder(
@@ -145,7 +144,10 @@ class CoachClientsScreen extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () => Navigator.pop(sheetContext, controller.text),
-                  child: Text('Search', style: Styles.sectionAction),
+                  child: Text(
+                      context.l10n.ccSearch,
+                      style: Styles.sectionAction,
+                    ),
                 ),
               ),
             ],

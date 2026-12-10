@@ -41,21 +41,21 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
             children: [
               SizedBox(height: 48.h),
               Text(
-                'Choose Your Path',
+                context.l10n.roleChoosePath,
                 style: Styles.onboardingTitle,
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 8.h),
               Text(
-                'How would you like to use FitLink?',
+                context.l10n.roleQuestion,
                 style: Styles.onboardingSubtitle,
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 40.h),
               _RoleCard(
                 icon: Icons.person_search_rounded,
-                title: 'I am a Client',
-                subtitle: 'Find a coach and start training.',
+                title: context.l10n.roleClientTitle,
+                subtitle: context.l10n.roleClientSubtitle,
                 color: AppColors.primary,
                 isSelected: _selectedRole == UserRole.user,
                 onTap: () => setState(() => _selectedRole = UserRole.user),
@@ -63,8 +63,8 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
               SizedBox(height: 16.h),
               _RoleCard(
                 icon: Icons.sports_rounded,
-                title: 'I am a Coach',
-                subtitle: 'Manage clients and grow your business.',
+                title: context.l10n.roleCoachTitle,
+                subtitle: context.l10n.roleCoachSubtitle,
                 color: AppColors.tertiaryContainer,
                 isSelected: _selectedRole == UserRole.coach,
                 onTap: () => setState(() => _selectedRole = UserRole.coach),
@@ -73,13 +73,13 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
               PrimaryButton(
                 enabled: _selectedRole != null,
                 onPressed: _openRegister,
-                label: 'Continue',
+                label: context.l10n.roleContinue,
                 icon: Icons.arrow_forward_ios_rounded,
               ),
               SizedBox(height: 16.h),
               AuthLinkText(
-                prefix: 'Already have an account? ',
-                link: 'Login',
+                prefix: context.l10n.authAlreadyHaveAccount,
+                link: context.l10n.authLogin,
                 onLinkTap: () {
                   if (Navigator.of(context).canPop()) {
                     context.pop();

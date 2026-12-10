@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.da
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class OtpInputRow extends StatelessWidget {
   const OtpInputRow({super.key, this.focusedIndex = 0});
@@ -57,13 +58,13 @@ class PasswordGuidelines extends StatelessWidget {
         children: [
           _GuidelineRow(
             iconPath: AuthAssets.checkCircle,
-            text: 'At least 8 characters',
+            text: context.l10n.pwdRuleLength,
             isMet: true,
           ),
           SizedBox(height: 4.h),
           _GuidelineRow(
             iconPath: AuthAssets.circleOutline,
-            text: 'One uppercase letter & one number',
+            text: context.l10n.pwdRuleUpper,
             isMet: false,
           ),
         ],

@@ -41,7 +41,7 @@ class CoachSubscriptionDetailScreen extends StatelessWidget {
                       ),
                       Expanded(
                         child: Text(
-                          'Subscription details',
+                          context.l10n.wsSubDetails,
                           style: Styles.headlineMd,
                         ),
                       ),
@@ -52,7 +52,7 @@ class CoachSubscriptionDetailScreen extends StatelessWidget {
                   child: isLoadingSubscription
                       ? const _SubscriptionDetailSkeleton()
                       : subscription == null
-                          ? const Center(child: Text('Subscription not found'))
+                          ? Center(child: Text(context.l10n.wsSubNotFound))
                           : _SubscriptionDetailBody(subscription: subscription),
                 ),
                 if (isLoadingSubscription)
@@ -77,10 +77,10 @@ class _SubscriptionDetailBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pending = subscription.status == SubscriptionStatus.pending;
-    final clientName = subscription.clientName ?? 'Client';
+    final clientName = subscription.clientName ?? context.l10n.wsSubClientFallback;
     final typeLabel = subscription.type == SubscriptionType.monthly
-        ? 'Monthly online coaching'
-        : 'Ready-made plan';
+        ? context.l10n.wsSubMonthlyCoaching
+        : context.l10n.wsSubReadyMade;
 
     return ListView(
       padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
@@ -90,25 +90,25 @@ class _SubscriptionDetailBody extends StatelessWidget {
             children: [
               CoachDetailRow(
                 icon: Icons.category_outlined,
-                label: 'TYPE',
+                label: context.l10n.wsSubType,
                 value: typeLabel,
               ),
               SizedBox(height: 16.h),
               CoachDetailRow(
                 icon: Icons.fitness_center_rounded,
-                label: 'OFFERING',
+                label: context.l10n.wsSubOffering,
                 value: subscription.displayTitle,
               ),
               SizedBox(height: 16.h),
               CoachDetailRow(
                 icon: Icons.payments_outlined,
-                label: 'PRICE',
+                label: context.l10n.wsSubPrice,
                 value: subscription.priceLabel,
               ),
               SizedBox(height: 16.h),
               CoachDetailRow(
                 icon: Icons.person_outline_rounded,
-                label: 'CLIENT',
+                label: context.l10n.wsSubClient,
                 value: clientName,
               ),
             ],
@@ -121,7 +121,7 @@ class _SubscriptionDetailBody extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text('Status', style: Styles.titleLg),
+                  Text(context.l10n.wsSubStatus, style: Styles.titleLg),
                   const Spacer(),
                   Text(
                     subscription.status.name,
@@ -136,7 +136,7 @@ class _SubscriptionDetailBody extends StatelessWidget {
               if (subscription.clientGoal != null) ...[
                 SizedBox(height: 8.h),
                 Text(
-                  'Goal: ${subscription.clientGoal}',
+                  context.l10n.wsSubGoal(subscription.clientGoal ?? ''),
                   style: Styles.bodyMd.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -146,23 +146,23 @@ class _SubscriptionDetailBody extends StatelessWidget {
                 SizedBox(height: 8.h),
                 Text(
                   pending
-                      ? 'Accept to start one month of online coaching at the saved price.'
-                      : 'Monthly coaching runs until ${subscription.endsAt ?? 'the end date'}.',
+                      ? context.l10n.wsSubAcceptMonthly
+                      : context.l10n.wsSubMonthlyUntil(subscription.endsAt ?? context.l10n.wsSubTheEndDate),
                   style: Styles.bodyMd,
                 ),
               ] else ...[
                 SizedBox(height: 8.h),
                 Text(
                   pending
-                      ? 'Accept to assign this plan and unlock meals and exercises for the client.'
-                      : 'This plan subscription is ${subscription.status.name}.',
+                      ? context.l10n.wsSubAcceptPlan
+                      : context.l10n.wsSubPlanStatus(subscription.status.name),
                   style: Styles.bodyMd,
                 ),
               ],
               if (subscription.status == SubscriptionStatus.active) ...[
                 SizedBox(height: 16.h),
                 PrimaryButton(
-                  label: 'Message client',
+                  label: context.l10n.wsSubMessageClient,
                   icon: Icons.chat_bubble_outline_rounded,
                   onPressed: () => context.pushNamed(
                     Routes.chatThread,
@@ -188,7 +188,7 @@ class _SubscriptionActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final clientName = subscription.clientName ?? 'Client';
+    final clientName = subscription.clientName ?? context.l10n.wsSubClientFallback;
     return Padding(
       padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h),
       child: Row(
@@ -204,7 +204,7 @@ class _SubscriptionActions extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'Reject',
+                context.l10n.commonReject,
                 style: Styles.labelLg.copyWith(
                   color: AppColors.error,
                 ),
@@ -214,7 +214,7 @@ class _SubscriptionActions extends StatelessWidget {
           SizedBox(width: 12.w),
           Expanded(
             child: PrimaryButton(
-              label: 'Accept',
+              label: context.l10n.commonAccept,
               onPressed: () => _confirmAccept(context, clientName),
             ),
           ),
@@ -228,17 +228,17 @@ class _SubscriptionActions extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         final message = subscription.type == SubscriptionType.monthly
-            ? 'Start one month of online coaching with $clientName at ${subscription.priceLabel}?'
+            ? context.l10n.wsSubAcceptPrompt(clientName, subscription.priceLabel)
             : 'Assign ${subscription.displayTitle} to $clientName? This cancels their previous active plan.';
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Accept subscription?', style: Styles.titleLg),
+          title: Text(context.l10n.wsSubAcceptTitle, style: Styles.titleLg),
           content: Text(message, style: Styles.bodyMd),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                'Cancel',
+                context.l10n.commonCancel,
                 style: Styles.labelLg.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -253,13 +253,13 @@ class _SubscriptionActions extends StatelessWidget {
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Accepted for $clientName'),
+                    content: Text(context.l10n.wsSubAcceptedFor(clientName)),
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
               },
               child: Text(
-                'Accept',
+                context.l10n.commonAccept,
                 style: Styles.labelLg.copyWith(color: AppColors.primary),
               ),
             ),
@@ -275,16 +275,16 @@ class _SubscriptionActions extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Reject subscription?', style: Styles.titleLg),
+          title: Text(context.l10n.wsSubRejectTitle, style: Styles.titleLg),
           content: Text(
-            '$clientName will not receive ${subscription.displayTitle}.',
+            context.l10n.wsSubRejectWillNot(clientName, subscription.displayTitle),
             style: Styles.bodyMd,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                'Cancel',
+                context.l10n.commonCancel,
                 style: Styles.labelLg.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -298,14 +298,14 @@ class _SubscriptionActions extends StatelessWidget {
                     .rejectSubscription(subscription.id);
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Subscription rejected'),
+                  SnackBar(
+                    content: Text(context.l10n.wsSubRejected),
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
               },
               child: Text(
-                'Reject',
+                context.l10n.commonReject,
                 style: Styles.labelLg.copyWith(color: AppColors.error),
               ),
             ),
@@ -329,27 +329,27 @@ class _SubscriptionDetailSkeleton extends StatelessWidget {
           CoachSurfaceCard(
             child: Column(
               children: [
-                const CoachDetailRow(
+                CoachDetailRow(
                   icon: Icons.category_outlined,
-                  label: 'TYPE',
-                  value: 'Monthly online coaching',
+                  label: context.l10n.wsSubType,
+                  value: context.l10n.wsSubMonthlyCoaching,
                 ),
                 SizedBox(height: 16.h),
-                const CoachDetailRow(
+                CoachDetailRow(
                   icon: Icons.fitness_center_rounded,
-                  label: 'OFFERING',
-                  value: 'Online coaching plan',
+                  label: context.l10n.wsSubOffering,
+                  value: context.l10n.wsSubOnlineCoachingPlan,
                 ),
                 SizedBox(height: 16.h),
-                const CoachDetailRow(
+                CoachDetailRow(
                   icon: Icons.payments_outlined,
-                  label: 'PRICE',
+                  label: context.l10n.wsSubPrice,
                   value: '350.00 EGP',
                 ),
                 SizedBox(height: 16.h),
-                const CoachDetailRow(
+                CoachDetailRow(
                   icon: Icons.person_outline_rounded,
-                  label: 'CLIENT',
+                  label: context.l10n.wsSubClient,
                   value: 'Client name',
                 ),
               ],
@@ -362,14 +362,14 @@ class _SubscriptionDetailSkeleton extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text('Status', style: Styles.titleLg),
+                    Text(context.l10n.wsSubStatus, style: Styles.titleLg),
                     const Spacer(),
                     Text('pending', style: Styles.labelSm),
                   ],
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  'Accept to start one month of online coaching at the saved price.',
+                  context.l10n.wsSubAcceptMonthly,
                   style: Styles.bodyMd,
                 ),
               ],
@@ -400,13 +400,13 @@ class _SubscriptionActionsSkeleton extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                 ),
-                child: Text('Reject', style: Styles.labelLg),
+                child: Text(context.l10n.commonReject, style: Styles.labelLg),
               ),
             ),
             SizedBox(width: 12.w),
             Expanded(
               child: PrimaryButton(
-                label: 'Accept',
+                label: context.l10n.commonAccept,
                 onPressed: () {},
               ),
             ),

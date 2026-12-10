@@ -3,6 +3,8 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/notifications/domain/models/app_notification.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 
 class NotificationFilterChips extends StatelessWidget {
   const NotificationFilterChips({
@@ -14,19 +16,19 @@ class NotificationFilterChips extends StatelessWidget {
   final NotificationFilter selected;
   final ValueChanged<NotificationFilter> onSelected;
 
-  static const _options = [
-    (NotificationFilter.all, 'All'),
-    (NotificationFilter.booking, 'Bookings'),
-    (NotificationFilter.message, 'Messages'),
-    (NotificationFilter.payment, 'Payments'),
-  ];
+  List<(NotificationFilter, String)> _options(AppLocalizations l10n) => [
+        (NotificationFilter.all, l10n.nfcAll),
+        (NotificationFilter.booking, l10n.nfcBookings),
+        (NotificationFilter.message, l10n.nfcMessages),
+        (NotificationFilter.payment, l10n.nfcPayments),
+      ];
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
-        children: _options.map((option) {
+        children: _options(context.l10n).map((option) {
           final isSelected = option.$1 == selected;
           return Padding(
             padding: EdgeInsets.only(right: 8.w),

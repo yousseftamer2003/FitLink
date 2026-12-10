@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach
 import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class CoachSubscriptionCard extends StatelessWidget {
   const CoachSubscriptionCard({
@@ -19,8 +20,8 @@ class CoachSubscriptionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final pending = subscription.status == SubscriptionStatus.pending;
     final typeLabel = subscription.type == SubscriptionType.monthly
-        ? 'MONTHLY COACHING'
-        : 'READY PLAN';
+        ? context.l10n.scMonthlyCoaching
+        : context.l10n.scReadyPlan;
     final clientName = subscription.clientName ?? 'Client';
     final goal = subscription.clientGoal ?? '—';
 
@@ -33,7 +34,7 @@ class CoachSubscriptionCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                pending ? 'NEW REQUEST' : subscription.status.name.toUpperCase(),
+                pending ? context.l10n.cwNewRequest : subscription.status.name.toUpperCase(),
                 style: Styles.labelSm.copyWith(
                   color: pending ? AppColors.primary : AppColors.outline,
                   letterSpacing: 0.6,
@@ -60,12 +61,12 @@ class CoachSubscriptionCard extends StatelessWidget {
           SizedBox(height: 8.h),
           Text(subscription.displayTitle, style: Styles.titleLg),
           SizedBox(height: 4.h),
-          Text('$clientName · $goal', style: Styles.bodyMd),
+          Text(context.l10n.hubCertLine(clientName, goal ?? ''), style: Styles.bodyMd),
           if (subscription.type == SubscriptionType.monthly &&
               subscription.endsAt != null) ...[
             SizedBox(height: 8.h),
             Text(
-              'Active until ${subscription.endsAt}',
+              context.l10n.scActiveUntil(subscription.endsAt ?? ''),
               style: Styles.labelSm,
             ),
           ],

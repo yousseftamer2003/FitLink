@@ -1,4 +1,5 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingPageData {
@@ -37,54 +38,63 @@ class OnboardingFeatureData {
   final Color color;
 }
 
-const onboardingPages = [
-  OnboardingPageData(
-    title: 'Your Fitness Journey\nStarts Here',
-    subtitle:
-        'Find certified coaches across the Arab world and train on your terms.',
-    heroGradient: [AppColors.primary, AppColors.primaryContainer],
-    accentColor: AppColors.primary,
-    heroIcons: [
-      Icons.fitness_center_rounded,
-      Icons.groups_rounded,
-      Icons.emoji_events_rounded,
-    ],
-    statChips: ['500+ Coaches', 'Arab World', 'Verified Pros'],
-  ),
-  OnboardingPageData(
-    title: 'Work with Professional\nCoaches',
-    subtitle: 'Elite training tailored to your goals.',
-    heroGradient: [AppColors.onPrimaryContainer, AppColors.primary],
-    accentColor: AppColors.primaryContainer,
-    heroIcon: Icons.sports_gymnastics_rounded,
-    features: [
-      OnboardingFeatureData(
-        icon: Icons.fitness_center_rounded,
-        title: 'Workout Plans',
-        subtitle: 'Routines built for you.',
-        color: AppColors.primary,
-      ),
-      OnboardingFeatureData(
-        icon: Icons.restaurant_rounded,
-        title: 'Nutrition Plans',
-        subtitle: 'Fuel for performance.',
-        color: AppColors.primaryContainer,
-      ),
-      OnboardingFeatureData(
-        icon: Icons.chat_bubble_rounded,
-        title: 'Daily Follow-up',
-        subtitle: 'Chat with your coach.',
-        color: AppColors.tertiaryContainer,
-      ),
-    ],
-  ),
-  OnboardingPageData(
-    title: 'Become a Coach',
-    subtitle:
-        'Grow your fitness business and reach thousands of clients across the Arab world.',
-    heroGradient: [AppColors.primary, AppColors.onPrimaryContainer],
-    accentColor: AppColors.tertiaryContainer,
-    heroIcon: Icons.trending_up_rounded,
-    statChips: ['Grow Revenue', 'Manage Clients', 'Build Brand'],
-  ),
-];
+/// The onboarding slides, translated for the current language.
+List<OnboardingPageData> onboardingPages(AppLocalizations l10n) {
+  return [
+    OnboardingPageData(
+      title: l10n.onboardingPage1Title,
+      subtitle: l10n.onboardingPage1Subtitle,
+      heroGradient: [AppColors.primary, AppColors.primaryContainer],
+      accentColor: AppColors.primary,
+      heroIcons: [
+        Icons.fitness_center_rounded,
+        Icons.groups_rounded,
+        Icons.emoji_events_rounded,
+      ],
+      statChips: [
+        l10n.onboardingStatCoaches,
+        l10n.onboardingStatArabWorld,
+        l10n.onboardingStatVerified,
+      ],
+    ),
+    OnboardingPageData(
+      title: l10n.onboardingPage2Title,
+      subtitle: l10n.onboardingPage2Subtitle,
+      heroGradient: [AppColors.onPrimaryContainer, AppColors.primary],
+      accentColor: AppColors.primaryContainer,
+      heroIcon: Icons.sports_gymnastics_rounded,
+      features: [
+        OnboardingFeatureData(
+          icon: Icons.fitness_center_rounded,
+          title: l10n.onboardingFeatureWorkoutTitle,
+          subtitle: l10n.onboardingFeatureWorkoutSubtitle,
+          color: AppColors.primary,
+        ),
+        OnboardingFeatureData(
+          icon: Icons.restaurant_rounded,
+          title: l10n.onboardingFeatureNutritionTitle,
+          subtitle: l10n.onboardingFeatureNutritionSubtitle,
+          color: AppColors.primaryContainer,
+        ),
+        OnboardingFeatureData(
+          icon: Icons.chat_bubble_rounded,
+          title: l10n.onboardingFeatureFollowUpTitle,
+          subtitle: l10n.onboardingFeatureFollowUpSubtitle,
+          color: AppColors.tertiaryContainer,
+        ),
+      ],
+    ),
+    OnboardingPageData(
+      title: l10n.onboardingPage3Title,
+      subtitle: l10n.onboardingPage3Subtitle,
+      heroGradient: [AppColors.primary, AppColors.onPrimaryContainer],
+      accentColor: AppColors.tertiaryContainer,
+      heroIcon: Icons.trending_up_rounded,
+      statChips: [
+        l10n.onboardingStatGrowRevenue,
+        l10n.onboardingStatManageClients,
+        l10n.onboardingStatBuildBrand,
+      ],
+    ),
+  ];
+}

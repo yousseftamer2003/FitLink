@@ -1,7 +1,9 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
+import 'package:fitlink_user/core/localization/app_locale.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/share_profile_link_button.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
@@ -47,7 +49,7 @@ class CoachProfileHubScreen extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h),
-                      child: Text('Coach profile', style: Styles.brandLabel),
+                      child: Text(context.l10n.hubTitle, style: Styles.brandLabel),
                     ),
                   ),
                   SliverPadding(
@@ -78,7 +80,10 @@ class CoachProfileHubScreen extends StatelessWidget {
                               Text(profile.name, style: Styles.headlineMd),
                               SizedBox(height: 4.h),
                               Text(
-                                '${profile.yearsOfExperience} years · ${profile.specializations.join(' · ')}',
+                                context.l10n.hubYearsSpecializations(
+                    profile.yearsOfExperience,
+                    profile.specializations.join(' · '),
+                  ),
                                 textAlign: TextAlign.center,
                                 style: Styles.bodyMd,
                               ),
@@ -96,17 +101,17 @@ class CoachProfileHubScreen extends StatelessWidget {
                           children: [
                             Expanded(
                               child: _PriceChip(
-                                label: 'Hourly',
+                                label: context.l10n.hubHourly,
                                 value:
-                                    '\$${profile.hourlyPrice.toStringAsFixed(0)}',
+                                    '${profile.hourlyPrice.toStringAsFixed(0)} ${context.l10n.currencyEgp}',
                               ),
                             ),
                             SizedBox(width: 12.w),
                             Expanded(
                               child: _PriceChip(
-                                label: 'Monthly',
+                                label: context.l10n.hubMonthly,
                                 value:
-                                    '\$${profile.monthlyPrice.toStringAsFixed(0)}',
+                                    '${profile.monthlyPrice.toStringAsFixed(0)} ${context.l10n.currencyEgp}',
                               ),
                             ),
                           ],
@@ -117,11 +122,11 @@ class CoachProfileHubScreen extends StatelessWidget {
                           runSpacing: 8.h,
                           children: [
                             _AvailabilityChip(
-                              label: 'Online',
+                              label: context.l10n.hubOnline,
                               enabled: profile.availableOnline,
                             ),
                             _AvailabilityChip(
-                              label: 'In person',
+                              label: context.l10n.hubInPerson,
                               enabled: profile.availableInPerson,
                             ),
                             Chip(
@@ -134,12 +139,14 @@ class CoachProfileHubScreen extends StatelessWidget {
                             ),
                           ],
                         ),
+                        SizedBox(height: 16.h),
+                        ShareProfileLinkButton(publicUrl: profile.publicUrl),
                         SizedBox(height: 24.h),
                         CoachSurfaceCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Certificates', style: Styles.titleLg),
+                              Text(context.l10n.hubCertificates, style: Styles.titleLg),
                               SizedBox(height: 12.h),
                               ...profile.certificates.map(
                                 (cert) => Padding(
@@ -154,7 +161,7 @@ class CoachProfileHubScreen extends StatelessWidget {
                                       SizedBox(width: 8.w),
                                       Expanded(
                                         child: Text(
-                                          '${cert.title} · ${cert.issuer}',
+                                          context.l10n.hubCertLine(cert.title, cert.issuer),
                                           style: Styles.bodyMd.copyWith(
                                             color: AppColors.onSurface,
                                           ),
@@ -171,28 +178,39 @@ class CoachProfileHubScreen extends StatelessWidget {
                         ProfileSettingsCard(
                           children: [
                             ProfileMenuTile(
+                              icon: Icons.translate_rounded,
+                              label: context.l10n.languageToggleLabel,
+                              trailing: Text(
+                                AppLocale.instance.isArabic
+                                    ? 'العربية'
+                                    : 'English',
+                                style: Styles.labelSm,
+                              ),
+                              onTap: () => AppLocale.instance.toggle(),
+                            ),
+                            ProfileMenuTile(
                               iconPath: ProfileAssets.menuPerson,
-                              label: 'Edit public profile',
+                              label: context.l10n.hubEditPublicProfile,
                               showDivider: false,
                               onTap: () =>
                                   context.pushNamed(Routes.coachEditProfile),
                             ),
                             ProfileMenuTile(
                               iconPath: ProfileAssets.menuSubscription,
-                              label: 'Specializations & skills',
+                              label: context.l10n.hubSpecializations,
                               onTap: () =>
                                   context.pushNamed(Routes.coachEditProfile),
                             ),
                             ProfileMenuTile(
                               icon: Icons.chat_bubble_outline_rounded,
-                              label: 'Messages',
+                              label: context.l10n.commonMessages,
                               onTap: () => context.pushNamed(Routes.conversations),
                             ),
                             BlocBuilder<NotificationsCubit, NotificationsState>(
                               builder: (context, notifState) {
                                 return ProfileMenuTile(
                                   iconPath: ProfileAssets.menuNotifications,
-                                  label: 'Notifications',
+                                  label: context.l10n.commonNotifications,
                                   showUnreadDot: notifState.hasUnread,
                                   onTap: () => context.openNotifications(),
                                 );
@@ -200,7 +218,7 @@ class CoachProfileHubScreen extends StatelessWidget {
                             ),
                             ProfileMenuTile(
                               iconPath: ProfileAssets.menuSupport,
-                              label: 'Delete account',
+                              label: context.l10n.profileDeleteAccount,
                               onTap: () => _confirmDeleteAccount(context),
                             ),
                           ],
@@ -227,16 +245,16 @@ class CoachProfileHubScreen extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Log out?', style: Styles.titleLg),
+          title: Text(context.l10n.profileLogoutTitle, style: Styles.titleLg),
           content: Text(
-            'You will need to sign in again to access your coach workspace.',
+            context.l10n.profileLogoutCoachBody,
             style: Styles.bodyMd,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                'Cancel',
+                context.l10n.commonCancel,
                 style: Styles.labelLg.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -248,7 +266,7 @@ class CoachProfileHubScreen extends StatelessWidget {
                 context.read<AuthCubit>().logout();
               },
               child: Text(
-                'Logout',
+                context.l10n.profileLogout,
                 style: Styles.labelLg.copyWith(color: AppColors.error),
               ),
             ),
@@ -264,7 +282,7 @@ class CoachProfileHubScreen extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
-          title: Text('Delete coach account?', style: Styles.titleLg),
+          title: Text(context.l10n.profileDeleteCoachTitle, style: Styles.titleLg),
           content: Text(
             'This permanently deletes your profile, certificates, plans, and tokens. API wiring comes later — this is a confirmation only.',
             style: Styles.bodyMd,
@@ -273,7 +291,7 @@ class CoachProfileHubScreen extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
-                'Cancel',
+                context.l10n.commonCancel,
                 style: Styles.labelLg.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -283,14 +301,14 @@ class CoachProfileHubScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(dialogContext);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Account deletion will be wired to the API later.'),
+                  SnackBar(
+                    content: Text(context.l10n.profileDeleteCoachBody),
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
               },
               child: Text(
-                'Delete',
+                context.l10n.commonDelete,
                 style: Styles.labelLg.copyWith(color: AppColors.error),
               ),
             ),

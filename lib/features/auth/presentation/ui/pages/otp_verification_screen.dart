@@ -53,7 +53,7 @@ class OtpVerificationScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 12.h),
                       Text(
-                        'Verify Your Number',
+                        context.l10n.otpTitle,
                         style: Styles.authScreenTitle,
                         textAlign: TextAlign.center,
                       ),
@@ -61,13 +61,13 @@ class OtpVerificationScreen extends StatelessWidget {
                       Text.rich(
                         TextSpan(
                           style: Styles.authScreenSubtitle,
-                          children: const [
-                            TextSpan(text: 'We sent a code to '),
-                            TextSpan(
+                          children: [
+                            TextSpan(text: context.l10n.otpSentPrefix),
+                            const TextSpan(
                               text: '+971 ••••• 4567',
                               style: TextStyle(fontWeight: FontWeight.w500),
                             ),
-                            TextSpan(text: '.'),
+                            const TextSpan(text: '.'),
                           ],
                         ),
                         textAlign: TextAlign.center,
@@ -76,13 +76,13 @@ class OtpVerificationScreen extends StatelessWidget {
                       const OtpInputRow(focusedIndex: 0),
                       SizedBox(height: 32.h),
                       Text(
-                        "Didn't receive the code?",
+                        context.l10n.otpDidntReceive,
                         style: Styles.authScreenSubtitle,
                         textAlign: TextAlign.center,
                       ),
                       SizedBox(height: 8.h),
                       Text(
-                        'Resend Code in 29s',
+                        context.l10n.otpResend(29),
                         style: Styles.authScreenSubtitle.copyWith(
                           color: AppColors.outlineVariant,
                         ),
@@ -115,7 +115,7 @@ class OtpVerificationScreen extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    'Verify Code',
+                                    context.l10n.otpVerify,
                                     style: Styles.bodyMd.copyWith(
                                       color: AppColors.onPrimary,
                                     ),

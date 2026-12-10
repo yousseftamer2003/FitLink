@@ -60,14 +60,14 @@ class CoachesScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Find your coach',
+                                context.l10n.csFindCoach,
                                 style: Styles.sectionTitle,
                               ),
                               SizedBox(height: 8.h),
                               Text(
                                 coaches.isEmpty
-                                    ? 'No coaches match this filter yet.'
-                                    : '${coaches.length} coaches ready to train you — tap a pitch that fits.',
+                                    ? context.l10n.csNoMatch
+                                    : context.l10n.csCount(coaches.length),
                                 style: Styles.bodyMd,
                               ),
                               SizedBox(height: 16.h),
@@ -140,18 +140,21 @@ class _EmptyFilterState extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Text(
-            'No coaches in this filter',
+            context.l10n.csNoCoaches,
             textAlign: TextAlign.center,
             style: Styles.titleLg,
           ),
           SizedBox(height: 8.h),
           Text(
-            'Try another specialty, or browse everyone and save the coaches whose pitch stands out.',
+            context.l10n.csNoCoachesBody,
             textAlign: TextAlign.center,
             style: Styles.bodyMd,
           ),
           SizedBox(height: 24.h),
-          PrimaryButton(label: 'Show all coaches', onPressed: onReset),
+          PrimaryButton(
+      label: context.l10n.csShowAll,
+      onPressed: onReset,
+    ),
         ],
       ),
     );

@@ -2,6 +2,7 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class FilterChipRow extends StatelessWidget {
   const FilterChipRow({
@@ -158,11 +159,14 @@ class MarketplaceStatsStrip extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _StatItem(value: '${coachesCount ?? 0}', label: 'Coaches'),
+          _StatItem(value: '${coachesCount ?? 0}', label: context.l10n.hsCoaches),
           _Divider(),
-          _StatItem(value: '${plansCount ?? 0}', label: 'Plans'),
+          _StatItem(value: '${plansCount ?? 0}', label: context.l10n.hsPlans),
           _Divider(),
-          _StatItem(value: 'Live', label: 'Marketplace'),
+          _StatItem(
+        value: context.l10n.hsLive,
+        label: context.l10n.hsMarketplace,
+      ),
         ],
       ),
     );

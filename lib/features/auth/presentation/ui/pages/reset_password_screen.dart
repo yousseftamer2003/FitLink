@@ -58,7 +58,7 @@ class ResetPasswordScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      'Reset Password',
+                      context.l10n.rpTitle,
                       style: Styles.authScreenTitle,
                       textAlign: TextAlign.center,
                     ),
@@ -74,7 +74,7 @@ class ResetPasswordScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           AuthTextField(
-                            label: 'New Password',
+                            label: context.l10n.rpNew,
                             hint: '••••••••',
                             suffixIconPath: AuthAssets.eye,
                             obscureText: true,
@@ -82,7 +82,7 @@ class ResetPasswordScreen extends StatelessWidget {
                           ),
                           SizedBox(height: 24.h),
                           AuthTextField(
-                            label: 'Confirm New Password',
+                            label: context.l10n.rpConfirm,
                             hint: '••••••••',
                             suffixIconPath: AuthAssets.eye,
                             obscureText: true,
@@ -92,7 +92,7 @@ class ResetPasswordScreen extends StatelessWidget {
                           const PasswordGuidelines(),
                           SizedBox(height: 24.h),
                           AuthPrimaryButton(
-                            label: 'Reset Password',
+                            label: context.l10n.rpTitle,
                             onPressed: () {
                               context.pushNamedAndRemoveUntil(Routes.login);
                             },

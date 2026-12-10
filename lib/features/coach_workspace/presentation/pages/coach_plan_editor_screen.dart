@@ -65,8 +65,8 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
     final price = double.tryParse(_price.text.trim());
     if (title.isEmpty || price == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Title and price are required.'),
+        SnackBar(
+          content: Text(context.l10n.peTitlePriceRequired),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -116,7 +116,9 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
                   ),
                   Expanded(
                     child: Text(
-                      widget.planId == null ? 'Create plan' : 'Edit plan',
+                      widget.planId == null
+              ? context.l10n.peCreatePlan
+              : context.l10n.pdEditPlan,
                       style: Styles.headlineMd,
                     ),
                   ),
@@ -133,14 +135,14 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
                   ),
                   SizedBox(height: 16.h),
                   AuthTextField(
-                    label: 'Title',
-                    hint: '4-week fat loss',
+                    label: context.l10n.peTitle,
+                    hint: context.l10n.peTitleHint,
                     controller: _title,
                     fillColor: fill,
                   ),
                   SizedBox(height: 12.h),
                   AuthTextField(
-                    label: 'Price',
+                    label: context.l10n.pePrice,
                     hint: '499',
                     controller: _price,
                     keyboardType: TextInputType.number,
@@ -148,22 +150,22 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
                   ),
                   SizedBox(height: 12.h),
                   AuthTextField(
-                    label: 'Description',
-                    hint: 'What this plan includes',
+                    label: context.l10n.peDescription,
+                    hint: context.l10n.peDescriptionHint,
                     controller: _description,
                     fillColor: fill,
                     height: 88,
                   ),
                   SizedBox(height: 12.h),
                   AuthTextField(
-                    label: 'Goal',
-                    hint: 'Lose weight',
+                    label: context.l10n.peGoal,
+                    hint: context.l10n.peGoalHint,
                     controller: _goal,
                     fillColor: fill,
                   ),
                   SizedBox(height: 12.h),
                   AuthTextField(
-                    label: 'Duration (days)',
+                    label: context.l10n.peDuration,
                     hint: '28',
                     controller: _duration,
                     keyboardType: TextInputType.number,
@@ -171,20 +173,20 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
                   ),
                   SizedBox(height: 12.h),
                   AuthTextField(
-                    label: 'Experience level',
-                    hint: 'Beginner',
+                    label: context.l10n.peLevel,
+                    hint: context.l10n.peLevelHint,
                     controller: _level,
                     fillColor: fill,
                   ),
                   SizedBox(height: 12.h),
                   AuthTextField(
-                    label: 'Notes',
-                    hint: 'Internal coaching notes',
+                    label: context.l10n.peNotes,
+                    hint: context.l10n.peNotesHint,
                     controller: _notes,
                     fillColor: fill,
                   ),
                   SizedBox(height: 16.h),
-                  Text('Status', style: Styles.authInputLabel),
+                  Text(context.l10n.peStatus, style: Styles.authInputLabel),
                   SizedBox(height: 8.h),
                   Wrap(
                     spacing: 8.w,
@@ -199,7 +201,7 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
                     }).toList(),
                   ),
                   SizedBox(height: 32.h),
-                  PrimaryButton(label: 'Save plan', onPressed: _save),
+                  PrimaryButton(label: context.l10n.peSave, onPressed: _save),
                 ],
               ),
             ),

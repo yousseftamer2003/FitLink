@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class SubscriptionListTile extends StatelessWidget {
   const SubscriptionListTile({
@@ -19,8 +20,8 @@ class SubscriptionListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final typeLabel = subscription.type == SubscriptionType.monthly
-        ? 'Monthly coaching'
-        : 'Ready plan';
+        ? context.l10n.subMonthlyCoaching
+        : context.l10n.subReadyPlan;
     final subtitleParts = <String>[
       typeLabel,
       subscription.priceLabel,
@@ -28,11 +29,11 @@ class SubscriptionListTile extends StatelessWidget {
     ];
     if (subscription.type == SubscriptionType.monthly &&
         subscription.endsAt != null) {
-      subtitleParts.add('until ${subscription.endsAt}');
+      subtitleParts.add(context.l10n.subUntil(subscription.endsAt ?? ''));
     }
     final secondary = subscription.type == SubscriptionType.monthly
-        ? (subscription.coachName ?? 'Coach')
-        : (subscription.coachName ?? subscription.planTitle ?? 'Coach');
+        ? (subscription.coachName ?? context.l10n.commonCoach)
+        : (subscription.coachName ?? subscription.planTitle ?? context.l10n.commonCoach);
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
