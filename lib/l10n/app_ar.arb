@@ -973,5 +973,8 @@
   "errCancel": "الطلب اتلغى.",
   "errBadRequest": "مش قادرين نكمل الطلب.",
   "errServer": "في مشكلة في السيرفر. جرب تاني.",
-  "profileMember": "عضو"
+  "profileMember": "عضو",
+  "seEmptyTitle": "ابحث عن كابتنك المناسب",
+  "seEmptyBody": "اكتب اسم كابتن أو اختار هدف من فوق، وإحنا هنوصلك للكابتن اللي يناسبك.",
+  "seBrowseCoaches": "تصفح الكباتن"
 }

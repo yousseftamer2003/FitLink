@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 /// Copies the coach public link and opens the system share sheet with it.
 class ShareProfileLinkButton extends StatelessWidget {
@@ -13,17 +14,11 @@ class ShareProfileLinkButton extends StatelessWidget {
 
   Future<void> _share(BuildContext context) async {
     final url = publicUrl.trim();
-    final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
     final box = context.findRenderObject() as RenderBox?;
 
     if (url.isEmpty) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(l10n.shareLinkUnavailable),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      AppSnackbar.error(context, l10n.shareLinkUnavailable);
       return;
     }
 
@@ -38,13 +33,7 @@ class ShareProfileLinkButton extends StatelessWidget {
             : box.localToGlobal(Offset.zero) & box.size,
       ),
     );
-
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(l10n.shareLinkCopied),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    AppSnackbar.success(context, l10n.shareLinkCopied);
   }
 
   @override

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/localization/specialization_names.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 Future<List<SpecializationEntity>?> showSpecializationPicker({
   required BuildContext context,
@@ -116,13 +117,7 @@ class _SpecializationPickerSheetState extends State<_SpecializationPickerSheet> 
           PrimaryButton(
             label: context.l10n.spsShow,
             onPressed: () {
-              if (_selected.isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(context.l10n.spsError),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
+              if (_selected.isEmpty) {AppSnackbar.error(context, context.l10n.spsError);;
                 return;
               }
               final chosen = widget.specializations

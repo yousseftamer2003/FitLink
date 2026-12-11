@@ -1764,4 +1764,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileMember => 'Member';
+
+  @override
+  String get seEmptyTitle => 'Find the coach that fits you';
+
+  @override
+  String get seEmptyBody =>
+      'Type a coach name or pick a goal above, and we\'ll match you with the right coach.';
+
+  @override
+  String get seBrowseCoaches => 'Browse coaches';
 }

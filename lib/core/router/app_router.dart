@@ -33,6 +33,7 @@ import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart'
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/pages/notifications_screen.dart';
 import 'package:fitlink_user/features/home/presentation/pages/main_shell.dart';
+import 'package:fitlink_user/features/home/presentation/widgets/home_bottom_nav_bar.dart';
 import 'package:fitlink_user/features/home/presentation/pages/search_results_screen.dart';
 import 'package:fitlink_user/features/home/presentation/pages/search_screen.dart';
 import 'package:fitlink_user/features/onboarding/presentation/cubit/onboarding_cubit.dart';
@@ -81,7 +82,12 @@ class AppRouter {
       case Routes.resetPassword:
         return MaterialPageRoute(builder: (_) => const ResetPasswordScreen());
       case Routes.home:
-        return MaterialPageRoute(builder: (_) => const MainShell());
+        final tab = settings.arguments;
+        return MaterialPageRoute(
+          builder: (_) => MainShell(
+            initialTab: tab is HomeTab ? tab : HomeTab.home,
+          ),
+        );
       case Routes.coachHome:
         return MaterialPageRoute(builder: (_) => const CoachMainShell());
       case Routes.coachPlans:

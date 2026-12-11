@@ -1746,4 +1746,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileMember => 'عضو';
+
+  @override
+  String get seEmptyTitle => 'ابحث عن كابتنك المناسب';
+
+  @override
+  String get seEmptyBody =>
+      'اكتب اسم كابتن أو اختار هدف من فوق، وإحنا هنوصلك للكابتن اللي يناسبك.';
+
+  @override
+  String get seBrowseCoaches => 'تصفح الكباتن';
 }

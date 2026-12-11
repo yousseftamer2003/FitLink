@@ -12,6 +12,7 @@ import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_top_bar.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -40,10 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
-    );
+    AppSnackbar.error(context, message);
   }
 
   void _onLogin() {
@@ -133,18 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 },
                                 labelTrailing: GestureDetector(
                                   onTap: () {
-                                    ScaffoldMessenger.of(context)
-                                      ..hideCurrentSnackBar()
-                                      ..showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            context
-                                                .l10n
-                                                .authPasswordRecoveryUnavailable,
-                                          ),
-                                          behavior: SnackBarBehavior.floating,
-                                        ),
-                                      );
+                                    AppSnackbar.error(context, context.l10n.authPasswordRecoveryUnavailable);
                                   },
                                   child: Text(
                                     context.l10n.authForgotPassword,

@@ -12,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class ChatThreadScreen extends StatefulWidget {
   const ChatThreadScreen({super.key, required this.args});
@@ -181,12 +182,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
     final length = await File(file.path).length();
     if (!context.mounted) return;
     if (length > 5 * 1024 * 1024) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.chatPhotoTooLarge),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      AppSnackbar.error(context, context.l10n.chatPhotoTooLarge);
       return;
     }
     final caption = _controller.text.trim();

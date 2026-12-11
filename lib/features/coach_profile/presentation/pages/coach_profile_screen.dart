@@ -14,6 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:fitlink_user/core/localization/specialization_names.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class CoachProfileScreen extends StatelessWidget {
   const CoachProfileScreen({super.key, required this.coachId});
@@ -28,12 +29,11 @@ class CoachProfileScreen extends StatelessWidget {
           success: (profile, raw, plans, isSubmitting, actionMessage, actionCode) {
             final message = actionCode?.resolve(context.l10n) ?? actionMessage;
             if (message != null) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(message),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
+              if (actionCode != null) {
+                AppSnackbar.success(context, message);
+              } else {
+                AppSnackbar.error(context, message);
+              }
             }
           },
         );
@@ -486,24 +486,12 @@ class _ProfileTopBar extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(context.l10n.cpFavoritesUnavailable),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
+                  onPressed: () {AppSnackbar.info(context, context.l10n.cpFavoritesUnavailable);;
                   },
                   icon: Icon(Icons.favorite_border_rounded, color: AppColors.primary, size: 22.sp),
                 ),
                 IconButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(context.l10n.cpSharingUnavailable),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
+                  onPressed: () {AppSnackbar.info(context, context.l10n.cpSharingUnavailable);;
                   },
                   icon: Icon(Icons.ios_share_rounded, color: AppColors.primary, size: 22.sp),
                 ),

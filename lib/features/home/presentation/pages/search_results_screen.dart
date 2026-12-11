@@ -9,6 +9,7 @@ import 'package:fitlink_user/features/home/presentation/widgets/specialization_p
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class SearchResultsScreen extends StatefulWidget {
   const SearchResultsScreen({super.key});
@@ -163,12 +164,7 @@ Future<void> _openSpecialtyFilter(BuildContext context) async {
   if (!context.mounted) return;
   final specializations = cubit.state.specializations;
   if (specializations.isEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(context.l10n.srSpecialtiesUnavailable),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    AppSnackbar.error(context, context.l10n.srSpecialtiesUnavailable);
     return;
   }
   final current = cubit.state.activeFilters;

@@ -10,6 +10,7 @@ import 'package:fitlink_user/features/chat/presentation/cubit/conversations_cubi
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class ConversationsScreen extends StatelessWidget {
   const ConversationsScreen({super.key});
@@ -157,12 +158,7 @@ class _ConversationTile extends StatelessWidget {
                           .read<ConversationsCubit>()
                           .togglePin(conversation);
                       if (!context.mounted || error == null) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(error),
-                          behavior: SnackBarBehavior.floating,
-                        ),
-                      );
+                      AppSnackbar.error(context, error);
                     },
                     icon: Icon(
                       conversation.isPinned

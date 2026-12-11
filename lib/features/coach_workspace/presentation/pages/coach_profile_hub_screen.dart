@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/localization/specialization_names.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class CoachProfileHubScreen extends StatelessWidget {
   const CoachProfileHubScreen({super.key});
@@ -29,13 +30,7 @@ class CoachProfileHubScreen extends StatelessWidget {
             context.pushNamedAndRemoveUntil(Routes.login);
           },
           logoutFailure: (message) {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(message),
-                behavior: SnackBarBehavior.floating,
-              ),
-            );
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();AppSnackbar.error(context, message);;
           },
         );
       },
@@ -300,13 +295,7 @@ class CoachProfileHubScreen extends StatelessWidget {
             ),
             TextButton(
               onPressed: () {
-                Navigator.pop(dialogContext);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(context.l10n.profileDeleteCoachBody),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
+                Navigator.pop(dialogContext);AppSnackbar.info(context, context.l10n.profileDeleteCoachBody);;
               },
               child: Text(
                 context.l10n.commonDelete,

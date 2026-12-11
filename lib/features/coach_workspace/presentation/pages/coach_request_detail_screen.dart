@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/localization/labels.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class CoachRequestDetailScreen extends StatelessWidget {
   const CoachRequestDetailScreen({super.key, required this.requestId});
@@ -181,13 +182,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(dialogContext);
                 context.read<CoachWorkspaceCubit>().acceptRequest(request.id);
-                Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(context.l10n.crAssignedTo(request.clientName)),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
+                Navigator.pop(context);AppSnackbar.success(context, context.l10n.crAssignedTo(request.clientName));;
               },
               child: Text(
                 context.l10n.commonAccept,
@@ -225,13 +220,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(dialogContext);
                 context.read<CoachWorkspaceCubit>().rejectRequest(request.id);
-                Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(context.l10n.crRejected),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
+                Navigator.pop(context);AppSnackbar.success(context, context.l10n.crRejected);;
               },
               child: Text(
                 context.l10n.commonReject,

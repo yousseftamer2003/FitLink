@@ -14,6 +14,7 @@ import 'package:fitlink_user/features/profile/presentation/widgets/profile_widge
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -27,13 +28,7 @@ class ProfileScreen extends StatelessWidget {
             context.pushNamedAndRemoveUntil(Routes.login);
           },
           logoutFailure: (message) {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(message),
-                behavior: SnackBarBehavior.floating,
-              ),
-            );
+            AppSnackbar.error(context, message);
           },
         );
       },
@@ -44,9 +39,7 @@ class ProfileScreen extends StatelessWidget {
               context.pushNamedAndRemoveUntil(Routes.onboarding);
             },
             failure: (message) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
-              );
+              AppSnackbar.error(context, message);
             },
           );
         },
