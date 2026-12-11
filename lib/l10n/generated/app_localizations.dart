@@ -3199,6 +3199,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Boxing'**
   String get seGoalBoxing;
+
+  /// No description provided for @errNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your connection and try again.'**
+  String get errNoInternet;
+
+  /// No description provided for @errTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The request took too long. Try again.'**
+  String get errTimeout;
+
+  /// No description provided for @errUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended. Sign in again.'**
+  String get errUnauthorized;
+
+  /// No description provided for @errForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have access to this.'**
+  String get errForbidden;
+
+  /// No description provided for @errNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find what you asked for.'**
+  String get errNotFound;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errGeneric;
+
+  /// No description provided for @errTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Wait a moment and try again.'**
+  String get errTooManyRequests;
+
+  /// No description provided for @errCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get errCancel;
+
+  /// No description provided for @errBadRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be completed.'**
+  String get errBadRequest;
+
+  /// No description provided for @errServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server had a problem. Try again.'**
+  String get errServer;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import 'package:fitlink_user/core/constants/strings.dart';
 import 'package:fitlink_user/features/coach_profile/domain/models/verification_status.dart';
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
@@ -114,4 +115,43 @@ enum AppMessage {
     AppMessage.coachPlanRequested => l10n.cpPlanRequested,
     AppMessage.profileSaved => l10n.profileSaved,
   };
+}
+
+/// The API layer reports its failures as fixed English strings; translate the
+/// ones the app itself produced, and leave server wording untouched.
+extension ApiErrorText on String {
+  String localizedApiError(AppLocalizations l10n) {
+    if (this == ApiErrorConstants.noInternetError) {
+      return l10n.errNoInternet;
+    }
+    if (this == ApiErrorConstants.timeoutError ||
+        this == ApiErrorConstants.cacheError) {
+      return l10n.errTimeout;
+    }
+    if (this == ApiErrorConstants.unauthorized) {
+      return l10n.errUnauthorized;
+    }
+    if (this == ApiErrorConstants.forbidden) {
+      return l10n.errForbidden;
+    }
+    if (this == ApiErrorConstants.notFound) {
+      return l10n.errNotFound;
+    }
+    if (this == ApiErrorConstants.badRequest) {
+      return l10n.errBadRequest;
+    }
+    if (this == ApiErrorConstants.internalServerError) {
+      return l10n.errServer;
+    }
+    if (this == ApiErrorConstants.tooManyRequests) {
+      return l10n.errTooManyRequests;
+    }
+    if (this == ApiErrorConstants.cancelError) {
+      return l10n.errCancel;
+    }
+    if (this == ApiErrorConstants.defaultError) {
+      return l10n.errGeneric;
+    }
+    return this;
+  }
 }

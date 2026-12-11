@@ -1727,4 +1727,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seGoalBoxing => 'Boxing';
+
+  @override
+  String get errNoInternet =>
+      'No internet connection. Check your connection and try again.';
+
+  @override
+  String get errTimeout => 'The request took too long. Try again.';
+
+  @override
+  String get errUnauthorized => 'Your session ended. Sign in again.';
+
+  @override
+  String get errForbidden => 'You do not have access to this.';
+
+  @override
+  String get errNotFound => 'We could not find what you asked for.';
+
+  @override
+  String get errGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get errTooManyRequests =>
+      'Too many requests. Wait a moment and try again.';
+
+  @override
+  String get errCancel => 'The request was cancelled.';
+
+  @override
+  String get errBadRequest => 'The request could not be completed.';
+
+  @override
+  String get errServer => 'The server had a problem. Try again.';
 }

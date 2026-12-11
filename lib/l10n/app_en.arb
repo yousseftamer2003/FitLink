@@ -983,5 +983,15 @@
   "seGoalStayFit": "Stay fit",
   "seGoalEndurance": "Endurance",
   "seGoalCalisthenics": "Calisthenics",
-  "seGoalBoxing": "Boxing"
+  "seGoalBoxing": "Boxing",
+  "errNoInternet": "No internet connection. Check your connection and try again.",
+  "errTimeout": "The request took too long. Try again.",
+  "errUnauthorized": "Your session ended. Sign in again.",
+  "errForbidden": "You do not have access to this.",
+  "errNotFound": "We could not find what you asked for.",
+  "errGeneric": "Something went wrong. Try again.",
+  "errTooManyRequests": "Too many requests. Wait a moment and try again.",
+  "errCancel": "The request was cancelled.",
+  "errBadRequest": "The request could not be completed.",
+  "errServer": "The server had a problem. Try again."
 }

@@ -1710,4 +1710,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seGoalBoxing => 'ملاكمة';
+
+  @override
+  String get errNoInternet =>
+      'مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرب تاني.';
+
+  @override
+  String get errTimeout => 'الطلب خد وقت طويل. جرب تاني.';
+
+  @override
+  String get errUnauthorized => 'انتهت جلستك. سجّل دخول تاني.';
+
+  @override
+  String get errForbidden => 'مش مسموح لك بالوصول لده.';
+
+  @override
+  String get errNotFound => 'مش قادرين نلاقي اللي طلبته.';
+
+  @override
+  String get errGeneric => 'حصلت مشكلة. جرب تاني.';
+
+  @override
+  String get errTooManyRequests => 'طلبات كتير. استنى شوية وجرب تاني.';
+
+  @override
+  String get errCancel => 'الطلب اتلغى.';
+
+  @override
+  String get errBadRequest => 'مش قادرين نكمل الطلب.';
+
+  @override
+  String get errServer => 'في مشكلة في السيرفر. جرب تاني.';
 }

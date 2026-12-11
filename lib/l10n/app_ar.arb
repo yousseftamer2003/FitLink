@@ -957,5 +957,15 @@
   "seGoalStayFit": "الحفاظ على اللياقة",
   "seGoalEndurance": "التحمل",
   "seGoalCalisthenics": "كاليسثينكس",
-  "seGoalBoxing": "ملاكمة"
+  "seGoalBoxing": "ملاكمة",
+  "errNoInternet": "مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرب تاني.",
+  "errTimeout": "الطلب خد وقت طويل. جرب تاني.",
+  "errUnauthorized": "انتهت جلستك. سجّل دخول تاني.",
+  "errForbidden": "مش مسموح لك بالوصول لده.",
+  "errNotFound": "مش قادرين نلاقي اللي طلبته.",
+  "errGeneric": "حصلت مشكلة. جرب تاني.",
+  "errTooManyRequests": "طلبات كتير. استنى شوية وجرب تاني.",
+  "errCancel": "الطلب اتلغى.",
+  "errBadRequest": "مش قادرين نكمل الطلب.",
+  "errServer": "في مشكلة في السيرفر. جرب تاني."
 }

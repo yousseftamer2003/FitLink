@@ -4,6 +4,7 @@ import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 class AsyncLoadingView extends StatelessWidget {
   const AsyncLoadingView({super.key, this.message});
@@ -55,7 +56,7 @@ class AsyncErrorView extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             Text(
-              message,
+              message.localizedApiError(context.l10n),
               style: Styles.bodyMd,
               textAlign: TextAlign.center,
             ),
