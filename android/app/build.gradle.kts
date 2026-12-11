@@ -44,7 +44,7 @@ android {
 
     signingConfigs {
         create("fitlink") {
-            storeFile = file("fitlink-signing.jks")
+            storeFile = rootProject.file("fitlink-signing.jks")
             storePassword = keystoreProperties.getProperty("storePassword")
             keyAlias = keystoreProperties.getProperty("keyAlias")
             keyPassword = keystoreProperties.getProperty("keyPassword")
