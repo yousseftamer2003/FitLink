@@ -57,6 +57,9 @@ class ApiEndPoints {
   static const String broadcastingAuth = '/broadcasting/auth';
 
   static const String deviceTokens = '/device-tokens';
+  static const String notifications = '/notifications';
+  static const String notificationRead = '/notifications/{notification}/read';
+  static const String notificationsReadAll = '/notifications/read-all';
 }
 
 class StorageKeys {

@@ -18,9 +18,9 @@ class NotificationFilterChips extends StatelessWidget {
 
   List<(NotificationFilter, String)> _options(AppLocalizations l10n) => [
         (NotificationFilter.all, l10n.nfcAll),
-        (NotificationFilter.booking, l10n.nfcBookings),
         (NotificationFilter.message, l10n.nfcMessages),
-        (NotificationFilter.payment, l10n.nfcPayments),
+        (NotificationFilter.reminder, l10n.nfcReminders),
+        (NotificationFilter.announcement, l10n.nfcAnnouncements),
       ];
 
   @override

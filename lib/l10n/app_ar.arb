@@ -492,9 +492,7 @@
   "ntToday": "النهاردة",
   "ntEarlier": "أقدم",
   "ntEmptyAll": "لما الكابتن يرد أو يأكد جلسة أو يوصلك دفع، هيظهر هنا.",
-  "ntEmptyBookings": "مفيش تحديثات حجوزات في القائمة دي. مواعيد الجلسات والتأكيدات هتظهر هنا.",
   "ntEmptyMessages": "مفيش تنبيهات رسايل دلوقتي. ردود الكباتن هتظهر في الفلتر ده.",
-  "ntEmptyPayments": "مفيش تحديثات دفع في القائمة دي. المدفوعات والإيصالات هتظهر هنا.",
   "commonBack": "رجوع",
   "ntMarkAllRead": "علّم الكل كمقروء",
   "ntMarkAsRead": "علّمه كمقروء",
@@ -522,6 +520,11 @@
   "ntHoursAgo": "من {count} س",
   "ntYesterday": "امبارح",
   "ntDaysAgo": "من {count} يوم",
+  "nfcReminders": "التذكيرات",
+  "nfcAnnouncements": "إعلانات",
+  "ntReminderTag": "تذكير",
+  "ntEmptyReminders": "مفيش تذكيرات دلوقتي. تذكير التمرين اليومي هيظهر هنا.",
+  "ntEmptyAnnouncements": "مفيش إعلانات من فيت لينك دلوقتي.",
   "@ntMinutesAgo": {
     "placeholders": {
       "count": {
@@ -794,9 +797,7 @@
   "homeSpecialtiesError": "مش قادرين نحمّل التخصصات. اضغط للمحاولة تاني.",
   "homeNoCoaches": "لسه مفيش كباتن معروضين.",
   "nfcAll": "الكل",
-  "nfcBookings": "الحجوزات",
   "nfcMessages": "الرسايل",
-  "nfcPayments": "المدفوعات",
   "spsTitle": "اتفرج حسب التخصص",
   "spsSubtitle": "اختار تخصص أو أكتر عشان تلاقي كباتن مناسبين.",
   "spsShow": "اعرض الكباتن",
@@ -909,7 +910,8 @@
     "placeholders": {
       "price": {
         "type": "Object"
-      }, "days": {
+      },
+      "days": {
         "type": "Object"
       }
     }
@@ -920,7 +922,8 @@
     "placeholders": {
       "plan": {
         "type": "Object"
-      }, "name": {
+      },
+      "name": {
         "type": "Object"
       }
     }
@@ -930,7 +933,8 @@
     "placeholders": {
       "name": {
         "type": "Object"
-      }, "plan": {
+      },
+      "plan": {
         "type": "Object"
       }
     }
@@ -940,7 +944,8 @@
     "placeholders": {
       "title": {
         "type": "Object"
-      }, "name": {
+      },
+      "name": {
         "type": "Object"
       }
     }

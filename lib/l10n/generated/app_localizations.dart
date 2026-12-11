@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1874,23 +1871,11 @@ abstract class AppLocalizations {
   /// **'When a coach replies, confirms a session, or a payment lands, it will show up here.'**
   String get ntEmptyAll;
 
-  /// No description provided for @ntEmptyBookings.
-  ///
-  /// In en, this message translates to:
-  /// **'No booking updates in this list. New session times and confirmations will appear here.'**
-  String get ntEmptyBookings;
-
   /// No description provided for @ntEmptyMessages.
   ///
   /// In en, this message translates to:
   /// **'No message alerts right now. Replies from coaches will land in this filter.'**
   String get ntEmptyMessages;
-
-  /// No description provided for @ntEmptyPayments.
-  ///
-  /// In en, this message translates to:
-  /// **'No payment updates in this list. Charges and receipts will appear here.'**
-  String get ntEmptyPayments;
 
   /// No description provided for @commonBack.
   ///
@@ -2011,6 +1996,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}d ago'**
   String ntDaysAgo(Object count);
+
+  /// Notifications bell screen
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get nfcReminders;
+
+  /// Notifications bell screen
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get nfcAnnouncements;
+
+  /// Notifications bell screen
+  ///
+  /// In en, this message translates to:
+  /// **'REMINDER'**
+  String get ntReminderTag;
+
+  /// Notifications bell screen
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders right now. The daily workout reminder will land here.'**
+  String get ntEmptyReminders;
+
+  /// Notifications bell screen
+  ///
+  /// In en, this message translates to:
+  /// **'No announcements from FitLink right now.'**
+  String get ntEmptyAnnouncements;
 
   /// No description provided for @mtBreakfast.
   ///
@@ -2786,23 +2801,11 @@ abstract class AppLocalizations {
   /// **'All'**
   String get nfcAll;
 
-  /// No description provided for @nfcBookings.
-  ///
-  /// In en, this message translates to:
-  /// **'Bookings'**
-  String get nfcBookings;
-
   /// No description provided for @nfcMessages.
   ///
   /// In en, this message translates to:
   /// **'Messages'**
   String get nfcMessages;
-
-  /// No description provided for @nfcPayments.
-  ///
-  /// In en, this message translates to:
-  /// **'Payments'**
-  String get nfcPayments;
 
   /// No description provided for @spsTitle.
   ///

@@ -18,6 +18,10 @@ import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart'
 import 'package:fitlink_user/features/marketplace/data/repositories/marketplace_repo_impl.dart';
 import 'package:fitlink_user/features/marketplace/data/services/marketplace_services.dart';
 import 'package:fitlink_user/features/marketplace/domain/repositories/marketplace_repository.dart';
+import 'package:fitlink_user/features/notifications/data/repositories/notifications_repo_impl.dart';
+import 'package:fitlink_user/features/notifications/data/services/notifications_services.dart';
+import 'package:fitlink_user/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:fitlink_user/features/plans/data/repositories/coach_plans_repo_impl.dart';
 import 'package:fitlink_user/features/plans/data/repositories/user_plans_repo_impl.dart';
 import 'package:fitlink_user/features/plans/data/services/plans_services.dart';
@@ -124,6 +128,20 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<SubscriptionsRepository>(
     () => SubscriptionsRepoImpl(
       subscriptionsServices: getIt<SubscriptionsServices>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<NotificationsServices>(
+    () => NotificationsServices(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<NotificationsRepository>(
+    () => NotificationsRepoImpl(
+      notificationsServices: getIt<NotificationsServices>(),
+    ),
+  );
+  getIt.registerFactory<NotificationsCubit>(
+    () => NotificationsCubit(
+      notificationsRepository: getIt<NotificationsRepository>(),
     ),
   );
 

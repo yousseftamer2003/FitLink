@@ -518,9 +518,7 @@
   "ntToday": "TODAY",
   "ntEarlier": "EARLIER",
   "ntEmptyAll": "When a coach replies, confirms a session, or a payment lands, it will show up here.",
-  "ntEmptyBookings": "No booking updates in this list. New session times and confirmations will appear here.",
   "ntEmptyMessages": "No message alerts right now. Replies from coaches will land in this filter.",
-  "ntEmptyPayments": "No payment updates in this list. Charges and receipts will appear here.",
   "commonBack": "Back",
   "ntMarkAllRead": "Mark all read",
   "ntMarkAsRead": "Mark as read",
@@ -548,6 +546,26 @@
   "ntHoursAgo": "{count}h ago",
   "ntYesterday": "Yesterday",
   "ntDaysAgo": "{count}d ago",
+  "nfcReminders": "Reminders",
+  "@nfcReminders": {
+    "description": "Notifications bell screen"
+  },
+  "nfcAnnouncements": "Announcements",
+  "@nfcAnnouncements": {
+    "description": "Notifications bell screen"
+  },
+  "ntReminderTag": "REMINDER",
+  "@ntReminderTag": {
+    "description": "Notifications bell screen"
+  },
+  "ntEmptyReminders": "No reminders right now. The daily workout reminder will land here.",
+  "@ntEmptyReminders": {
+    "description": "Notifications bell screen"
+  },
+  "ntEmptyAnnouncements": "No announcements from FitLink right now.",
+  "@ntEmptyAnnouncements": {
+    "description": "Notifications bell screen"
+  },
   "@ntMinutesAgo": {
     "placeholders": {
       "count": {
@@ -820,9 +838,7 @@
   "homeSpecialtiesError": "Could not load specialties. Tap to retry.",
   "homeNoCoaches": "No coaches are listed yet.",
   "nfcAll": "All",
-  "nfcBookings": "Bookings",
   "nfcMessages": "Messages",
-  "nfcPayments": "Payments",
   "spsTitle": "Browse by Specialty",
   "spsSubtitle": "Choose one or more specialties to find matching coaches.",
   "spsShow": "Show coaches",
@@ -935,7 +951,8 @@
     "placeholders": {
       "price": {
         "type": "Object"
-      }, "days": {
+      },
+      "days": {
         "type": "Object"
       }
     }
@@ -946,7 +963,8 @@
     "placeholders": {
       "plan": {
         "type": "Object"
-      }, "name": {
+      },
+      "name": {
         "type": "Object"
       }
     }
@@ -956,7 +974,8 @@
     "placeholders": {
       "name": {
         "type": "Object"
-      }, "plan": {
+      },
+      "plan": {
         "type": "Object"
       }
     }
@@ -966,7 +985,8 @@
     "placeholders": {
       "title": {
         "type": "Object"
-      }, "name": {
+      },
+      "name": {
         "type": "Object"
       }
     }

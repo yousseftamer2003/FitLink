@@ -980,16 +980,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'When a coach replies, confirms a session, or a payment lands, it will show up here.';
 
   @override
-  String get ntEmptyBookings =>
-      'No booking updates in this list. New session times and confirmations will appear here.';
-
-  @override
   String get ntEmptyMessages =>
       'No message alerts right now. Replies from coaches will land in this filter.';
-
-  @override
-  String get ntEmptyPayments =>
-      'No payment updates in this list. Charges and receipts will appear here.';
 
   @override
   String get commonBack => 'Back';
@@ -1057,6 +1049,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String ntDaysAgo(Object count) {
     return '${count}d ago';
   }
+
+  @override
+  String get nfcReminders => 'Reminders';
+
+  @override
+  String get nfcAnnouncements => 'Announcements';
+
+  @override
+  String get ntReminderTag => 'REMINDER';
+
+  @override
+  String get ntEmptyReminders =>
+      'No reminders right now. The daily workout reminder will land here.';
+
+  @override
+  String get ntEmptyAnnouncements => 'No announcements from FitLink right now.';
 
   @override
   String get mtBreakfast => 'Breakfast';
@@ -1498,13 +1506,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nfcAll => 'All';
 
   @override
-  String get nfcBookings => 'Bookings';
-
-  @override
   String get nfcMessages => 'Messages';
-
-  @override
-  String get nfcPayments => 'Payments';
 
   @override
   String get spsTitle => 'Browse by Specialty';

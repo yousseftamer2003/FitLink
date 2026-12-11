@@ -968,16 +968,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'لما الكابتن يرد أو يأكد جلسة أو يوصلك دفع، هيظهر هنا.';
 
   @override
-  String get ntEmptyBookings =>
-      'مفيش تحديثات حجوزات في القائمة دي. مواعيد الجلسات والتأكيدات هتظهر هنا.';
-
-  @override
   String get ntEmptyMessages =>
       'مفيش تنبيهات رسايل دلوقتي. ردود الكباتن هتظهر في الفلتر ده.';
-
-  @override
-  String get ntEmptyPayments =>
-      'مفيش تحديثات دفع في القائمة دي. المدفوعات والإيصالات هتظهر هنا.';
 
   @override
   String get commonBack => 'رجوع';
@@ -1044,6 +1036,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String ntDaysAgo(Object count) {
     return 'من $count يوم';
   }
+
+  @override
+  String get nfcReminders => 'التذكيرات';
+
+  @override
+  String get nfcAnnouncements => 'إعلانات';
+
+  @override
+  String get ntReminderTag => 'تذكير';
+
+  @override
+  String get ntEmptyReminders =>
+      'مفيش تذكيرات دلوقتي. تذكير التمرين اليومي هيظهر هنا.';
+
+  @override
+  String get ntEmptyAnnouncements => 'مفيش إعلانات من فيت لينك دلوقتي.';
 
   @override
   String get mtBreakfast => 'فطار';
@@ -1482,13 +1490,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nfcAll => 'الكل';
 
   @override
-  String get nfcBookings => 'الحجوزات';
-
-  @override
   String get nfcMessages => 'الرسايل';
-
-  @override
-  String get nfcPayments => 'المدفوعات';
 
   @override
   String get spsTitle => 'اتفرج حسب التخصص';

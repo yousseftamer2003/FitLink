@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NotificationsState {
 
- List<AppNotification> get items; NotificationFilter get filter; bool get isRefreshing;
+ List<AppNotification> get items; NotificationFilter get filter; int get unreadCount; bool get isLoading; bool get isRefreshing; bool get isMarkingAllRead; String? get errorMessage;
 /// Create a copy of NotificationsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $NotificationsStateCopyWith<NotificationsState> get copyWith => _$NotificationsS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsState&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsState&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&(identical(other.isMarkingAllRead, isMarkingAllRead) || other.isMarkingAllRead == isMarkingAllRead)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items),filter,isRefreshing);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items),filter,unreadCount,isLoading,isRefreshing,isMarkingAllRead,errorMessage);
 
 @override
 String toString() {
-  return 'NotificationsState(items: $items, filter: $filter, isRefreshing: $isRefreshing)';
+  return 'NotificationsState(items: $items, filter: $filter, unreadCount: $unreadCount, isLoading: $isLoading, isRefreshing: $isRefreshing, isMarkingAllRead: $isMarkingAllRead, errorMessage: $errorMessage)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $NotificationsStateCopyWith<$Res>  {
   factory $NotificationsStateCopyWith(NotificationsState value, $Res Function(NotificationsState) _then) = _$NotificationsStateCopyWithImpl;
 @useResult
 $Res call({
- List<AppNotification> items, NotificationFilter filter, bool isRefreshing
+ List<AppNotification> items, NotificationFilter filter, int unreadCount, bool isLoading, bool isRefreshing, bool isMarkingAllRead, String? errorMessage
 });
 
 
@@ -62,12 +62,16 @@ class _$NotificationsStateCopyWithImpl<$Res>
 
 /// Create a copy of NotificationsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? filter = null,Object? isRefreshing = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? filter = null,Object? unreadCount = null,Object? isLoading = null,Object? isRefreshing = null,Object? isMarkingAllRead = null,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<AppNotification>,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as NotificationFilter,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
-as bool,
+as NotificationFilter,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
+as int,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
+as bool,isMarkingAllRead: null == isMarkingAllRead ? _self.isMarkingAllRead : isMarkingAllRead // ignore: cast_nullable_to_non_nullable
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -152,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<AppNotification> items,  NotificationFilter filter,  bool isRefreshing)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<AppNotification> items,  NotificationFilter filter,  int unreadCount,  bool isLoading,  bool isRefreshing,  bool isMarkingAllRead,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NotificationsState() when $default != null:
-return $default(_that.items,_that.filter,_that.isRefreshing);case _:
+return $default(_that.items,_that.filter,_that.unreadCount,_that.isLoading,_that.isRefreshing,_that.isMarkingAllRead,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -173,10 +177,10 @@ return $default(_that.items,_that.filter,_that.isRefreshing);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<AppNotification> items,  NotificationFilter filter,  bool isRefreshing)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<AppNotification> items,  NotificationFilter filter,  int unreadCount,  bool isLoading,  bool isRefreshing,  bool isMarkingAllRead,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _NotificationsState():
-return $default(_that.items,_that.filter,_that.isRefreshing);case _:
+return $default(_that.items,_that.filter,_that.unreadCount,_that.isLoading,_that.isRefreshing,_that.isMarkingAllRead,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +197,10 @@ return $default(_that.items,_that.filter,_that.isRefreshing);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<AppNotification> items,  NotificationFilter filter,  bool isRefreshing)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<AppNotification> items,  NotificationFilter filter,  int unreadCount,  bool isLoading,  bool isRefreshing,  bool isMarkingAllRead,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _NotificationsState() when $default != null:
-return $default(_that.items,_that.filter,_that.isRefreshing);case _:
+return $default(_that.items,_that.filter,_that.unreadCount,_that.isLoading,_that.isRefreshing,_that.isMarkingAllRead,_that.errorMessage);case _:
   return null;
 
 }
@@ -208,7 +212,7 @@ return $default(_that.items,_that.filter,_that.isRefreshing);case _:
 
 
 class _NotificationsState extends NotificationsState {
-  const _NotificationsState({final  List<AppNotification> items = const [], this.filter = NotificationFilter.all, this.isRefreshing = false}): _items = items,super._();
+  const _NotificationsState({final  List<AppNotification> items = const [], this.filter = NotificationFilter.all, this.unreadCount = 0, this.isLoading = true, this.isRefreshing = false, this.isMarkingAllRead = false, this.errorMessage}): _items = items,super._();
   
 
  final  List<AppNotification> _items;
@@ -219,7 +223,11 @@ class _NotificationsState extends NotificationsState {
 }
 
 @override@JsonKey() final  NotificationFilter filter;
+@override@JsonKey() final  int unreadCount;
+@override@JsonKey() final  bool isLoading;
 @override@JsonKey() final  bool isRefreshing;
+@override@JsonKey() final  bool isMarkingAllRead;
+@override final  String? errorMessage;
 
 /// Create a copy of NotificationsState
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +239,16 @@ _$NotificationsStateCopyWith<_NotificationsState> get copyWith => __$Notificatio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationsState&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationsState&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&(identical(other.isMarkingAllRead, isMarkingAllRead) || other.isMarkingAllRead == isMarkingAllRead)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),filter,isRefreshing);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),filter,unreadCount,isLoading,isRefreshing,isMarkingAllRead,errorMessage);
 
 @override
 String toString() {
-  return 'NotificationsState(items: $items, filter: $filter, isRefreshing: $isRefreshing)';
+  return 'NotificationsState(items: $items, filter: $filter, unreadCount: $unreadCount, isLoading: $isLoading, isRefreshing: $isRefreshing, isMarkingAllRead: $isMarkingAllRead, errorMessage: $errorMessage)';
 }
 
 
@@ -251,7 +259,7 @@ abstract mixin class _$NotificationsStateCopyWith<$Res> implements $Notification
   factory _$NotificationsStateCopyWith(_NotificationsState value, $Res Function(_NotificationsState) _then) = __$NotificationsStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<AppNotification> items, NotificationFilter filter, bool isRefreshing
+ List<AppNotification> items, NotificationFilter filter, int unreadCount, bool isLoading, bool isRefreshing, bool isMarkingAllRead, String? errorMessage
 });
 
 
@@ -268,12 +276,16 @@ class __$NotificationsStateCopyWithImpl<$Res>
 
 /// Create a copy of NotificationsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? filter = null,Object? isRefreshing = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? filter = null,Object? unreadCount = null,Object? isLoading = null,Object? isRefreshing = null,Object? isMarkingAllRead = null,Object? errorMessage = freezed,}) {
   return _then(_NotificationsState(
 items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<AppNotification>,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as NotificationFilter,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
-as bool,
+as NotificationFilter,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
+as int,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
+as bool,isMarkingAllRead: null == isMarkingAllRead ? _self.isMarkingAllRead : isMarkingAllRead // ignore: cast_nullable_to_non_nullable
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

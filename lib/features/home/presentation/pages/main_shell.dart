@@ -33,7 +33,7 @@ class _MainShellState extends State<MainShell> {
         BlocProvider(
           create: (_) => getIt<SearchCubit>()..loadSpecializations(),
         ),
-        BlocProvider(create: (_) => NotificationsCubit()),
+        BlocProvider(create: (_) => getIt<NotificationsCubit>()..load(silent: true)),
         BlocProvider(create: (_) => getIt<CoachesCubit>()..load()),
         BlocProvider(create: (_) => getIt<ProfileCubit>()..load()),
       ],

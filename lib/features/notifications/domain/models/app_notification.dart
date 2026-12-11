@@ -1,7 +1,11 @@
-enum NotificationType { booking, message, payment, system }
+/// What a stored notification is about, as the backend labels it.
+enum NotificationType { message, reminder, announcement }
 
-enum NotificationFilter { all, booking, message, payment }
+/// The chips above the list.
+enum NotificationFilter { all, message, reminder, announcement }
 
+/// One notification the backend stored for this account, shown behind the
+/// bell icon with its Arabic title and body.
 class AppNotification {
   const AppNotification({
     required this.id,
@@ -10,8 +14,8 @@ class AppNotification {
     required this.body,
     required this.createdAt,
     required this.isRead,
-    this.actionLabel,
-    this.coachId,
+    this.conversationId,
+    this.payload = const {},
   });
 
   final String id;
@@ -20,8 +24,11 @@ class AppNotification {
   final String body;
   final DateTime createdAt;
   final bool isRead;
-  final String? actionLabel;
-  final String? coachId;
+
+  /// Set on a chat notification, so tapping it opens that conversation.
+  final String? conversationId;
+
+  final Map<String, dynamic> payload;
 
   AppNotification copyWith({
     String? id,
@@ -30,8 +37,8 @@ class AppNotification {
     String? body,
     DateTime? createdAt,
     bool? isRead,
-    String? actionLabel,
-    String? coachId,
+    String? conversationId,
+    Map<String, dynamic>? payload,
   }) {
     return AppNotification(
       id: id ?? this.id,
@@ -40,8 +47,8 @@ class AppNotification {
       body: body ?? this.body,
       createdAt: createdAt ?? this.createdAt,
       isRead: isRead ?? this.isRead,
-      actionLabel: actionLabel ?? this.actionLabel,
-      coachId: coachId ?? this.coachId,
+      conversationId: conversationId ?? this.conversationId,
+      payload: payload ?? this.payload,
     );
   }
 }

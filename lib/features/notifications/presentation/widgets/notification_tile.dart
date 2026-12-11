@@ -1,14 +1,14 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:fitlink_user/features/home/presentation/constants/home_assets.dart';
 import 'package:fitlink_user/features/notifications/domain/models/app_notification.dart';
 import 'package:fitlink_user/features/profile/presentation/constants/profile_assets.dart';
+import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fitlink_user/core/helpers/extensions.dart';
-import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 
 class NotificationTile extends StatelessWidget {
   const NotificationTile({
@@ -101,32 +101,23 @@ class NotificationTile extends StatelessWidget {
                         ),
                         SizedBox(height: 4.h),
                         Text(notification.body, style: Styles.bodyMd),
-                        SizedBox(height: 8.h),
-                        Row(
-                          children: [
-                            if (unread)
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 8.w,
-                                  vertical: 2.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.tertiaryContainer,
-                                  borderRadius: BorderRadius.circular(4.r),
-                                ),
-                                child: Text(
-                                  context.l10n.ntNew,
-                                  style: Styles.offerBadge,
-                                ),
-                              ),
-                            if (unread) SizedBox(width: 8.w),
-                            if (notification.actionLabel != null)
-                              Text(
-                                notification.actionLabel!,
-                                style: Styles.sectionAction,
-                              ),
-                          ],
-                        ),
+                        if (unread) ...[
+                          SizedBox(height: 8.h),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 8.w,
+                              vertical: 2.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.tertiaryContainer,
+                              borderRadius: BorderRadius.circular(4.r),
+                            ),
+                            child: Text(
+                              context.l10n.ntNew,
+                              style: Styles.offerBadge,
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -158,22 +149,11 @@ class NotificationTile extends StatelessWidget {
       notification.title,
       notification.body,
       formatNotificationTime(notification.createdAt, l10n),
-      if (notification.actionLabel != null) notification.actionLabel!,
     ].join('. ');
   }
 
   _NotificationVisual _visualFor(NotificationType type, AppLocalizations l10n) {
     switch (type) {
-      case NotificationType.booking:
-        return _NotificationVisual(
-          categoryLabel: l10n.ntBookingTag,
-          background: AppColors.primaryContainer.withValues(alpha: 0.2),
-          icon: Icon(
-            Icons.event_available_rounded,
-            size: 20.sp,
-            color: AppColors.primary,
-          ),
-        );
       case NotificationType.message:
         return _NotificationVisual(
           categoryLabel: l10n.ntMessagesTag,
@@ -184,9 +164,9 @@ class NotificationTile extends StatelessWidget {
             color: AppColors.primary,
           ),
         );
-      case NotificationType.payment:
+      case NotificationType.reminder:
         return _NotificationVisual(
-          categoryLabel: l10n.ntPaymentTag,
+          categoryLabel: l10n.ntReminderTag,
           background: AppColors.secondaryContainer.withValues(alpha: 0.5),
           icon: AuthIcon(
             assetPath: ProfileAssets.menuWallet,
@@ -195,7 +175,7 @@ class NotificationTile extends StatelessWidget {
             color: AppColors.secondary,
           ),
         );
-      case NotificationType.system:
+      case NotificationType.announcement:
         return _NotificationVisual(
           categoryLabel: l10n.ntFitlinkTag,
           background: AppColors.surfaceContainerHigh,
@@ -229,8 +209,7 @@ String formatNotificationTime(DateTime createdAt, AppLocalizations l10n) {
   if (diff.inHours < 24 && now.day == createdAt.day) {
     return l10n.ntHoursAgo(diff.inHours);
   }
-  if (diff.inDays == 1 ||
-      (now.day - createdAt.day == 1 && diff.inHours < 48)) {
+  if (diff.inDays == 1 || (now.day - createdAt.day == 1 && diff.inHours < 48)) {
     return l10n.ntYesterday;
   }
   return l10n.ntDaysAgo(diff.inDays);

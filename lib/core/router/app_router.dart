@@ -281,7 +281,7 @@ class AppRouter {
             }
 
             return BlocProvider(
-              create: (_) => NotificationsCubit(),
+              create: (_) => getIt<NotificationsCubit>(),
               child: const NotificationsScreen(),
             );
           },

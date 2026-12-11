@@ -2,8 +2,10 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/async_state_views.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
+import 'package:fitlink_user/features/chat/presentation/chat_thread_args.dart';
 import 'package:fitlink_user/features/notifications/domain/models/app_notification.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_state.dart';
@@ -14,8 +16,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class NotificationsScreen extends StatelessWidget {
+/// The bell screen: every notification the backend stored for this account,
+/// newest first, with the unread state and a read action on tap.
+class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
+
+  @override
+  State<NotificationsScreen> createState() => _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends State<NotificationsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Opening the screen always asks the server again, so a notification that
+    // arrived while the app was closed shows up without a manual pull.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<NotificationsCubit>().load(silent: true);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +50,9 @@ class NotificationsScreen extends StatelessWidget {
               children: [
                 _NotificationsHeader(
                   unreadCount: state.unreadCount,
-                  onMarkAllRead: state.hasUnread ? cubit.markAllAsRead : null,
+                  onMarkAllRead: state.hasUnread && !state.isMarkingAllRead
+                      ? cubit.markAllAsRead
+                      : null,
                 ),
                 Expanded(
                   child: RefreshIndicator(
@@ -46,7 +69,9 @@ class NotificationsScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   state.hasUnread
-                                      ? context.l10n.ntUnreadUpdates(state.unreadCount)
+                                      ? context.l10n.ntUnreadUpdates(
+                                          state.unreadCount,
+                                        )
                                       : context.l10n.ntSubtitle,
                                   style: Styles.bodyMd,
                                 ),
@@ -60,11 +85,26 @@ class NotificationsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        if (state.visibleItems.isEmpty)
+                        if (state.isLoading)
+                          const SliverFillRemaining(
+                            hasScrollBody: false,
+                            child: AsyncLoadingView(),
+                          )
+                        else if (state.errorMessage != null &&
+                            state.items.isEmpty)
+                          SliverFillRemaining(
+                            hasScrollBody: false,
+                            child: AsyncErrorView(
+                              message: state.errorMessage!,
+                              onRetry: () => cubit.load(),
+                            ),
+                          )
+                        else if (state.visibleItems.isEmpty)
                           SliverToBoxAdapter(
                             child: NotificationsEmptyState(
                               message: _emptyCopy(context, state.filter),
-                              actionLabel: state.filter == NotificationFilter.all
+                              actionLabel:
+                                  state.filter == NotificationFilter.all
                                   ? context.l10n.ntFindCoach
                                   : null,
                               onAction: state.filter == NotificationFilter.all
@@ -133,30 +173,19 @@ class NotificationsScreen extends StatelessWidget {
     context.read<NotificationsCubit>().markAsRead(item.id);
 
     if (item.type == NotificationType.message) {
-      context.pushNamed(Routes.conversations);
-      return;
-    }
-
-    if (item.type == NotificationType.system) {
-      context.openEditProfile();
-      return;
-    }
-
-    if (item.coachId != null) {
-      context.openCoachProfile(item.coachId!);
+      context.pushNamed(
+        Routes.chatThread,
+        arguments: ChatThreadArgs(conversationId: item.conversationId),
+      );
     }
   }
 
   String _emptyCopy(BuildContext context, NotificationFilter filter) {
     return switch (filter) {
-      NotificationFilter.all =>
-        context.l10n.ntEmptyAll,
-      NotificationFilter.booking =>
-        context.l10n.ntEmptyBookings,
-      NotificationFilter.message =>
-        context.l10n.ntEmptyMessages,
-      NotificationFilter.payment =>
-        context.l10n.ntEmptyPayments,
+      NotificationFilter.all => context.l10n.ntEmptyAll,
+      NotificationFilter.message => context.l10n.ntEmptyMessages,
+      NotificationFilter.reminder => context.l10n.ntEmptyReminders,
+      NotificationFilter.announcement => context.l10n.ntEmptyAnnouncements,
     };
   }
 }
@@ -187,7 +216,10 @@ class _NotificationsHeader extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text(context.l10n.commonNotifications, style: Styles.brandLabel),
+            child: Text(
+              context.l10n.commonNotifications,
+              style: Styles.brandLabel,
+            ),
           ),
           if (onMarkAllRead != null)
             TextButton(
@@ -198,8 +230,8 @@ class _NotificationsHeader extends StatelessWidget {
               ),
               child: Text(
                 unreadCount > 1
-                  ? context.l10n.ntMarkAllRead
-                  : context.l10n.ntMarkAsRead,
+                    ? context.l10n.ntMarkAllRead
+                    : context.l10n.ntMarkAsRead,
                 style: Styles.sectionAction,
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
@@ -5,7 +6,6 @@ import 'package:fitlink_user/features/home/presentation/constants/home_assets.da
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class NotificationsEmptyState extends StatelessWidget {
   const NotificationsEmptyState({
