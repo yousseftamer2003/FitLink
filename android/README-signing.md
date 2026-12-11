@@ -17,19 +17,19 @@ Registered certificate:
 
 ## Building
 
-The keystore itself is committed, because the repository is private and every build
-has to use the same identity. Its passwords are not: create `android/key.properties`
-next to the keystore:
+Both the keystore and `android/key.properties` are committed. The repository is private
+and every build machine has to sign with the same certificate, so the build works for
+anyone with repo access and nothing depends on a password manager.
 
 ```properties
-storePassword=<from the vault>
-keyPassword=<from the vault>
+storePassword=<in key.properties>
+keyPassword=<in key.properties>
 keyAlias=fitlink
 ```
 
-The passwords are in the password manager under "FitLink Android signing key". Without
-that file the Gradle build stops with a message saying it is missing, rather than
-silently signing with a machine-specific key.
+If this repository is ever made public or shared outside the team, rotate the key
+immediately: generate a new keystore, update `key.properties`, and register the new
+SHA-1 in the Google Cloud project.
 
 ## Publishing to Google Play
 
