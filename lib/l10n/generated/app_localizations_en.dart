@@ -1580,6 +1580,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authOrContinue => 'OR CONTINUE WITH';
 
   @override
+  String get authContinueWithGoogle => 'CONTINUE WITH GOOGLE';
+
+  @override
   String get authPleaseWait => 'Please wait...';
 
   @override

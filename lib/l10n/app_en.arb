@@ -846,6 +846,7 @@
   "offerTitle": "First month with a Pro coach",
   "offerSubtitle": "Limited time — tap to claim",
   "authOrContinue": "OR CONTINUE WITH",
+  "authContinueWithGoogle": "CONTINUE WITH GOOGLE",
   "authPleaseWait": "Please wait...",
   "pwdRuleLength": "At least 8 characters",
   "pwdRuleUpper": "One uppercase letter & one number",

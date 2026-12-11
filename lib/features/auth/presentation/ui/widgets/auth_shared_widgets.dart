@@ -99,16 +99,17 @@ class AuthPrimaryButton extends StatelessWidget {
 }
 
 class SocialLoginButton extends StatelessWidget {
-  const SocialLoginButton({super.key, this.onPressed});
+  const SocialLoginButton({super.key, this.onPressed, this.isLoading = false});
 
   final VoidCallback? onPressed;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onPressed ?? () {},
+        onTap: isLoading ? null : (onPressed ?? () {}),
         borderRadius: BorderRadius.circular(12.r),
         child: Ink(
           height: 56.h,
@@ -117,10 +118,20 @@ class SocialLoginButton extends StatelessWidget {
             border: Border.all(color: AppColors.outlineVariant),
           ),
           child: Center(
-            child: AuthIcon(
-              assetPath: AuthAssets.google,
-              width: 24.w,
-              height: 24.w,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AuthIcon(
+                  assetPath: AuthAssets.google,
+                  width: 24.w,
+                  height: 24.w,
+                ),
+                SizedBox(width: 12.w),
+                Text(
+                  context.l10n.authContinueWithGoogle,
+                  style: Styles.authLink.copyWith(color: AppColors.onSurface),
+                ),
+              ],
             ),
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:fitlink_user/core/constants/app_config.dart';
 import 'package:fitlink_user/core/constants/strings.dart';
 import 'package:fitlink_user/core/helpers/local_storage_helper.dart';
 import 'package:fitlink_user/core/networking/dio_factory.dart';
@@ -6,6 +7,7 @@ import 'package:fitlink_user/core/networking/local_token_storage.dart';
 import 'package:fitlink_user/core/notifications/push_notifications.dart';
 import 'package:fitlink_user/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:fitlink_user/features/auth/data/services/auth_services.dart';
+import 'package:fitlink_user/features/auth/data/services/google_auth_service.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/coach_profile/presentation/cubit/coach_detail_cubit.dart';
@@ -58,10 +60,18 @@ Future<void> setupGetIt() async {
   );
 
   getIt.registerLazySingleton<AuthServices>(() => AuthServices(getIt<Dio>()));
+  getIt.registerLazySingleton<GoogleAuthService>(
+    () => GoogleAuthService(
+      serverClientId: AppConfig.googleServerClientId.isEmpty
+          ? null
+          : AppConfig.googleServerClientId,
+    ),
+  );
   getIt.registerLazySingleton<AuthRepository>(
     () => AuthRepoImpl(
       authServices: getIt<AuthServices>(),
       pushNotifications: getIt<PushNotifications>(),
+      googleAuthService: getIt<GoogleAuthService>(),
     ),
   );
   getIt.registerFactory<AuthCubit>(

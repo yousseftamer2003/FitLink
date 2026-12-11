@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:fitlink_user/core/apis/api_result.dart';
+import 'package:fitlink_user/features/auth/data/services/google_auth_service.dart';
 import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
@@ -44,6 +45,23 @@ class AuthCubit extends Cubit<AuthState> {
     result.when(
       success: (data) => emit(AuthState.loginSuccess(data)),
       failure: (error) => emit(AuthState.loginFailure(error.message)),
+    );
+  }
+
+  /// Signs in with Google. A canceled sheet returns the screen to its normal
+  /// state instead of showing an error.
+  Future<void> signInWithGoogle() async {
+    emit(AuthState.loginLoading());
+
+    final result = await _authRepository.signInWithGoogle();
+
+    result.when(
+      success: (data) => emit(AuthState.loginSuccess(data)),
+      failure: (error) => emit(
+        error.message == GoogleSignInFailure.canceledMessage
+            ? AuthState.initial()
+            : AuthState.loginFailure(error.message),
+      ),
     );
   }
 

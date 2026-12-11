@@ -24,7 +24,13 @@ class UserModel extends UserEntity {
     @JsonKey(name: 'approval_status') super.approvalStatus,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) =>
-      _$UserModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    // A member who signed up with Google has no phone number yet; the screens
+    // that show one expect an empty string rather than a missing value.
+    final normalized = Map<String, dynamic>.from(json);
+    normalized['phone_number'] ??= '';
+
+    return _$UserModelFromJson(normalized);
+  }
   Map<String, dynamic> toJson() => _$UserModelToJson(this);
 }

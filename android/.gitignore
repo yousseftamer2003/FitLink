@@ -12,3 +12,9 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# FitLink deliberately commits its signing key so every build machine signs with
+# the certificate whose SHA-1 is registered for Google Sign-In, and so an update
+# installs over an older build. Its passwords stay out of git, in key.properties.
+# See android/README-signing.md.
+!fitlink-signing.jks

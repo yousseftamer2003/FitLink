@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:fitlink_user/core/apis/base_api_response.dart';
 import 'package:fitlink_user/core/constants/strings.dart';
+import 'package:fitlink_user/features/auth/data/models/google_login_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/login_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/register_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/register_response_model.dart';
@@ -19,6 +20,11 @@ abstract class AuthServices {
 
   @POST(ApiEndPoints.login)
   Future<RegisterResponseModel> login(@Body() LoginRequestBodyModel request);
+
+  @POST(ApiEndPoints.googleLogin)
+  Future<RegisterResponseModel> googleLogin(
+    @Body() GoogleLoginRequestBodyModel request,
+  );
 
   @POST(ApiEndPoints.registerCoach)
   @MultiPart()

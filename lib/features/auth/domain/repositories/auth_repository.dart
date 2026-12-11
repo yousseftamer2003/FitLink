@@ -8,6 +8,10 @@ abstract class AuthRepository {
     required String password,
   });
 
+  /// Signs in with Google and returns the member's account. Throws nothing:
+  /// a canceled Google sheet comes back as a failure the caller can ignore.
+  Future<ApiResult<UserEntity>> signInWithGoogle();
+
   Future<ApiResult<UserEntity>> register({
     required String name,
     required String email,

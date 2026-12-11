@@ -5,6 +5,7 @@ class ApiEndPoints {
 
   static const String register = '/auth/user/register';
   static const String login = '/auth/login';
+  static const String googleLogin = '/auth/google';
   static const String registerCoach = '/auth/coach/register';
   static const String getUser = '/auth/me';
   static const String logout = '/auth/logout';

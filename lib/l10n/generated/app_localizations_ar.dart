@@ -1563,6 +1563,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authOrContinue => 'أو كمّل بـ';
 
   @override
+  String get authContinueWithGoogle => 'المتابعة باستخدام جوجل';
+
+  @override
   String get authPleaseWait => 'استنى شوية...';
 
   @override

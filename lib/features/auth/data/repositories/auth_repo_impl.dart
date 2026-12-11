@@ -4,12 +4,14 @@ import 'package:fitlink_user/core/constants/strings.dart';
 import 'package:fitlink_user/core/helpers/local_storage_helper.dart';
 import 'package:fitlink_user/core/networking/safe_api_call.dart';
 import 'package:fitlink_user/core/notifications/push_notifications.dart';
+import 'package:fitlink_user/features/auth/data/models/google_login_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/login_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/register_coach_form_mapper.dart';
 import 'package:fitlink_user/features/auth/data/models/register_request_body_model.dart';
 import 'package:fitlink_user/features/auth/data/models/specialization_model.dart';
 import 'package:fitlink_user/features/auth/data/models/user_model.dart';
 import 'package:fitlink_user/features/auth/data/services/auth_services.dart';
+import 'package:fitlink_user/features/auth/data/services/google_auth_service.dart';
 import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
@@ -18,10 +20,13 @@ class AuthRepoImpl implements AuthRepository {
   AuthRepoImpl({
     required AuthServices authServices,
     PushNotifications? pushNotifications,
+    GoogleAuthService? googleAuthService,
   }) : _authServices = authServices,
-       _pushNotifications = pushNotifications;
+       _pushNotifications = pushNotifications,
+       _googleAuthService = googleAuthService ?? GoogleAuthService();
   final AuthServices _authServices;
   final PushNotifications? _pushNotifications;
+  final GoogleAuthService _googleAuthService;
 
   @override
   Future<ApiResult<UserEntity>> getUser() async {
@@ -39,6 +44,33 @@ class AuthRepoImpl implements AuthRepository {
   }) async {
     final body = LoginRequestBodyModel(phone: phone, password: password);
     final result = await safeApiCall(() => _authServices.login(body));
+    return await result.when(
+      success: (data) async {
+        await LocalStorageHelper.saveToken(data.token);
+        await LocalStorageHelper.saveRole(data.user.role.name);
+        await _pushNotifications?.syncToken();
+        return ApiResult.success(data.user);
+      },
+      failure: (error) async => ApiResult.failure(error),
+    );
+  }
+
+  @override
+  Future<ApiResult<UserEntity>> signInWithGoogle() async {
+    final String idToken;
+
+    try {
+      idToken = await _googleAuthService.idToken();
+    } on GoogleSignInFailure catch (failure) {
+      return ApiResult.failure(ApiErrorModel(message: failure.message));
+    }
+
+    final result = await safeApiCall(
+      () => _authServices.googleLogin(
+        GoogleLoginRequestBodyModel(idToken: idToken),
+      ),
+    );
+
     return await result.when(
       success: (data) async {
         await LocalStorageHelper.saveToken(data.token);

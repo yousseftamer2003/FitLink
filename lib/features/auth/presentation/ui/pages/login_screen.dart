@@ -58,6 +58,11 @@ class _LoginScreenState extends State<LoginScreen> {
     context.read<AuthCubit>().login(phone: phone, password: password);
   }
 
+  void _onGoogleLogin() {
+    FocusScope.of(context).unfocus();
+    context.read<AuthCubit>().signInWithGoogle();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
@@ -156,7 +161,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               SizedBox(height: 32.h),
                               const AuthDivider(),
                               SizedBox(height: 32.h),
-                              const SocialLoginButton(),
+                              SocialLoginButton(
+                                isLoading: isLoading,
+                                onPressed: isLoading ? null : _onGoogleLogin,
+                              ),
                               SizedBox(height: 16.h),
                               AuthLinkText(
                                 prefix: context.l10n.authNoAccount,
