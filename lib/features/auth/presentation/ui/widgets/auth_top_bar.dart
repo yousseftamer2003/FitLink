@@ -1,6 +1,7 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/rtl_mirror.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
@@ -41,11 +42,13 @@ class AuthTopBar extends StatelessWidget {
                     width: 40.w,
                     height: 40.w,
                     child: Center(
-                      child: AuthIcon(
-                        assetPath: AuthAssets.back,
-                        width: 16.w,
-                        height: 16.w,
-                        color: AppColors.primary,
+                      child: RtlMirror(
+                        child: AuthIcon(
+                          assetPath: AuthAssets.back,
+                          width: 16.w,
+                          height: 16.w,
+                          color: AppColors.primary,
+                        ),
                       ),
                     ),
                   ),

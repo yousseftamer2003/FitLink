@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/async_state_views.dart';
+import 'package:fitlink_user/core/widgets/rtl_mirror.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:fitlink_user/features/chat/presentation/chat_thread_args.dart';
@@ -208,11 +209,13 @@ class _NotificationsHeader extends StatelessWidget {
           IconButton(
             onPressed: () => context.pop(),
             tooltip: context.l10n.commonBack,
-            icon: AuthIcon(
-              assetPath: AuthAssets.back,
-              width: 16.w,
-              height: 16.w,
-              color: AppColors.primary,
+            icon: RtlMirror(
+              child: AuthIcon(
+                assetPath: AuthAssets.back,
+                width: 16.w,
+                height: 16.w,
+                color: AppColors.primary,
+              ),
             ),
           ),
           Expanded(

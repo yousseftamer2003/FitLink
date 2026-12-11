@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/app_image.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
+import 'package:fitlink_user/core/widgets/rtl_mirror.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:fitlink_user/features/profile/domain/models/user_profile_model.dart';
@@ -106,11 +107,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 children: [
                   IconButton(
                     onPressed: () => context.pop(),
-                    icon: AuthIcon(
-                      assetPath: AuthAssets.back,
-                      width: 16.w,
-                      height: 16.w,
-                      color: AppColors.primary,
+                    icon: RtlMirror(
+                      child: AuthIcon(
+                        assetPath: AuthAssets.back,
+                        width: 16.w,
+                        height: 16.w,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                   Expanded(

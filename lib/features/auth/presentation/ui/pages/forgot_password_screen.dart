@@ -7,6 +7,7 @@ import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_backgrou
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_form_widgets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_text_field.dart';
+import 'package:fitlink_user/core/widgets/rtl_mirror.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_top_bar.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:flutter/material.dart';
@@ -24,26 +25,8 @@ class ForgotPasswordScreen extends StatelessWidget {
         child: Column(
           children: [
             AuthTopBar(
+              showBackButton: true,
               showLanguage: false,
-              trailing: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: () => context.pop(),
-                  borderRadius: BorderRadius.circular(999.r),
-                  child: SizedBox(
-                    width: 40.w,
-                    height: 40.w,
-                    child: Center(
-                      child: AuthIcon(
-                        assetPath: AuthAssets.back,
-                        width: 16.w,
-                        height: 16.w,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -101,11 +84,13 @@ class ForgotPasswordScreen extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              AuthIcon(
-                                assetPath: AuthAssets.back,
-                                width: 12.w,
-                                height: 12.w,
-                                color: AppColors.primary,
+                              RtlMirror(
+                                child: AuthIcon(
+                                  assetPath: AuthAssets.back,
+                                  width: 12.w,
+                                  height: 12.w,
+                                  color: AppColors.primary,
+                                ),
                               ),
                               SizedBox(width: 4.w),
                               Text(context.l10n.fpBackToLogin, style: Styles.authLink),

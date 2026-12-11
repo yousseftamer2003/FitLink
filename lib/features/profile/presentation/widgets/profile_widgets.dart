@@ -1,6 +1,7 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/widgets/app_image.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/rtl_mirror.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:fitlink_user/features/profile/domain/models/user_profile_model.dart';
 import 'package:fitlink_user/features/profile/presentation/constants/profile_assets.dart';
@@ -387,10 +388,12 @@ class ProfileMenuTile extends StatelessWidget {
                   SizedBox(
                     width: 8.w,
                     height: 12.h,
-                    child: SvgPicture.asset(
-                      ProfileAssets.chevron,
-                      width: 8.w,
-                      height: 12.h,
+                    child: RtlMirror(
+                      child: SvgPicture.asset(
+                        ProfileAssets.chevron,
+                        width: 8.w,
+                        height: 12.h,
+                      ),
                     ),
                   ),
                 ],
