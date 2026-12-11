@@ -3259,6 +3259,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server had a problem. Try again.'**
   String get errServer;
+
+  /// No description provided for @profileMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get profileMember;
 }
 
 class _AppLocalizationsDelegate

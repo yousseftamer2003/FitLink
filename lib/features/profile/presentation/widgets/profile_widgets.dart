@@ -156,7 +156,7 @@ class ProfileStatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999.r),
       ),
       child: Text(
-        badge.label,
+        badge.label.isEmpty ? context.l10n.profileMember : badge.label,
         style: Styles.labelSm.copyWith(
           color: isPrimary
               ? AppColors.onPrimaryContainer

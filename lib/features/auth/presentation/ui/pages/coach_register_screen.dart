@@ -364,7 +364,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                           SizedBox(height: 16.h),
                           AuthTextField(
                             label: context.l10n.coachRegMonthly,
-                            hint: '250 EGP',
+                            hint: '250 ${context.l10n.currencyEgp}',
                             controller: _priceController,
                             fillColor: fill,
                             keyboardType: TextInputType.number,

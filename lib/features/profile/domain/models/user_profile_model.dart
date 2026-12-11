@@ -78,7 +78,7 @@ class UserProfileModel {
       language: 'English',
       badges: [
         ProfileBadge(
-          label: user.goal ?? 'Member',
+          label: user.goal ?? '',
           kind: ProfileBadgeKind.primary,
         ),
       ],

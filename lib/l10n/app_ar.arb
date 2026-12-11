@@ -967,5 +967,6 @@
   "errTooManyRequests": "طلبات كتير. استنى شوية وجرب تاني.",
   "errCancel": "الطلب اتلغى.",
   "errBadRequest": "مش قادرين نكمل الطلب.",
-  "errServer": "في مشكلة في السيرفر. جرب تاني."
+  "errServer": "في مشكلة في السيرفر. جرب تاني.",
+  "profileMember": "عضو"
 }

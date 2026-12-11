@@ -1741,4 +1741,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errServer => 'في مشكلة في السيرفر. جرب تاني.';
+
+  @override
+  String get profileMember => 'عضو';
 }

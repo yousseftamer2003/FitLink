@@ -993,5 +993,6 @@
   "errTooManyRequests": "Too many requests. Wait a moment and try again.",
   "errCancel": "The request was cancelled.",
   "errBadRequest": "The request could not be completed.",
-  "errServer": "The server had a problem. Try again."
+  "errServer": "The server had a problem. Try again.",
+  "profileMember": "Member"
 }

@@ -1759,4 +1759,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errServer => 'The server had a problem. Try again.';
+
+  @override
+  String get profileMember => 'Member';
 }
