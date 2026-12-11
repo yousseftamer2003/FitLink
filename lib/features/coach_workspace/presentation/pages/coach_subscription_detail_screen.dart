@@ -13,6 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:fitlink_user/core/localization/labels.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class CoachSubscriptionDetailScreen extends StatelessWidget {
   const CoachSubscriptionDetailScreen({super.key, required this.subscriptionId});
@@ -259,13 +260,7 @@ class _SubscriptionActions extends StatelessWidget {
                 context
                     .read<CoachWorkspaceCubit>()
                     .acceptSubscription(subscription.id);
-                Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(context.l10n.wsSubAcceptedFor(clientName)),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
+                Navigator.pop(context);AppSnackbar.success(context, context.l10n.wsSubAcceptedFor(clientName));;
               },
               child: Text(
                 context.l10n.commonAccept,
@@ -308,13 +303,7 @@ class _SubscriptionActions extends StatelessWidget {
                 context
                     .read<CoachWorkspaceCubit>()
                     .rejectSubscription(subscription.id);
-                Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(context.l10n.wsSubRejected),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
+                Navigator.pop(context);AppSnackbar.success(context, context.l10n.wsSubRejected);;
               },
               child: Text(
                 context.l10n.commonReject,

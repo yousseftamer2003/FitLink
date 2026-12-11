@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3265,6 +3262,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member'**
   String get profileMember;
+
+  /// No description provided for @seEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the coach that fits you'**
+  String get seEmptyTitle;
+
+  /// No description provided for @seEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a coach name or pick a goal above, and we\'ll match you with the right coach.'**
+  String get seEmptyBody;
+
+  /// No description provided for @seBrowseCoaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse coaches'**
+  String get seBrowseCoaches;
 }
 
 class _AppLocalizationsDelegate

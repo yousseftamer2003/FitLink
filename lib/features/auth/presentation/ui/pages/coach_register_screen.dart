@@ -14,6 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:fitlink_user/core/localization/specialization_names.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class CoachRegisterScreen extends StatefulWidget {
   const CoachRegisterScreen({super.key});
@@ -100,10 +101,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
-    );
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();AppSnackbar.error(context, message);;
   }
 
   Future<void> _pickBirthDate() async {

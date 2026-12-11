@@ -994,5 +994,8 @@
   "errCancel": "The request was cancelled.",
   "errBadRequest": "The request could not be completed.",
   "errServer": "The server had a problem. Try again.",
-  "profileMember": "Member"
+  "profileMember": "Member",
+  "seEmptyTitle": "Find the coach that fits you",
+  "seEmptyBody": "Type a coach name or pick a goal above, and we'll match you with the right coach.",
+  "seBrowseCoaches": "Browse coaches"
 }

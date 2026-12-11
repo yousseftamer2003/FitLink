@@ -15,14 +15,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+  const MainShell({super.key, this.initialTab = HomeTab.home});
+
+  final HomeTab initialTab;
 
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
 class _MainShellState extends State<MainShell> {
-  HomeTab _currentTab = HomeTab.home;
+  late HomeTab _currentTab = widget.initialTab;
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +43,15 @@ class _MainShellState extends State<MainShell> {
         backgroundColor: AppColors.background,
         body: IndexedStack(
           index: _currentTab.index,
-          children: const [
-            HomeScreen(),
-            SearchScreen(showBackButton: false),
-            CoachesScreen(),
-            ProfileScreen(),
+          children: [
+            const HomeScreen(),
+            SearchScreen(
+              showBackButton: false,
+              onBrowseCoaches: () =>
+                  setState(() => _currentTab = HomeTab.coaches),
+            ),
+            const CoachesScreen(),
+            const ProfileScreen(),
           ],
         ),
         bottomNavigationBar: HomeBottomNavBar(

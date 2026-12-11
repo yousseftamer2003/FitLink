@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/localization/labels.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class CoachPlanEditorScreen extends StatefulWidget {
   const CoachPlanEditorScreen({super.key, this.planId});
@@ -64,13 +65,7 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
   void _save() {
     final title = _title.text.trim();
     final price = double.tryParse(_price.text.trim());
-    if (title.isEmpty || price == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.peTitlePriceRequired),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+    if (title.isEmpty || price == null) {AppSnackbar.error(context, context.l10n.peTitlePriceRequired);;
       return;
     }
 

@@ -24,6 +24,7 @@ import 'package:fitlink_user/features/notifications/presentation/cubit/notificat
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_state.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fitlink_user/core/localization/specialization_names.dart';
+import 'package:fitlink_user/core/widgets/app_snackbar.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -214,13 +215,7 @@ class HomeScreen extends StatelessWidget {
       if (!context.mounted) return;
     }
     final latest = context.read<AuthCubit>().specializations;
-    if (latest.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.homeSpecialtiesUnavailable),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+    if (latest.isEmpty) {AppSnackbar.error(context, context.l10n.homeSpecialtiesUnavailable);;
       return;
     }
     final selected = await showSpecializationPicker(
