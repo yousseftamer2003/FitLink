@@ -48,7 +48,7 @@ class AuthRepoImpl implements AuthRepository {
       success: (data) async {
         await LocalStorageHelper.saveToken(data.token);
         await LocalStorageHelper.saveRole(data.user.role.name);
-        await _pushNotifications?.syncToken();
+        await _pushNotifications?.ensurePermission();
         return ApiResult.success(data.user);
       },
       failure: (error) async => ApiResult.failure(error),
@@ -75,7 +75,7 @@ class AuthRepoImpl implements AuthRepository {
       success: (data) async {
         await LocalStorageHelper.saveToken(data.token);
         await LocalStorageHelper.saveRole(data.user.role.name);
-        await _pushNotifications?.syncToken();
+        await _pushNotifications?.ensurePermission();
         return ApiResult.success(data.user);
       },
       failure: (error) async => ApiResult.failure(error),
@@ -129,7 +129,7 @@ class AuthRepoImpl implements AuthRepository {
       success: (data) async {
         await LocalStorageHelper.saveToken(data.token);
         await LocalStorageHelper.saveRole(data.user.role.name);
-        await _pushNotifications?.syncToken();
+        await _pushNotifications?.ensurePermission();
         return ApiResult.success(data.user);
       },
       failure: (error) async => ApiResult.failure(error),

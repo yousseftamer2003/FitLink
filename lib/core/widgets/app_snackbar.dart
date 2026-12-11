@@ -27,9 +27,21 @@ class AppSnackbar {
     String message,
     AppSnackbarType type,
   ) {
-    final text = message.trim();
     final messenger = ScaffoldMessenger.maybeOf(context);
-    if (messenger == null || text.isEmpty) return;
+    if (messenger == null) return;
+
+    showOn(messenger, message, type);
+  }
+
+  /// The same banner for callers that have no BuildContext, such as a push that
+  /// arrives while the app is open.
+  static void showOn(
+    ScaffoldMessengerState messenger,
+    String message,
+    AppSnackbarType type,
+  ) {
+    final text = message.trim();
+    if (text.isEmpty) return;
 
     messenger
       ..hideCurrentSnackBar()
