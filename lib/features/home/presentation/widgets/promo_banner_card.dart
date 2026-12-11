@@ -2,6 +2,7 @@ import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class PromoBannerCard extends StatelessWidget {
   const PromoBannerCard({super.key});
@@ -54,7 +55,7 @@ class PromoBannerCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  "TODAY'S MOTIVATION",
+                  context.l10n.homeMotivationLabel,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -65,7 +66,7 @@ class PromoBannerCard extends StatelessWidget {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  '"Success isn\'t always about greatness. It\'s about consistency."',
+                  context.l10n.homeMotivationQuote,
                   style: Styles.headlineLgMobile.copyWith(
                     color: Colors.white,
                     fontSize: 26.sp,
@@ -74,7 +75,7 @@ class PromoBannerCard extends StatelessWidget {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  '— Dwayne Johnson',
+                  context.l10n.homeMotivationAttribution,
                   style: Styles.bodyMd.copyWith(
                     color: Colors.white.withValues(alpha: 0.8),
                   ),

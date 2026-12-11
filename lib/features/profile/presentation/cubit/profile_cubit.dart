@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/apis/api_result.dart';
 import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/profile/domain/repositories/profile_repository.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 part 'profile_state.dart';
 part 'profile_cubit.freezed.dart';
@@ -27,7 +28,9 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(const ProfileState.saving());
     final result = await _repository.updateUserProfile(input);
     result.when(
-      success: (user) => emit(ProfileState.success(user, message: 'Profile saved.')),
+      success: (user) => emit(
+        ProfileState.success(user, messageCode: AppMessage.profileSaved),
+      ),
       failure: (error) => emit(ProfileState.failure(error.message)),
     );
   }

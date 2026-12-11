@@ -23,6 +23,7 @@ import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart'
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_state.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fitlink_user/core/localization/specialization_names.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -127,6 +128,10 @@ class HomeScreen extends StatelessWidget {
                                       SpecializationVisuals.toCategory(
                                         specializations[i],
                                         index: i,
+                                        displayName: context
+                                            .specializationLabel(
+                                              specializations[i],
+                                            ),
                                       ),
                                   ],
                                   onCategoryTap: (category) =>

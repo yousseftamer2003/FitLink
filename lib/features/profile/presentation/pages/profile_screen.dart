@@ -62,7 +62,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             orElse: () {
               final user = state.maybeWhen(
-                success: (user, _) => user,
+                success: (user, _, _) => user,
                 saving: () => null,
                 deleting: () => null,
                 orElse: () => null,

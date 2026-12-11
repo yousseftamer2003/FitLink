@@ -35,16 +35,4 @@ class SubscriptionEntity {
   final String? clientGoal;
   final String? planAssignmentId;
 
-  String get displayTitle {
-    if (type == SubscriptionType.monthly) {
-      return 'Monthly online coaching';
-    }
-    return planTitle ?? 'Training plan';
-  }
-
-  String get priceLabel {
-    final value = double.tryParse(price ?? '');
-    if (value == null) return price ?? '—';
-    return '\$${value.toStringAsFixed(0)}';
-  }
 }

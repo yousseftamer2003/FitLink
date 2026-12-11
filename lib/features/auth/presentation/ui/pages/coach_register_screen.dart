@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:fitlink_user/core/localization/specialization_names.dart';
 
 class CoachRegisterScreen extends StatefulWidget {
   const CoachRegisterScreen({super.key});
@@ -406,7 +407,7 @@ class _CoachRegisterScreenState extends State<CoachRegisterScreen> {
                                 final selected = _selectedSpecializationIds
                                     .contains(item.id);
                                 return FilterChip(
-                                  label: Text(item.name),
+                                  label: Text(context.specializationLabel(item)),
                                   selected: selected,
                                   showCheckmark: true,
                                   selectedColor: AppColors.primaryContainer,

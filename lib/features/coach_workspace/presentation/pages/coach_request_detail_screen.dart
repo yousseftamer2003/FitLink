@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 class CoachRequestDetailScreen extends StatelessWidget {
   const CoachRequestDetailScreen({super.key, required this.requestId});
@@ -85,7 +86,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
                                 Text(context.l10n.crTheBrief, style: Styles.titleLg),
                                 const Spacer(),
                                 Text(
-                                  request.status.name,
+                                  request.status.label(context.l10n),
                                   style: Styles.labelSm.copyWith(
                                     color: pending
                                         ? AppColors.primary
@@ -163,7 +164,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
           backgroundColor: AppColors.surfaceContainerLowest,
           title: Text(context.l10n.crAcceptTitle, style: Styles.titleLg),
           content: Text(
-            'This assigns ${request.planTitle} to ${request.clientName} and cancels their previous active assignment.',
+            context.l10n.crAssignBody(request.planTitle, request.clientName),
             style: Styles.bodyMd,
           ),
           actions: [
@@ -207,7 +208,7 @@ class CoachRequestDetailScreen extends StatelessWidget {
           backgroundColor: AppColors.surfaceContainerLowest,
           title: Text(context.l10n.crRejectTitle, style: Styles.titleLg),
           content: Text(
-            '${request.clientName} will not be assigned ${request.planTitle}. This cannot be undone in the UI.',
+            context.l10n.crRejectBody(request.clientName, request.planTitle),
             style: Styles.bodyMd,
           ),
           actions: [

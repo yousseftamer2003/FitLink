@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/specialization_names.dart';
 
 class TopRatedSection extends StatelessWidget {
   const TopRatedSection({
@@ -142,7 +143,7 @@ class _LeaderCard extends StatelessWidget {
                           Text(coach.name, style: Styles.coachName),
                           SizedBox(height: 4.h),
                           Text(
-                            coach.specialty,
+                            context.specializationJoined(coach.specialty),
                             style: Styles.coachSpecialty,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -251,7 +252,7 @@ class _RunnerUpCard extends StatelessWidget {
                         ),
                         SizedBox(height: 2.h),
                         Text(
-                          coach.specialty,
+                          context.specializationJoined(coach.specialty),
                           style: Styles.labelSm,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,

@@ -8,6 +8,7 @@ import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_w
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 class CoachPlanEditorScreen extends StatefulWidget {
   const CoachPlanEditorScreen({super.key, this.planId});
@@ -130,7 +131,7 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
                 padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
                 children: [
                   Text(
-                    'Price is required. Leave as draft until meals and exercises are ready, then set status to active.',
+                    context.l10n.pePriceRequired,
                     style: Styles.bodyMd,
                   ),
                   SizedBox(height: 16.h),
@@ -193,7 +194,7 @@ class _CoachPlanEditorScreenState extends State<CoachPlanEditorScreen> {
                     children: CoachPlanStatus.values.map((status) {
                       final selected = status == _status;
                       return ChoiceChip(
-                        label: Text(status.name),
+                        label: Text(status.label(context.l10n)),
                         selected: selected,
                         selectedColor: AppColors.primaryContainer,
                         onSelected: (_) => setState(() => _status = status),

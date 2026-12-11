@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/l10n/generated/app_localizations.dart';
+import 'package:fitlink_user/core/localization/specialization_names.dart';
 
 class CoachProfileScreen extends StatelessWidget {
   const CoachProfileScreen({super.key, required this.coachId});
@@ -24,11 +25,12 @@ class CoachProfileScreen extends StatelessWidget {
     return BlocConsumer<CoachDetailCubit, CoachDetailState>(
       listener: (context, state) {
         state.whenOrNull(
-          success: (profile, raw, plans, isSubmitting, actionMessage) {
-            if (actionMessage != null) {
+          success: (profile, raw, plans, isSubmitting, actionMessage, actionCode) {
+            final message = actionCode?.resolve(context.l10n) ?? actionMessage;
+            if (message != null) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(actionMessage),
+                  content: Text(message),
                   behavior: SnackBarBehavior.floating,
                 ),
               );
@@ -46,7 +48,7 @@ class CoachProfileScreen extends StatelessWidget {
               onRetry: () => context.read<CoachDetailCubit>().load(coachId),
             ),
           ),
-          success: (profile, raw, plans, isSubmitting, actionMessage) {
+          success: (profile, raw, plans, isSubmitting, actionMessage, actionCode) {
             return Scaffold(
               backgroundColor: AppColors.background,
               body: Stack(
@@ -76,7 +78,7 @@ class CoachProfileScreen extends StatelessWidget {
                             CoachProfileSection(
                               title: context.l10n.cpSpecializations,
                               child: CoachSpecializationChips(
-                                items: profile.specializations,
+                                items: context.specializationLabels(profile.specializations),
                               ),
                             ),
                             SizedBox(height: 28.h),
@@ -96,7 +98,7 @@ class CoachProfileScreen extends StatelessWidget {
                               title: context.l10n.cpPlans,
                               child: plans.isEmpty
                                   ? Text(
-                                      'This coach has no public plans yet. You can still subscribe for monthly online coaching below.',
+                                      context.l10n.cpNoPublicPlans,
                                       style: Styles.bodyMd,
                                     )
                                   : Column(
@@ -106,7 +108,10 @@ class CoachProfileScreen extends StatelessWidget {
                                               contentPadding: EdgeInsets.zero,
                                               title: Text(plan.title),
                                               subtitle: Text(
-                                                '\$${(plan.price ?? 0).toStringAsFixed(0)} · ${plan.durationDays ?? 0} days',
+                                                context.l10n.planPriceDuration(
+                                                  '${(plan.price ?? 0).toStringAsFixed(0)} ${context.l10n.currencyEgp}',
+                                                  plan.durationDays ?? 0,
+                                                ),
                                               ),
                                               trailing: TextButton(
                                                 onPressed: isSubmitting ||
@@ -522,7 +527,7 @@ class _ProfileBottomBar extends StatelessWidget {
     final cubit = context.read<CoachDetailCubit>();
     final state = context.watch<CoachDetailCubit>().state;
     final isSubmitting = state.maybeWhen(
-      success: (_, __, ___, submitting, ____) => submitting,
+      success: (_, __, ___, submitting, ____, _____) => submitting,
       orElse: () => false,
     );
 
@@ -616,7 +621,7 @@ void _showPlanPicker(
               Text(context.l10n.cpReadyMadePlans, style: Styles.titleLg),
               SizedBox(height: 8.h),
               Text(
-                'Purchase a published plan at its listed price. Meals and workouts unlock after the coach accepts.',
+                context.l10n.cpReadyPlansBody,
                 style: Styles.bodyMd,
               ),
               SizedBox(height: 16.h),
@@ -632,7 +637,10 @@ void _showPlanPicker(
                       contentPadding: EdgeInsets.zero,
                       title: Text(plan.title),
                       subtitle: Text(
-                        '\$${(plan.price ?? 0).toStringAsFixed(0)} · ${plan.durationDays ?? 0} days',
+                        context.l10n.planPriceDuration(
+                          '${(plan.price ?? 0).toStringAsFixed(0)} ${context.l10n.currencyEgp}',
+                          plan.durationDays ?? 0,
+                        ),
                       ),
                       trailing: TextButton(
                         onPressed: disabled

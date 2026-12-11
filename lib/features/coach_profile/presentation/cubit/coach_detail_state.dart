@@ -10,6 +10,7 @@ class CoachDetailState with _$CoachDetailState {
     required List<TrainingPlanModel> plans,
     @Default(false) bool isSubmitting,
     String? actionMessage,
+    AppMessage? actionCode,
   }) = _CoachDetailSuccess;
   const factory CoachDetailState.failure(String message) = _CoachDetailFailure;
 }

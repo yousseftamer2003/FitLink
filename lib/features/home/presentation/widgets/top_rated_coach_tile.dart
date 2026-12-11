@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/specialization_names.dart';
 
 class TopRatedCoachTile extends StatelessWidget {
   const TopRatedCoachTile({
@@ -61,7 +62,7 @@ class TopRatedCoachTile extends StatelessWidget {
                       ],
                     ),
                     SizedBox(height: 4.h),
-                    Text(coach.specialty, style: Styles.coachSpecialty),
+                    Text(context.specializationJoined(coach.specialty), style: Styles.coachSpecialty),
                     SizedBox(height: 6.h),
                     Row(
                       children: [

@@ -28,8 +28,8 @@ class ConversationsScreen extends StatelessWidget {
           return state.when(
             initial: () => const AsyncLoadingView(),
             loading: () => const AsyncLoadingView(),
-            failure: (message) => AsyncErrorView(
-              message: message,
+            failure: (message, code) => AsyncErrorView(
+              message: code?.resolve(context.l10n) ?? message,
               onRetry: () => context.read<ConversationsCubit>().load(),
             ),
             success: (currentUserId, conversations) {

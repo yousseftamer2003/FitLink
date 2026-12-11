@@ -59,8 +59,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
             return state.when(
               initial: () => const AsyncLoadingView(),
               loading: () => const AsyncLoadingView(),
-              failure: (message) => AsyncErrorView(
-                message: message,
+              failure: (message, code) => AsyncErrorView(
+                message: code?.resolve(context.l10n) ?? message,
                 onRetry: () => context.read<ChatThreadCubit>().open(widget.args),
               ),
               ready:
@@ -77,6 +77,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                     currentPage,
                     lastPage,
                     loadingOlder,
+                    sendErrorCode,
                   ) {
                     return Column(
                       children: [
@@ -119,12 +120,16 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                                   },
                                 ),
                         ),
-                        if (sendError != null)
+                        if (sendError != null || sendErrorCode != null)
                           Padding(
                             padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 4.h),
                             child: Text(
-                              sendError,
-                              style: Styles.labelSm.copyWith(color: AppColors.error),
+                              sendErrorCode?.resolve(context.l10n) ??
+                                  sendError ??
+                                  '',
+                              style: Styles.labelSm.copyWith(
+                                color: AppColors.error,
+                              ),
                             ),
                           ),
                         _Composer(
@@ -148,7 +153,9 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                                 currentPage,
                                 lastPage,
                                 loadingOlder,
-                              ) => sendError != null,
+                                sendErrorCode,
+                              ) =>
+                                  sendError != null || sendErrorCode != null,
                               orElse: () => false,
                             );
                             if (!failed) _controller.clear();
@@ -202,7 +209,9 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
         currentPage,
         lastPage,
         loadingOlder,
-      ) => sendError != null,
+        sendErrorCode,
+      ) =>
+          sendError != null || sendErrorCode != null,
       orElse: () => true,
     );
     if (!failed) _controller.clear();

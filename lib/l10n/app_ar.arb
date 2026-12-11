@@ -870,5 +870,92 @@
         "type": "Object"
       }
     }
-  }
+  },
+  "commonRetry": "إعادة المحاولة",
+  "commonLoadingBrand": "جاري تحميل FitLink…",
+  "commonDays": "{count} يوم",
+  "@commonDays": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonTrainingPlan": "خطة تدريب",
+  "commonClient": "عميل",
+  "commonCertificate": "شهادة",
+  "commonTransformation": "تحول",
+  "commonAvailable": "متاح",
+  "commonChat": "محادثة",
+  "commonStatusCompleted": "مكتمل",
+  "commonStatusCancelled": "ملغي",
+  "commonStatusPending": "قيد المراجعة",
+  "homeMotivationLabel": "تحفيز النهاردة",
+  "homeMotivationQuote": "«النجاح مش دايمًا عن العظمة، هو عن الاستمرارية.»",
+  "homeMotivationAttribution": "— دوين جونسون",
+  "ntAllCaughtUp": "كل حاجة تمام، مفيش جديد",
+  "cpNoPublicPlans": "الكابتن ده لسه منشر خطط. تقدر تشترك في التدريب الأونلاين الشهري من تحت.",
+  "cpReadyPlansBody": "اشتري خطة منشورة بسعرها. الوجبات والتمارين بتفتح بعد ما الكابتن يقبل.",
+  "cpMonthlyOrHourly": "أو {price}/الساعة",
+  "@cpMonthlyOrHourly": {
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "planPriceDuration": "{price} · {days} يوم",
+  "@planPriceDuration": {
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      }, "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "pePriceRequired": "السعر مطلوب. سيبها مسودة لحد ما الوجبات والتمارين تخلص، وبعدين خلي حالتها شغّالة.",
+  "crAssignBody": "ده هيسند {plan} لـ {name} ويلغي إسناده الشغال القديم.",
+  "@crAssignBody": {
+    "placeholders": {
+      "plan": {
+        "type": "Object"
+      }, "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "crRejectBody": "{name} مش هيتسندله {plan}. مفيش رجوع في التطبيق.",
+  "@crRejectBody": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }, "plan": {
+        "type": "Object"
+      }
+    }
+  },
+  "wsSubAssignPrompt": "تسند {title} لـ {name}؟ ده هيلغي خطته الشغالة القديمة.",
+  "@wsSubAssignPrompt": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }, "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "profileSaved": "تم حفظ البروفايل.",
+  "cpRatingSaved": "تم حفظ التقييم.",
+  "cpMonthlyRequested": "تم إرسال طلب التدريب الشهري. الكابتن هيقبل أو يرفض.",
+  "cpPlanRequested": "تم إرسال طلب الاشتراك في الخطة. تابعها في خططي.",
+  "cpBioEmpty": "الكابتن ده لسه مضافش نبذة.",
+  "cpCertifiedCoach": "كابتن معتمد",
+  "bfOnlineAndInPerson": "أونلاين وحضوري",
+  "seGoalBuildMuscle": "بناء عضلات",
+  "seGoalLoseWeight": "خسارة وزن",
+  "seGoalStayFit": "الحفاظ على اللياقة",
+  "seGoalEndurance": "التحمل",
+  "seGoalCalisthenics": "كاليسثينكس",
+  "seGoalBoxing": "ملاكمة"
 }

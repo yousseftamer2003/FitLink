@@ -12,6 +12,7 @@ import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.d
 import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class FitlinkApp extends StatelessWidget {
   const FitlinkApp({super.key});
@@ -96,6 +97,6 @@ class _SessionBootstrapState extends State<SessionBootstrap> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: AsyncLoadingView(message: 'Loading FitLink…'));
+    return Scaffold(body: AsyncLoadingView(message: context.l10n.commonLoadingBrand));
   }
 }

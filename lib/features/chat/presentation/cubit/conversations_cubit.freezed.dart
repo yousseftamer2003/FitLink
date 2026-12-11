@@ -128,12 +128,12 @@ return success(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String message)?  failure,TResult Function( String currentUserId,  List<ConversationEntity> conversations)?  success,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String message,  AppMessage? code)?  failure,TResult Function( String currentUserId,  List<ConversationEntity> conversations)?  success,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Failure() when failure != null:
-return failure(_that.message);case _Success() when success != null:
+return failure(_that.message,_that.code);case _Success() when success != null:
 return success(_that.currentUserId,_that.conversations);case _:
   return orElse();
 
@@ -152,12 +152,12 @@ return success(_that.currentUserId,_that.conversations);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String message)  failure,required TResult Function( String currentUserId,  List<ConversationEntity> conversations)  success,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String message,  AppMessage? code)  failure,required TResult Function( String currentUserId,  List<ConversationEntity> conversations)  success,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Failure():
-return failure(_that.message);case _Success():
+return failure(_that.message,_that.code);case _Success():
 return success(_that.currentUserId,_that.conversations);case _:
   throw StateError('Unexpected subclass');
 
@@ -175,12 +175,12 @@ return success(_that.currentUserId,_that.conversations);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String message)?  failure,TResult? Function( String currentUserId,  List<ConversationEntity> conversations)?  success,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String message,  AppMessage? code)?  failure,TResult? Function( String currentUserId,  List<ConversationEntity> conversations)?  success,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Failure() when failure != null:
-return failure(_that.message);case _Success() when success != null:
+return failure(_that.message,_that.code);case _Success() when success != null:
 return success(_that.currentUserId,_that.conversations);case _:
   return null;
 
@@ -257,10 +257,11 @@ String toString() {
 
 
 class _Failure implements ConversationsState {
-  const _Failure(this.message);
+  const _Failure(this.message, {this.code});
   
 
  final  String message;
+ final  AppMessage? code;
 
 /// Create a copy of ConversationsState
 /// with the given fields replaced by the non-null parameter values.
@@ -272,16 +273,16 @@ _$FailureCopyWith<_Failure> get copyWith => __$FailureCopyWithImpl<_Failure>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.message, message) || other.message == message)&&(identical(other.code, code) || other.code == code));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message);
+int get hashCode => Object.hash(runtimeType,message,code);
 
 @override
 String toString() {
-  return 'ConversationsState.failure(message: $message)';
+  return 'ConversationsState.failure(message: $message, code: $code)';
 }
 
 
@@ -292,7 +293,7 @@ abstract mixin class _$FailureCopyWith<$Res> implements $ConversationsStateCopyW
   factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) = __$FailureCopyWithImpl;
 @useResult
 $Res call({
- String message
+ String message, AppMessage? code
 });
 
 
@@ -309,10 +310,11 @@ class __$FailureCopyWithImpl<$Res>
 
 /// Create a copy of ConversationsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? message = null,Object? code = freezed,}) {
   return _then(_Failure(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as AppMessage?,
   ));
 }
 

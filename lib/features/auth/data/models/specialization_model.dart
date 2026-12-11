@@ -5,7 +5,12 @@ part 'specialization_model.g.dart';
 
 @JsonSerializable()
 class SpecializationModel extends SpecializationEntity {
-  SpecializationModel({required super.id, required super.name});
+  SpecializationModel({
+    required super.id,
+    required super.name,
+    @JsonKey(name: 'name_ar') super.nameAr,
+    super.slug,
+  });
 
   factory SpecializationModel.fromJson(Map<String, dynamic> json) =>
       _$SpecializationModelFromJson(json);

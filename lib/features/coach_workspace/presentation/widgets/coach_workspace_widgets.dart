@@ -5,6 +5,7 @@ import 'package:fitlink_user/features/coach_workspace/domain/models/coach_worksp
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 class CoachSurfaceCard extends StatelessWidget {
   const CoachSurfaceCard({
@@ -317,7 +318,7 @@ class CoachRequestCard extends StatelessWidget {
               Text(
                 pending
             ? context.l10n.cwNewRequest
-            : request.status.name.toUpperCase(),
+            : request.status.label(context.l10n),
                 style: Styles.labelSm.copyWith(
                   color: pending ? AppColors.primary : AppColors.outline,
                   letterSpacing: 0.6,
@@ -388,16 +389,25 @@ class CoachClientCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(client.name, style: Styles.titleLg),
-                    Text(client.planTitle, style: Styles.bodyMd),
+                    Text(
+                      client.name.isEmpty
+                          ? context.l10n.commonClient
+                          : client.name,
+                      style: Styles.titleLg,
+                    ),
+                    Text(
+                      client.planTitle.isEmpty
+                          ? context.l10n.wsSubMonthlyCoaching
+                          : client.planTitle,
+                      style: Styles.bodyMd,
+                    ),
                   ],
                 ),
               ),
               Text(
                 client.status == CoachAssignmentStatus.active
                     ? context.l10n.plansActive
-                    : client.status.name[0].toUpperCase() +
-                        client.status.name.substring(1),
+                    : client.status.label(context.l10n),
                 style: Styles.labelSm.copyWith(
                   color: client.status == CoachAssignmentStatus.active
                       ? AppColors.primary

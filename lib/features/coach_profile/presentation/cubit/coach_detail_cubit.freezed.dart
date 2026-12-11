@@ -128,12 +128,12 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( CoachProfileModel profile,  PublicCoachModel raw,  List<TrainingPlanModel> plans,  bool isSubmitting,  String? actionMessage)?  success,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( CoachProfileModel profile,  PublicCoachModel raw,  List<TrainingPlanModel> plans,  bool isSubmitting,  String? actionMessage,  AppMessage? actionCode)?  success,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CoachDetailInitial() when initial != null:
 return initial();case _CoachDetailLoading() when loading != null:
 return loading();case _CoachDetailSuccess() when success != null:
-return success(_that.profile,_that.raw,_that.plans,_that.isSubmitting,_that.actionMessage);case _CoachDetailFailure() when failure != null:
+return success(_that.profile,_that.raw,_that.plans,_that.isSubmitting,_that.actionMessage,_that.actionCode);case _CoachDetailFailure() when failure != null:
 return failure(_that.message);case _:
   return orElse();
 
@@ -152,12 +152,12 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( CoachProfileModel profile,  PublicCoachModel raw,  List<TrainingPlanModel> plans,  bool isSubmitting,  String? actionMessage)  success,required TResult Function( String message)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( CoachProfileModel profile,  PublicCoachModel raw,  List<TrainingPlanModel> plans,  bool isSubmitting,  String? actionMessage,  AppMessage? actionCode)  success,required TResult Function( String message)  failure,}) {final _that = this;
 switch (_that) {
 case _CoachDetailInitial():
 return initial();case _CoachDetailLoading():
 return loading();case _CoachDetailSuccess():
-return success(_that.profile,_that.raw,_that.plans,_that.isSubmitting,_that.actionMessage);case _CoachDetailFailure():
+return success(_that.profile,_that.raw,_that.plans,_that.isSubmitting,_that.actionMessage,_that.actionCode);case _CoachDetailFailure():
 return failure(_that.message);case _:
   throw StateError('Unexpected subclass');
 
@@ -175,12 +175,12 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( CoachProfileModel profile,  PublicCoachModel raw,  List<TrainingPlanModel> plans,  bool isSubmitting,  String? actionMessage)?  success,TResult? Function( String message)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( CoachProfileModel profile,  PublicCoachModel raw,  List<TrainingPlanModel> plans,  bool isSubmitting,  String? actionMessage,  AppMessage? actionCode)?  success,TResult? Function( String message)?  failure,}) {final _that = this;
 switch (_that) {
 case _CoachDetailInitial() when initial != null:
 return initial();case _CoachDetailLoading() when loading != null:
 return loading();case _CoachDetailSuccess() when success != null:
-return success(_that.profile,_that.raw,_that.plans,_that.isSubmitting,_that.actionMessage);case _CoachDetailFailure() when failure != null:
+return success(_that.profile,_that.raw,_that.plans,_that.isSubmitting,_that.actionMessage,_that.actionCode);case _CoachDetailFailure() when failure != null:
 return failure(_that.message);case _:
   return null;
 
@@ -257,7 +257,7 @@ String toString() {
 
 
 class _CoachDetailSuccess implements CoachDetailState {
-  const _CoachDetailSuccess({required this.profile, required this.raw, required final  List<TrainingPlanModel> plans, this.isSubmitting = false, this.actionMessage}): _plans = plans;
+  const _CoachDetailSuccess({required this.profile, required this.raw, required final  List<TrainingPlanModel> plans, this.isSubmitting = false, this.actionMessage, this.actionCode}): _plans = plans;
   
 
  final  CoachProfileModel profile;
@@ -271,6 +271,7 @@ class _CoachDetailSuccess implements CoachDetailState {
 
 @JsonKey() final  bool isSubmitting;
  final  String? actionMessage;
+ final  AppMessage? actionCode;
 
 /// Create a copy of CoachDetailState
 /// with the given fields replaced by the non-null parameter values.
@@ -282,16 +283,16 @@ _$CoachDetailSuccessCopyWith<_CoachDetailSuccess> get copyWith => __$CoachDetail
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachDetailSuccess&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.raw, raw) || other.raw == raw)&&const DeepCollectionEquality().equals(other._plans, _plans)&&(identical(other.isSubmitting, isSubmitting) || other.isSubmitting == isSubmitting)&&(identical(other.actionMessage, actionMessage) || other.actionMessage == actionMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachDetailSuccess&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.raw, raw) || other.raw == raw)&&const DeepCollectionEquality().equals(other._plans, _plans)&&(identical(other.isSubmitting, isSubmitting) || other.isSubmitting == isSubmitting)&&(identical(other.actionMessage, actionMessage) || other.actionMessage == actionMessage)&&(identical(other.actionCode, actionCode) || other.actionCode == actionCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,profile,raw,const DeepCollectionEquality().hash(_plans),isSubmitting,actionMessage);
+int get hashCode => Object.hash(runtimeType,profile,raw,const DeepCollectionEquality().hash(_plans),isSubmitting,actionMessage,actionCode);
 
 @override
 String toString() {
-  return 'CoachDetailState.success(profile: $profile, raw: $raw, plans: $plans, isSubmitting: $isSubmitting, actionMessage: $actionMessage)';
+  return 'CoachDetailState.success(profile: $profile, raw: $raw, plans: $plans, isSubmitting: $isSubmitting, actionMessage: $actionMessage, actionCode: $actionCode)';
 }
 
 
@@ -302,7 +303,7 @@ abstract mixin class _$CoachDetailSuccessCopyWith<$Res> implements $CoachDetailS
   factory _$CoachDetailSuccessCopyWith(_CoachDetailSuccess value, $Res Function(_CoachDetailSuccess) _then) = __$CoachDetailSuccessCopyWithImpl;
 @useResult
 $Res call({
- CoachProfileModel profile, PublicCoachModel raw, List<TrainingPlanModel> plans, bool isSubmitting, String? actionMessage
+ CoachProfileModel profile, PublicCoachModel raw, List<TrainingPlanModel> plans, bool isSubmitting, String? actionMessage, AppMessage? actionCode
 });
 
 
@@ -319,14 +320,15 @@ class __$CoachDetailSuccessCopyWithImpl<$Res>
 
 /// Create a copy of CoachDetailState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? profile = null,Object? raw = null,Object? plans = null,Object? isSubmitting = null,Object? actionMessage = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? profile = null,Object? raw = null,Object? plans = null,Object? isSubmitting = null,Object? actionMessage = freezed,Object? actionCode = freezed,}) {
   return _then(_CoachDetailSuccess(
 profile: null == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
 as CoachProfileModel,raw: null == raw ? _self.raw : raw // ignore: cast_nullable_to_non_nullable
 as PublicCoachModel,plans: null == plans ? _self._plans : plans // ignore: cast_nullable_to_non_nullable
 as List<TrainingPlanModel>,isSubmitting: null == isSubmitting ? _self.isSubmitting : isSubmitting // ignore: cast_nullable_to_non_nullable
 as bool,actionMessage: freezed == actionMessage ? _self.actionMessage : actionMessage // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,actionCode: freezed == actionCode ? _self.actionCode : actionCode // ignore: cast_nullable_to_non_nullable
+as AppMessage?,
   ));
 }
 

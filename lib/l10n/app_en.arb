@@ -896,5 +896,92 @@
         "type": "Object"
       }
     }
-  }
+  },
+  "commonRetry": "Retry",
+  "commonLoadingBrand": "Loading FitLink…",
+  "commonDays": "{count} days",
+  "@commonDays": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "commonTrainingPlan": "Training plan",
+  "commonClient": "Client",
+  "commonCertificate": "Certificate",
+  "commonTransformation": "Transformation",
+  "commonAvailable": "Available",
+  "commonChat": "Chat",
+  "commonStatusCompleted": "Completed",
+  "commonStatusCancelled": "Cancelled",
+  "commonStatusPending": "Pending",
+  "homeMotivationLabel": "TODAY'S MOTIVATION",
+  "homeMotivationQuote": "\"Success isn't always about greatness. It's about consistency.\"",
+  "homeMotivationAttribution": "— Dwayne Johnson",
+  "ntAllCaughtUp": "You're all caught up",
+  "cpNoPublicPlans": "This coach has no public plans yet. You can still subscribe for monthly online coaching below.",
+  "cpReadyPlansBody": "Purchase a published plan at its listed price. Meals and workouts unlock after the coach accepts.",
+  "cpMonthlyOrHourly": "or {price}/hr",
+  "@cpMonthlyOrHourly": {
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "planPriceDuration": "{price} · {days} days",
+  "@planPriceDuration": {
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      }, "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "pePriceRequired": "Price is required. Leave as draft until meals and exercises are ready, then set status to active.",
+  "crAssignBody": "This assigns {plan} to {name} and cancels their previous active assignment.",
+  "@crAssignBody": {
+    "placeholders": {
+      "plan": {
+        "type": "Object"
+      }, "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "crRejectBody": "{name} will not be assigned {plan}. This cannot be undone in the UI.",
+  "@crRejectBody": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }, "plan": {
+        "type": "Object"
+      }
+    }
+  },
+  "wsSubAssignPrompt": "Assign {title} to {name}? This cancels their previous active plan.",
+  "@wsSubAssignPrompt": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }, "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "profileSaved": "Profile saved.",
+  "cpRatingSaved": "Rating saved.",
+  "cpMonthlyRequested": "Monthly coaching requested. The coach will accept or decline.",
+  "cpPlanRequested": "Plan subscription requested. Track it under My Plans.",
+  "cpBioEmpty": "This coach has not added a bio yet.",
+  "cpCertifiedCoach": "Certified coach",
+  "bfOnlineAndInPerson": "Online & In-Person",
+  "seGoalBuildMuscle": "Build muscle",
+  "seGoalLoseWeight": "Lose weight",
+  "seGoalStayFit": "Stay fit",
+  "seGoalEndurance": "Endurance",
+  "seGoalCalisthenics": "Calisthenics",
+  "seGoalBoxing": "Boxing"
 }

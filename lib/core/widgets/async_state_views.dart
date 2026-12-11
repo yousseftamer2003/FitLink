@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class AsyncLoadingView extends StatelessWidget {
   const AsyncLoadingView({super.key, this.message});
@@ -60,7 +61,7 @@ class AsyncErrorView extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               SizedBox(height: 16.h),
-              PrimaryButton(label: 'Retry', onPressed: onRetry!),
+              PrimaryButton(label: context.l10n.commonRetry, onPressed: onRetry!),
             ],
           ],
         ),

@@ -128,13 +128,13 @@ return ready(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String message)?  failure,TResult Function( String currentUserId,  String peerName,  List<ChatMessageEntity> messages,  ConversationEntity? conversation,  String? receiverId,  String? peerPhotoUrl,  bool sending,  String? sendError,  String? liveError,  int currentPage,  int lastPage,  bool loadingOlder)?  ready,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String message,  AppMessage? code)?  failure,TResult Function( String currentUserId,  String peerName,  List<ChatMessageEntity> messages,  ConversationEntity? conversation,  String? receiverId,  String? peerPhotoUrl,  bool sending,  String? sendError,  String? liveError,  int currentPage,  int lastPage,  bool loadingOlder,  AppMessage? sendErrorCode)?  ready,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Failure() when failure != null:
-return failure(_that.message);case _Ready() when ready != null:
-return ready(_that.currentUserId,_that.peerName,_that.messages,_that.conversation,_that.receiverId,_that.peerPhotoUrl,_that.sending,_that.sendError,_that.liveError,_that.currentPage,_that.lastPage,_that.loadingOlder);case _:
+return failure(_that.message,_that.code);case _Ready() when ready != null:
+return ready(_that.currentUserId,_that.peerName,_that.messages,_that.conversation,_that.receiverId,_that.peerPhotoUrl,_that.sending,_that.sendError,_that.liveError,_that.currentPage,_that.lastPage,_that.loadingOlder,_that.sendErrorCode);case _:
   return orElse();
 
 }
@@ -152,13 +152,13 @@ return ready(_that.currentUserId,_that.peerName,_that.messages,_that.conversatio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String message)  failure,required TResult Function( String currentUserId,  String peerName,  List<ChatMessageEntity> messages,  ConversationEntity? conversation,  String? receiverId,  String? peerPhotoUrl,  bool sending,  String? sendError,  String? liveError,  int currentPage,  int lastPage,  bool loadingOlder)  ready,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String message,  AppMessage? code)  failure,required TResult Function( String currentUserId,  String peerName,  List<ChatMessageEntity> messages,  ConversationEntity? conversation,  String? receiverId,  String? peerPhotoUrl,  bool sending,  String? sendError,  String? liveError,  int currentPage,  int lastPage,  bool loadingOlder,  AppMessage? sendErrorCode)  ready,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Failure():
-return failure(_that.message);case _Ready():
-return ready(_that.currentUserId,_that.peerName,_that.messages,_that.conversation,_that.receiverId,_that.peerPhotoUrl,_that.sending,_that.sendError,_that.liveError,_that.currentPage,_that.lastPage,_that.loadingOlder);case _:
+return failure(_that.message,_that.code);case _Ready():
+return ready(_that.currentUserId,_that.peerName,_that.messages,_that.conversation,_that.receiverId,_that.peerPhotoUrl,_that.sending,_that.sendError,_that.liveError,_that.currentPage,_that.lastPage,_that.loadingOlder,_that.sendErrorCode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -175,13 +175,13 @@ return ready(_that.currentUserId,_that.peerName,_that.messages,_that.conversatio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String message)?  failure,TResult? Function( String currentUserId,  String peerName,  List<ChatMessageEntity> messages,  ConversationEntity? conversation,  String? receiverId,  String? peerPhotoUrl,  bool sending,  String? sendError,  String? liveError,  int currentPage,  int lastPage,  bool loadingOlder)?  ready,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String message,  AppMessage? code)?  failure,TResult? Function( String currentUserId,  String peerName,  List<ChatMessageEntity> messages,  ConversationEntity? conversation,  String? receiverId,  String? peerPhotoUrl,  bool sending,  String? sendError,  String? liveError,  int currentPage,  int lastPage,  bool loadingOlder,  AppMessage? sendErrorCode)?  ready,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Failure() when failure != null:
-return failure(_that.message);case _Ready() when ready != null:
-return ready(_that.currentUserId,_that.peerName,_that.messages,_that.conversation,_that.receiverId,_that.peerPhotoUrl,_that.sending,_that.sendError,_that.liveError,_that.currentPage,_that.lastPage,_that.loadingOlder);case _:
+return failure(_that.message,_that.code);case _Ready() when ready != null:
+return ready(_that.currentUserId,_that.peerName,_that.messages,_that.conversation,_that.receiverId,_that.peerPhotoUrl,_that.sending,_that.sendError,_that.liveError,_that.currentPage,_that.lastPage,_that.loadingOlder,_that.sendErrorCode);case _:
   return null;
 
 }
@@ -257,10 +257,11 @@ String toString() {
 
 
 class _Failure implements ChatThreadState {
-  const _Failure(this.message);
+  const _Failure(this.message, {this.code});
   
 
  final  String message;
+ final  AppMessage? code;
 
 /// Create a copy of ChatThreadState
 /// with the given fields replaced by the non-null parameter values.
@@ -272,16 +273,16 @@ _$FailureCopyWith<_Failure> get copyWith => __$FailureCopyWithImpl<_Failure>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.message, message) || other.message == message)&&(identical(other.code, code) || other.code == code));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message);
+int get hashCode => Object.hash(runtimeType,message,code);
 
 @override
 String toString() {
-  return 'ChatThreadState.failure(message: $message)';
+  return 'ChatThreadState.failure(message: $message, code: $code)';
 }
 
 
@@ -292,7 +293,7 @@ abstract mixin class _$FailureCopyWith<$Res> implements $ChatThreadStateCopyWith
   factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) = __$FailureCopyWithImpl;
 @useResult
 $Res call({
- String message
+ String message, AppMessage? code
 });
 
 
@@ -309,10 +310,11 @@ class __$FailureCopyWithImpl<$Res>
 
 /// Create a copy of ChatThreadState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? message = null,Object? code = freezed,}) {
   return _then(_Failure(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as AppMessage?,
   ));
 }
 
@@ -323,7 +325,7 @@ as String,
 
 
 class _Ready implements ChatThreadState {
-  const _Ready({required this.currentUserId, required this.peerName, required final  List<ChatMessageEntity> messages, this.conversation, this.receiverId, this.peerPhotoUrl, this.sending = false, this.sendError, this.liveError, this.currentPage = 1, this.lastPage = 1, this.loadingOlder = false}): _messages = messages;
+  const _Ready({required this.currentUserId, required this.peerName, required final  List<ChatMessageEntity> messages, this.conversation, this.receiverId, this.peerPhotoUrl, this.sending = false, this.sendError, this.liveError, this.currentPage = 1, this.lastPage = 1, this.loadingOlder = false, this.sendErrorCode}): _messages = messages;
   
 
  final  String currentUserId;
@@ -344,6 +346,7 @@ class _Ready implements ChatThreadState {
 @JsonKey() final  int currentPage;
 @JsonKey() final  int lastPage;
 @JsonKey() final  bool loadingOlder;
+ final  AppMessage? sendErrorCode;
 
 /// Create a copy of ChatThreadState
 /// with the given fields replaced by the non-null parameter values.
@@ -355,16 +358,16 @@ _$ReadyCopyWith<_Ready> get copyWith => __$ReadyCopyWithImpl<_Ready>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Ready&&(identical(other.currentUserId, currentUserId) || other.currentUserId == currentUserId)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.conversation, conversation) || other.conversation == conversation)&&(identical(other.receiverId, receiverId) || other.receiverId == receiverId)&&(identical(other.peerPhotoUrl, peerPhotoUrl) || other.peerPhotoUrl == peerPhotoUrl)&&(identical(other.sending, sending) || other.sending == sending)&&(identical(other.sendError, sendError) || other.sendError == sendError)&&(identical(other.liveError, liveError) || other.liveError == liveError)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.lastPage, lastPage) || other.lastPage == lastPage)&&(identical(other.loadingOlder, loadingOlder) || other.loadingOlder == loadingOlder));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Ready&&(identical(other.currentUserId, currentUserId) || other.currentUserId == currentUserId)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.conversation, conversation) || other.conversation == conversation)&&(identical(other.receiverId, receiverId) || other.receiverId == receiverId)&&(identical(other.peerPhotoUrl, peerPhotoUrl) || other.peerPhotoUrl == peerPhotoUrl)&&(identical(other.sending, sending) || other.sending == sending)&&(identical(other.sendError, sendError) || other.sendError == sendError)&&(identical(other.liveError, liveError) || other.liveError == liveError)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.lastPage, lastPage) || other.lastPage == lastPage)&&(identical(other.loadingOlder, loadingOlder) || other.loadingOlder == loadingOlder)&&(identical(other.sendErrorCode, sendErrorCode) || other.sendErrorCode == sendErrorCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,currentUserId,peerName,const DeepCollectionEquality().hash(_messages),conversation,receiverId,peerPhotoUrl,sending,sendError,liveError,currentPage,lastPage,loadingOlder);
+int get hashCode => Object.hash(runtimeType,currentUserId,peerName,const DeepCollectionEquality().hash(_messages),conversation,receiverId,peerPhotoUrl,sending,sendError,liveError,currentPage,lastPage,loadingOlder,sendErrorCode);
 
 @override
 String toString() {
-  return 'ChatThreadState.ready(currentUserId: $currentUserId, peerName: $peerName, messages: $messages, conversation: $conversation, receiverId: $receiverId, peerPhotoUrl: $peerPhotoUrl, sending: $sending, sendError: $sendError, liveError: $liveError, currentPage: $currentPage, lastPage: $lastPage, loadingOlder: $loadingOlder)';
+  return 'ChatThreadState.ready(currentUserId: $currentUserId, peerName: $peerName, messages: $messages, conversation: $conversation, receiverId: $receiverId, peerPhotoUrl: $peerPhotoUrl, sending: $sending, sendError: $sendError, liveError: $liveError, currentPage: $currentPage, lastPage: $lastPage, loadingOlder: $loadingOlder, sendErrorCode: $sendErrorCode)';
 }
 
 
@@ -375,7 +378,7 @@ abstract mixin class _$ReadyCopyWith<$Res> implements $ChatThreadStateCopyWith<$
   factory _$ReadyCopyWith(_Ready value, $Res Function(_Ready) _then) = __$ReadyCopyWithImpl;
 @useResult
 $Res call({
- String currentUserId, String peerName, List<ChatMessageEntity> messages, ConversationEntity? conversation, String? receiverId, String? peerPhotoUrl, bool sending, String? sendError, String? liveError, int currentPage, int lastPage, bool loadingOlder
+ String currentUserId, String peerName, List<ChatMessageEntity> messages, ConversationEntity? conversation, String? receiverId, String? peerPhotoUrl, bool sending, String? sendError, String? liveError, int currentPage, int lastPage, bool loadingOlder, AppMessage? sendErrorCode
 });
 
 
@@ -392,7 +395,7 @@ class __$ReadyCopyWithImpl<$Res>
 
 /// Create a copy of ChatThreadState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? currentUserId = null,Object? peerName = null,Object? messages = null,Object? conversation = freezed,Object? receiverId = freezed,Object? peerPhotoUrl = freezed,Object? sending = null,Object? sendError = freezed,Object? liveError = freezed,Object? currentPage = null,Object? lastPage = null,Object? loadingOlder = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? currentUserId = null,Object? peerName = null,Object? messages = null,Object? conversation = freezed,Object? receiverId = freezed,Object? peerPhotoUrl = freezed,Object? sending = null,Object? sendError = freezed,Object? liveError = freezed,Object? currentPage = null,Object? lastPage = null,Object? loadingOlder = null,Object? sendErrorCode = freezed,}) {
   return _then(_Ready(
 currentUserId: null == currentUserId ? _self.currentUserId : currentUserId // ignore: cast_nullable_to_non_nullable
 as String,peerName: null == peerName ? _self.peerName : peerName // ignore: cast_nullable_to_non_nullable
@@ -406,7 +409,8 @@ as String?,liveError: freezed == liveError ? _self.liveError : liveError // igno
 as String?,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
 as int,lastPage: null == lastPage ? _self.lastPage : lastPage // ignore: cast_nullable_to_non_nullable
 as int,loadingOlder: null == loadingOlder ? _self.loadingOlder : loadingOlder // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,sendErrorCode: freezed == sendErrorCode ? _self.sendErrorCode : sendErrorCode // ignore: cast_nullable_to_non_nullable
+as AppMessage?,
   ));
 }
 

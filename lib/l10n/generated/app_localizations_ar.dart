@@ -1581,4 +1581,133 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cpAvailability => 'الإتاحة';
+
+  @override
+  String get commonRetry => 'إعادة المحاولة';
+
+  @override
+  String get commonLoadingBrand => 'جاري تحميل FitLink…';
+
+  @override
+  String commonDays(Object count) {
+    return '$count يوم';
+  }
+
+  @override
+  String get commonTrainingPlan => 'خطة تدريب';
+
+  @override
+  String get commonClient => 'عميل';
+
+  @override
+  String get commonCertificate => 'شهادة';
+
+  @override
+  String get commonTransformation => 'تحول';
+
+  @override
+  String get commonAvailable => 'متاح';
+
+  @override
+  String get commonChat => 'محادثة';
+
+  @override
+  String get commonStatusCompleted => 'مكتمل';
+
+  @override
+  String get commonStatusCancelled => 'ملغي';
+
+  @override
+  String get commonStatusPending => 'قيد المراجعة';
+
+  @override
+  String get homeMotivationLabel => 'تحفيز النهاردة';
+
+  @override
+  String get homeMotivationQuote =>
+      '«النجاح مش دايمًا عن العظمة، هو عن الاستمرارية.»';
+
+  @override
+  String get homeMotivationAttribution => '— دوين جونسون';
+
+  @override
+  String get ntAllCaughtUp => 'كل حاجة تمام، مفيش جديد';
+
+  @override
+  String get cpNoPublicPlans =>
+      'الكابتن ده لسه منشر خطط. تقدر تشترك في التدريب الأونلاين الشهري من تحت.';
+
+  @override
+  String get cpReadyPlansBody =>
+      'اشتري خطة منشورة بسعرها. الوجبات والتمارين بتفتح بعد ما الكابتن يقبل.';
+
+  @override
+  String cpMonthlyOrHourly(Object price) {
+    return 'أو $price/الساعة';
+  }
+
+  @override
+  String planPriceDuration(Object price, Object days) {
+    return '$price · $days يوم';
+  }
+
+  @override
+  String get pePriceRequired =>
+      'السعر مطلوب. سيبها مسودة لحد ما الوجبات والتمارين تخلص، وبعدين خلي حالتها شغّالة.';
+
+  @override
+  String crAssignBody(Object plan, Object name) {
+    return 'ده هيسند $plan لـ $name ويلغي إسناده الشغال القديم.';
+  }
+
+  @override
+  String crRejectBody(Object name, Object plan) {
+    return '$name مش هيتسندله $plan. مفيش رجوع في التطبيق.';
+  }
+
+  @override
+  String wsSubAssignPrompt(Object title, Object name) {
+    return 'تسند $title لـ $name؟ ده هيلغي خطته الشغالة القديمة.';
+  }
+
+  @override
+  String get profileSaved => 'تم حفظ البروفايل.';
+
+  @override
+  String get cpRatingSaved => 'تم حفظ التقييم.';
+
+  @override
+  String get cpMonthlyRequested =>
+      'تم إرسال طلب التدريب الشهري. الكابتن هيقبل أو يرفض.';
+
+  @override
+  String get cpPlanRequested =>
+      'تم إرسال طلب الاشتراك في الخطة. تابعها في خططي.';
+
+  @override
+  String get cpBioEmpty => 'الكابتن ده لسه مضافش نبذة.';
+
+  @override
+  String get cpCertifiedCoach => 'كابتن معتمد';
+
+  @override
+  String get bfOnlineAndInPerson => 'أونلاين وحضوري';
+
+  @override
+  String get seGoalBuildMuscle => 'بناء عضلات';
+
+  @override
+  String get seGoalLoseWeight => 'خسارة وزن';
+
+  @override
+  String get seGoalStayFit => 'الحفاظ على اللياقة';
+
+  @override
+  String get seGoalEndurance => 'التحمل';
+
+  @override
+  String get seGoalCalisthenics => 'كاليسثينكس';
+
+  @override
+  String get seGoalBoxing => 'ملاكمة';
 }

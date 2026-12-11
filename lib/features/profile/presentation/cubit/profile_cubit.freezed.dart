@@ -137,14 +137,14 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  saving,TResult Function()?  deleting,TResult Function( UserEntity user,  String? message)?  success,TResult Function()?  deleted,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  saving,TResult Function()?  deleting,TResult Function( UserEntity user,  String? message,  AppMessage? messageCode)?  success,TResult Function()?  deleted,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileInitial() when initial != null:
 return initial();case _ProfileLoading() when loading != null:
 return loading();case _ProfileSaving() when saving != null:
 return saving();case _ProfileDeleting() when deleting != null:
 return deleting();case _ProfileSuccess() when success != null:
-return success(_that.user,_that.message);case _ProfileDeleted() when deleted != null:
+return success(_that.user,_that.message,_that.messageCode);case _ProfileDeleted() when deleted != null:
 return deleted();case _ProfileFailure() when failure != null:
 return failure(_that.message);case _:
   return orElse();
@@ -164,14 +164,14 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  saving,required TResult Function()  deleting,required TResult Function( UserEntity user,  String? message)  success,required TResult Function()  deleted,required TResult Function( String message)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  saving,required TResult Function()  deleting,required TResult Function( UserEntity user,  String? message,  AppMessage? messageCode)  success,required TResult Function()  deleted,required TResult Function( String message)  failure,}) {final _that = this;
 switch (_that) {
 case _ProfileInitial():
 return initial();case _ProfileLoading():
 return loading();case _ProfileSaving():
 return saving();case _ProfileDeleting():
 return deleting();case _ProfileSuccess():
-return success(_that.user,_that.message);case _ProfileDeleted():
+return success(_that.user,_that.message,_that.messageCode);case _ProfileDeleted():
 return deleted();case _ProfileFailure():
 return failure(_that.message);case _:
   throw StateError('Unexpected subclass');
@@ -190,14 +190,14 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  saving,TResult? Function()?  deleting,TResult? Function( UserEntity user,  String? message)?  success,TResult? Function()?  deleted,TResult? Function( String message)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  saving,TResult? Function()?  deleting,TResult? Function( UserEntity user,  String? message,  AppMessage? messageCode)?  success,TResult? Function()?  deleted,TResult? Function( String message)?  failure,}) {final _that = this;
 switch (_that) {
 case _ProfileInitial() when initial != null:
 return initial();case _ProfileLoading() when loading != null:
 return loading();case _ProfileSaving() when saving != null:
 return saving();case _ProfileDeleting() when deleting != null:
 return deleting();case _ProfileSuccess() when success != null:
-return success(_that.user,_that.message);case _ProfileDeleted() when deleted != null:
+return success(_that.user,_that.message,_that.messageCode);case _ProfileDeleted() when deleted != null:
 return deleted();case _ProfileFailure() when failure != null:
 return failure(_that.message);case _:
   return null;
@@ -339,11 +339,12 @@ String toString() {
 
 
 class _ProfileSuccess implements ProfileState {
-  const _ProfileSuccess(this.user, {this.message});
+  const _ProfileSuccess(this.user, {this.message, this.messageCode});
   
 
  final  UserEntity user;
  final  String? message;
+ final  AppMessage? messageCode;
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
@@ -355,16 +356,16 @@ _$ProfileSuccessCopyWith<_ProfileSuccess> get copyWith => __$ProfileSuccessCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileSuccess&&(identical(other.user, user) || other.user == user)&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileSuccess&&(identical(other.user, user) || other.user == user)&&(identical(other.message, message) || other.message == message)&&(identical(other.messageCode, messageCode) || other.messageCode == messageCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user,message);
+int get hashCode => Object.hash(runtimeType,user,message,messageCode);
 
 @override
 String toString() {
-  return 'ProfileState.success(user: $user, message: $message)';
+  return 'ProfileState.success(user: $user, message: $message, messageCode: $messageCode)';
 }
 
 
@@ -375,7 +376,7 @@ abstract mixin class _$ProfileSuccessCopyWith<$Res> implements $ProfileStateCopy
   factory _$ProfileSuccessCopyWith(_ProfileSuccess value, $Res Function(_ProfileSuccess) _then) = __$ProfileSuccessCopyWithImpl;
 @useResult
 $Res call({
- UserEntity user, String? message
+ UserEntity user, String? message, AppMessage? messageCode
 });
 
 
@@ -392,11 +393,12 @@ class __$ProfileSuccessCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? user = null,Object? message = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? user = null,Object? message = freezed,Object? messageCode = freezed,}) {
   return _then(_ProfileSuccess(
 null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as UserEntity,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,messageCode: freezed == messageCode ? _self.messageCode : messageCode // ignore: cast_nullable_to_non_nullable
+as AppMessage?,
   ));
 }
 

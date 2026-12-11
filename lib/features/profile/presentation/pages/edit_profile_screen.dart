@@ -35,7 +35,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void initState() {
     super.initState();
     final user = context.read<ProfileCubit>().state.maybeWhen(
-      success: (user, _) => user,
+      success: (user, _, _) => user,
       orElse: () => null,
     );
     final profile = user == null
@@ -90,7 +90,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       hasUnreadNotifications: false,
     );
     final profile = context.read<ProfileCubit>().state.maybeWhen(
-          success: (user, _) => UserProfileModel.fromUser(user),
+          success: (user, _, _) => UserProfileModel.fromUser(user),
           orElse: () => empty,
         );
 

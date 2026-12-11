@@ -15,6 +15,7 @@ import 'package:fitlink_user/features/profile/presentation/widgets/profile_widge
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fitlink_user/core/localization/specialization_names.dart';
 
 class CoachProfileHubScreen extends StatelessWidget {
   const CoachProfileHubScreen({super.key});
@@ -82,7 +83,7 @@ class CoachProfileHubScreen extends StatelessWidget {
                               Text(
                                 context.l10n.hubYearsSpecializations(
                     profile.yearsOfExperience,
-                    profile.specializations.join(' · '),
+                    context.specializationLabels(profile.specializations).join(' · '),
                   ),
                                 textAlign: TextAlign.center,
                                 style: Styles.bodyMd,

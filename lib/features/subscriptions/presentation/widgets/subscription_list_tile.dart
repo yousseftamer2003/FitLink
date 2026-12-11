@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/subscriptions/domain/entities/subscription
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 class SubscriptionListTile extends StatelessWidget {
   const SubscriptionListTile({
@@ -24,8 +25,8 @@ class SubscriptionListTile extends StatelessWidget {
         : context.l10n.subReadyPlan;
     final subtitleParts = <String>[
       typeLabel,
-      subscription.priceLabel,
-      subscription.status.name,
+      subscription.priceLabel(context.l10n),
+      subscription.status.label(context.l10n),
     ];
     if (subscription.type == SubscriptionType.monthly &&
         subscription.endsAt != null) {
@@ -38,7 +39,7 @@ class SubscriptionListTile extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       onTap: onTap,
-      title: Text(subscription.displayTitle, style: Styles.titleLg),
+      title: Text(subscription.displayTitle(context.l10n), style: Styles.titleLg),
       subtitle: Padding(
         padding: EdgeInsets.only(top: 4.h),
         child: Column(

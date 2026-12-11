@@ -2977,6 +2977,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Availability'**
   String get cpAvailability;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// No description provided for @commonLoadingBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading FitLink…'**
+  String get commonLoadingBrand;
+
+  /// No description provided for @commonDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String commonDays(Object count);
+
+  /// No description provided for @commonTrainingPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Training plan'**
+  String get commonTrainingPlan;
+
+  /// No description provided for @commonClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get commonClient;
+
+  /// No description provided for @commonCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate'**
+  String get commonCertificate;
+
+  /// No description provided for @commonTransformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Transformation'**
+  String get commonTransformation;
+
+  /// No description provided for @commonAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get commonAvailable;
+
+  /// No description provided for @commonChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get commonChat;
+
+  /// No description provided for @commonStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get commonStatusCompleted;
+
+  /// No description provided for @commonStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get commonStatusCancelled;
+
+  /// No description provided for @commonStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get commonStatusPending;
+
+  /// No description provided for @homeMotivationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'TODAY\'S MOTIVATION'**
+  String get homeMotivationLabel;
+
+  /// No description provided for @homeMotivationQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Success isn\'t always about greatness. It\'s about consistency.\"'**
+  String get homeMotivationQuote;
+
+  /// No description provided for @homeMotivationAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'— Dwayne Johnson'**
+  String get homeMotivationAttribution;
+
+  /// No description provided for @ntAllCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up'**
+  String get ntAllCaughtUp;
+
+  /// No description provided for @cpNoPublicPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'This coach has no public plans yet. You can still subscribe for monthly online coaching below.'**
+  String get cpNoPublicPlans;
+
+  /// No description provided for @cpReadyPlansBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase a published plan at its listed price. Meals and workouts unlock after the coach accepts.'**
+  String get cpReadyPlansBody;
+
+  /// No description provided for @cpMonthlyOrHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'or {price}/hr'**
+  String cpMonthlyOrHourly(Object price);
+
+  /// No description provided for @planPriceDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} · {days} days'**
+  String planPriceDuration(Object price, Object days);
+
+  /// No description provided for @pePriceRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Price is required. Leave as draft until meals and exercises are ready, then set status to active.'**
+  String get pePriceRequired;
+
+  /// No description provided for @crAssignBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This assigns {plan} to {name} and cancels their previous active assignment.'**
+  String crAssignBody(Object plan, Object name);
+
+  /// No description provided for @crRejectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will not be assigned {plan}. This cannot be undone in the UI.'**
+  String crRejectBody(Object name, Object plan);
+
+  /// No description provided for @wsSubAssignPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign {title} to {name}? This cancels their previous active plan.'**
+  String wsSubAssignPrompt(Object title, Object name);
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved.'**
+  String get profileSaved;
+
+  /// No description provided for @cpRatingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating saved.'**
+  String get cpRatingSaved;
+
+  /// No description provided for @cpMonthlyRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly coaching requested. The coach will accept or decline.'**
+  String get cpMonthlyRequested;
+
+  /// No description provided for @cpPlanRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan subscription requested. Track it under My Plans.'**
+  String get cpPlanRequested;
+
+  /// No description provided for @cpBioEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This coach has not added a bio yet.'**
+  String get cpBioEmpty;
+
+  /// No description provided for @cpCertifiedCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Certified coach'**
+  String get cpCertifiedCoach;
+
+  /// No description provided for @bfOnlineAndInPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Online & In-Person'**
+  String get bfOnlineAndInPerson;
+
+  /// No description provided for @seGoalBuildMuscle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build muscle'**
+  String get seGoalBuildMuscle;
+
+  /// No description provided for @seGoalLoseWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose weight'**
+  String get seGoalLoseWeight;
+
+  /// No description provided for @seGoalStayFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay fit'**
+  String get seGoalStayFit;
+
+  /// No description provided for @seGoalEndurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Endurance'**
+  String get seGoalEndurance;
+
+  /// No description provided for @seGoalCalisthenics.
+  ///
+  /// In en, this message translates to:
+  /// **'Calisthenics'**
+  String get seGoalCalisthenics;
+
+  /// No description provided for @seGoalBoxing.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxing'**
+  String get seGoalBoxing;
 }
 
 class _AppLocalizationsDelegate

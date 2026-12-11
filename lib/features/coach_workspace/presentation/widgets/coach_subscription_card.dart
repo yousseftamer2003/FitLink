@@ -5,6 +5,7 @@ import 'package:fitlink_user/features/subscriptions/domain/entities/subscription
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 class CoachSubscriptionCard extends StatelessWidget {
   const CoachSubscriptionCard({
@@ -22,7 +23,7 @@ class CoachSubscriptionCard extends StatelessWidget {
     final typeLabel = subscription.type == SubscriptionType.monthly
         ? context.l10n.scMonthlyCoaching
         : context.l10n.scReadyPlan;
-    final clientName = subscription.clientName ?? 'Client';
+    final clientName = subscription.clientName ?? context.l10n.commonClient;
     final goal = subscription.clientGoal ?? '—';
 
     return CoachSurfaceCard(
@@ -34,7 +35,9 @@ class CoachSubscriptionCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                pending ? context.l10n.cwNewRequest : subscription.status.name.toUpperCase(),
+                pending
+                    ? context.l10n.cwNewRequest
+                    : subscription.status.label(context.l10n),
                 style: Styles.labelSm.copyWith(
                   color: pending ? AppColors.primary : AppColors.outline,
                   letterSpacing: 0.6,
@@ -59,7 +62,7 @@ class CoachSubscriptionCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: 8.h),
-          Text(subscription.displayTitle, style: Styles.titleLg),
+          Text(subscription.displayTitle(context.l10n), style: Styles.titleLg),
           SizedBox(height: 4.h),
           Text(context.l10n.hubCertLine(clientName, goal ?? ''), style: Styles.bodyMd),
           if (subscription.type == SubscriptionType.monthly &&
@@ -71,7 +74,7 @@ class CoachSubscriptionCard extends StatelessWidget {
             ),
           ],
           SizedBox(height: 12.h),
-          Text(subscription.priceLabel, style: Styles.coachPrice),
+          Text(subscription.priceLabel(context.l10n), style: Styles.coachPrice),
         ],
       ),
     );

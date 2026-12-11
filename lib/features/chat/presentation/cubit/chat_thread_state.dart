@@ -4,7 +4,8 @@ part of 'chat_thread_cubit.dart';
 class ChatThreadState with _$ChatThreadState {
   const factory ChatThreadState.initial() = _Initial;
   const factory ChatThreadState.loading() = _Loading;
-  const factory ChatThreadState.failure(String message) = _Failure;
+  const factory ChatThreadState.failure(String message, {AppMessage? code}) =
+      _Failure;
   const factory ChatThreadState.ready({
     required String currentUserId,
     required String peerName,
@@ -18,5 +19,6 @@ class ChatThreadState with _$ChatThreadState {
     @Default(1) int currentPage,
     @Default(1) int lastPage,
     @Default(false) bool loadingOlder,
+    AppMessage? sendErrorCode,
   }) = _Ready;
 }

@@ -255,10 +255,10 @@ class PlanAssignmentModel {
     return CoachPlanRequest(
       id: id,
       planId: trainingPlanId ?? parsed?.id ?? '',
-      planTitle: parsed?.title ?? 'Training plan',
+      planTitle: parsed?.title ?? '',
       planPrice: parsed?.price ?? 0,
       clientId: clientId ?? client?.id ?? '',
-      clientName: client?.fullName ?? 'Client',
+      clientName: client?.fullName ?? '',
       clientGoal: client?.goal ?? '',
       status: _assignmentStatusFromApi(status),
       requestedAtLabel: startedAt ?? '',
@@ -269,8 +269,8 @@ class PlanAssignmentModel {
     final parsed = parsedPlan;
     return CoachClient(
       id: clientId ?? client?.id ?? id,
-      name: client?.fullName ?? 'Client',
-      planTitle: parsed?.title ?? 'Training plan',
+      name: client?.fullName ?? '',
+      planTitle: parsed?.title ?? '',
       goal: client?.goal ?? parsed?.goal ?? '',
       currentDay: currentDay,
       durationDays: parsed?.durationDays ?? 0,

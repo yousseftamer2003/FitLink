@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.d
 import 'package:fitlink_user/features/chat/domain/entities/chat_entities.dart';
 import 'package:fitlink_user/features/chat/domain/repositories/chat_repository.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 part 'conversations_state.dart';
 part 'conversations_cubit.freezed.dart';
@@ -29,7 +30,10 @@ class ConversationsCubit extends Cubit<ConversationsState> {
     if (userId == null) {
       emit(
         userResult.when(
-          success: (_) => const ConversationsState.failure('Could not load your account'),
+          success: (_) => const ConversationsState.failure(
+            '',
+            code: AppMessage.chatAccount,
+          ),
           failure: (error) => ConversationsState.failure(error.message),
         ),
       );

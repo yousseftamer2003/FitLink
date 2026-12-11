@@ -154,9 +154,11 @@ class CoachWorkspaceCubit extends Cubit<CoachWorkspaceState> {
 
     for (final subscription in subscriptions) {
       if (subscription.status != SubscriptionStatus.active) continue;
-      final title = subscription.displayTitle;
+      final title = subscription.type == SubscriptionType.monthly
+          ? ''
+          : (subscription.planTitle ?? '');
       final goal = subscription.clientGoal ?? '—';
-      final name = subscription.clientName ?? 'Client';
+      final name = subscription.clientName ?? '';
       clients[subscription.clientId] = CoachClient(
         id: subscription.clientId,
         name: name,

@@ -164,9 +164,9 @@ class _ClientsSkeleton extends StatelessWidget {
 
   static const _placeholder = CoachClient(
     id: 'loading',
-    name: 'Client name',
-    planTitle: 'Training plan',
-    goal: 'Fat loss',
+    name: '',
+    planTitle: '',
+    goal: '',
     currentDay: 4,
     durationDays: 30,
     status: CoachAssignmentStatus.active,

@@ -7,6 +7,7 @@ import 'package:fitlink_user/features/chat/domain/entities/chat_entities.dart';
 import 'package:fitlink_user/features/chat/domain/repositories/chat_repository.dart';
 import 'package:fitlink_user/features/chat/presentation/chat_thread_args.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 part 'chat_thread_state.dart';
 part 'chat_thread_cubit.freezed.dart';
@@ -30,7 +31,10 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
     if (user == null) {
       emit(
         userResult.when(
-          success: (_) => const ChatThreadState.failure('Could not load your account'),
+          success: (_) => const ChatThreadState.failure(
+            '',
+            code: AppMessage.chatAccount,
+          ),
           failure: (error) => ChatThreadState.failure(error.message),
         ),
       );
@@ -45,7 +49,10 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
     if (conversations == null) {
       emit(
         listed.when(
-          success: (_) => const ChatThreadState.failure('Could not open chat'),
+          success: (_) => const ChatThreadState.failure(
+            '',
+            code: AppMessage.chatOpen,
+          ),
           failure: (error) => ChatThreadState.failure(error.message),
         ),
       );
@@ -58,7 +65,7 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
       emit(
         ChatThreadState.ready(
           currentUserId: user.id,
-          peerName: peerName == null || peerName.isEmpty ? 'Chat' : peerName,
+          peerName: peerName ?? '',
           receiverId: args.receiverId,
           messages: const [],
         ),
@@ -109,10 +116,15 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
     if (ready == null || ready.sending || text.isEmpty) return;
     if (!_canSend(ready)) return;
     if (text.length > 5000) {
-      emit(ready.copyWith(sendError: 'Message must be 5000 characters or less'));
+      emit(
+        ready.copyWith(
+          sendError: null,
+          sendErrorCode: AppMessage.chatTooLong,
+        ),
+      );
       return;
     }
-    emit(ready.copyWith(sending: true, sendError: null));
+    emit(ready.copyWith(sending: true, sendError: null, sendErrorCode: null));
     final result = await _chatRepository.sendText(
       conversationId: ready.conversation?.id,
       receiverId: ready.conversation == null ? ready.receiverId : null,
@@ -139,7 +151,12 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
     final hasThread = ready.conversation != null ||
         (ready.receiverId != null && ready.receiverId!.isNotEmpty);
     if (hasThread) return true;
-    emit(ready.copyWith(sendError: 'Open this chat from an active subscription'));
+    emit(
+        ready.copyWith(
+          sendError: null,
+          sendErrorCode: AppMessage.chatNoSubscription,
+        ),
+      );
     return false;
   }
 
@@ -204,7 +221,7 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
       success: (data) {
         final name = peer.fullName.trim().isNotEmpty
             ? peer.fullName
-            : (preferredName ?? 'Chat');
+            : (preferredName ?? '');
         emit(
           ChatThreadState.ready(
             currentUserId: currentUserId,

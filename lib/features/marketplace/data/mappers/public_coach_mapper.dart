@@ -7,7 +7,7 @@ extension PublicCoachMapping on PublicCoachModel {
   CoachModel toCoachModel({bool featured = false}) {
     final specialty = specializations.isNotEmpty
         ? specializations.map((s) => s.name).join(' · ')
-        : (skills.isNotEmpty ? skills.map((s) => s.name).join(' · ') : 'Coach');
+        : (skills.isNotEmpty ? skills.map((s) => s.name).join(' · ') : '');
     final rating = averageRating ?? 0;
     final hourly = hourlyPrice ?? coachProfile?.hourlyPrice ?? monthlyPrice ?? 0;
     final online = coachProfile?.availableOnline == true;
@@ -45,10 +45,8 @@ extension PublicCoachMapping on PublicCoachModel {
     return CoachProfileModel(
       id: id,
       name: fullName,
-      headline: specializations.isNotEmpty
-          ? specializations.map((s) => s.name).join(' · ')
-          : 'Certified coach',
-      bio: coachProfile?.bio ?? 'This coach has not added a bio yet.',
+      headline: specializations.map((s) => s.name).join(' · '),
+      bio: coachProfile?.bio ?? '',
       specializations: specializations.map((s) => s.name).toList(),
       experienceYears: coachProfile?.yearsOfExperience ?? 0,
       experienceSummary: skills.map((s) => s.name).join(', '),
@@ -56,7 +54,7 @@ extension PublicCoachMapping on PublicCoachModel {
           .map(
             (c) => CoachCertification(
               title: c.title,
-              issuer: c.issuer ?? 'Certificate',
+              issuer: c.issuer ?? '',
             ),
           )
           .toList(),
@@ -67,7 +65,7 @@ extension PublicCoachMapping on PublicCoachModel {
           .map(
             (t) => CoachTransformation(
               id: t.id,
-              caption: t.title ?? t.description ?? 'Transformation',
+              caption: t.title ?? t.description ?? '',
               beforeImageUrl: t.beforeImageUrl,
               afterImageUrl: t.afterImageUrl,
             ),
@@ -79,7 +77,7 @@ extension PublicCoachMapping on PublicCoachModel {
               .map(
                 (day) => CoachAvailabilitySlot(
                   day: day.toUpperCase(),
-                  timeRange: 'Available',
+                  timeRange: '',
                   isAvailable: true,
                 ),
               )

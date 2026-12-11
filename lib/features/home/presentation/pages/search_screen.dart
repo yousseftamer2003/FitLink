@@ -2,7 +2,6 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/home/domain/mock_home_data.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/home_shared_widgets.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/top_rated_coach_tile.dart';
@@ -83,7 +82,14 @@ class _SearchScreenState extends State<SearchScreen> {
                       Text(context.l10n.sePopularGoals, style: Styles.titleLg),
                       SizedBox(height: 16.h),
                       GoalChipWrap(
-                        goals: MockHomeData.popularGoals,
+                        goals: [
+                          context.l10n.seGoalBuildMuscle,
+                          context.l10n.seGoalLoseWeight,
+                          context.l10n.seGoalStayFit,
+                          context.l10n.seGoalEndurance,
+                          context.l10n.seGoalCalisthenics,
+                          context.l10n.seGoalBoxing,
+                        ],
                         selectedGoal: _selectedGoal,
                         onGoalSelected: (goal) {
                           setState(() => _selectedGoal = goal);

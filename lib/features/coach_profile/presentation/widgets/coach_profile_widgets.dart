@@ -5,6 +5,7 @@ import 'package:fitlink_user/features/coach_profile/domain/models/verification_s
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 class CoachProfileSection extends StatelessWidget {
   const CoachProfileSection({
@@ -70,7 +71,7 @@ class CoachVerificationBadge extends StatelessWidget {
           ),
           SizedBox(width: 6.w),
           Text(
-            status.label,
+            status.label(context.l10n),
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w600,
@@ -366,11 +367,13 @@ class CoachMonthlyPriceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '\$${monthlyPrice.toInt()}',
+                '${monthlyPrice.toInt()} ${context.l10n.currencyEgp}',
                 style: Styles.coachPrice.copyWith(fontSize: 28.sp),
               ),
               Text(
-                'or \$${hourlyPrice.toInt()}/hr',
+                context.l10n.cpMonthlyOrHourly(
+                  '${hourlyPrice.toInt()} ${context.l10n.currencyEgp}',
+                ),
                 style: Styles.labelSm.copyWith(color: AppColors.primary),
               ),
             ],

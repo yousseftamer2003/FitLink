@@ -5,6 +5,7 @@ import 'package:fitlink_user/features/home/presentation/constants/home_assets.da
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fitlink_user/core/helpers/extensions.dart';
 
 class NotificationsEmptyState extends StatelessWidget {
   const NotificationsEmptyState({
@@ -40,7 +41,7 @@ class NotificationsEmptyState extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Text(
-            "You're all caught up",
+            context.l10n.ntAllCaughtUp,
             textAlign: TextAlign.center,
             style: Styles.titleLg,
           ),

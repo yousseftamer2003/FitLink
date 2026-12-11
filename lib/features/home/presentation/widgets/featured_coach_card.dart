@@ -4,6 +4,7 @@ import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/specialization_names.dart';
 
 class FeaturedCoachCard extends StatelessWidget {
   const FeaturedCoachCard({
@@ -68,7 +69,7 @@ class FeaturedCoachCard extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
-                  context.l10n.fcSpecialist(coach.specialty),
+                  context.l10n.fcSpecialist(context.specializationJoined(coach.specialty)),
                   style: Styles.coachSpecialty,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,

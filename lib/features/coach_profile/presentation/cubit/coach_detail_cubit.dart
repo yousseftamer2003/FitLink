@@ -8,6 +8,7 @@ import 'package:fitlink_user/features/plans/data/models/plan_models.dart';
 import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
 import 'package:fitlink_user/features/subscriptions/domain/repositories/subscriptions_repository.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 part 'coach_detail_state.dart';
 part 'coach_detail_cubit.freezed.dart';
@@ -40,7 +41,7 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
 
   Future<void> rate({required int rating, String? comment}) async {
     await state.maybeWhen(
-      success: (profile, raw, plans, isSubmitting, actionMessage) async {
+      success: (profile, raw, plans, isSubmitting, actionMessage, actionCode) async {
         emit(
           CoachDetailState.success(
             profile: profile,
@@ -60,7 +61,7 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
               profile: data.raw.toProfileModel(),
               raw: data.raw,
               plans: data.plans,
-              actionMessage: 'Rating saved.',
+              actionCode: AppMessage.coachRatingSaved,
             ),
           ),
           failure: (error) => emit(
@@ -80,8 +81,7 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
   Future<void> subscribeMonthly() async {
     await _requestSubscription(
       type: SubscriptionType.monthly,
-      successMessage:
-          'Monthly coaching requested. The coach will accept or decline.',
+      successCode: AppMessage.coachMonthlyRequested,
     );
   }
 
@@ -89,18 +89,17 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
     await _requestSubscription(
       type: SubscriptionType.plan,
       trainingPlanId: planId,
-      successMessage:
-          'Plan subscription requested. Track it under My Plans.',
+      successCode: AppMessage.coachPlanRequested,
     );
   }
 
   Future<void> _requestSubscription({
     required SubscriptionType type,
     String? trainingPlanId,
-    required String successMessage,
+    required AppMessage successCode,
   }) async {
     await state.maybeWhen(
-      success: (profile, raw, plans, isSubmitting, actionMessage) async {
+      success: (profile, raw, plans, isSubmitting, actionMessage, actionCode) async {
         emit(
           CoachDetailState.success(
             profile: profile,
@@ -116,7 +115,7 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
         );
         result.when(
           success: (_) async {
-            await _refreshCoach(raw.id, successMessage: successMessage);
+            await _refreshCoach(raw.id, successCode: successCode);
           },
           failure: (error) => emit(
             CoachDetailState.success(
@@ -134,7 +133,7 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
 
   Future<void> _refreshCoach(
     String coachId, {
-    required String successMessage,
+    required AppMessage successCode,
   }) async {
     final result = await _marketplaceRepository.getCoach(coachId);
     result.when(
@@ -143,7 +142,7 @@ class CoachDetailCubit extends Cubit<CoachDetailState> {
           profile: data.raw.toProfileModel(),
           raw: data.raw,
           plans: data.plans,
-          actionMessage: successMessage,
+          actionCode: successCode,
         ),
       ),
       failure: (_) {},

@@ -5,6 +5,7 @@ import 'package:fitlink_user/features/auth/domain/entities/specialization_entity
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/localization/specialization_names.dart';
 
 Future<List<SpecializationEntity>?> showSpecializationPicker({
   required BuildContext context,
@@ -85,7 +86,7 @@ class _SpecializationPickerSheetState extends State<_SpecializationPickerSheet> 
             children: widget.specializations.map((item) {
               final selected = _selected.contains(item.id);
               return FilterChip(
-                label: Text(item.name),
+                label: Text(context.specializationLabel(item)),
                 selected: selected,
                 showCheckmark: true,
                 selectedColor: AppColors.primaryContainer,

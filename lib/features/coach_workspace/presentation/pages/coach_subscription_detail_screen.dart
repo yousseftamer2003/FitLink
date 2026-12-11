@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:fitlink_user/core/localization/labels.dart';
 
 class CoachSubscriptionDetailScreen extends StatelessWidget {
   const CoachSubscriptionDetailScreen({super.key, required this.subscriptionId});
@@ -97,13 +98,13 @@ class _SubscriptionDetailBody extends StatelessWidget {
               CoachDetailRow(
                 icon: Icons.fitness_center_rounded,
                 label: context.l10n.wsSubOffering,
-                value: subscription.displayTitle,
+                value: subscription.displayTitle(context.l10n),
               ),
               SizedBox(height: 16.h),
               CoachDetailRow(
                 icon: Icons.payments_outlined,
                 label: context.l10n.wsSubPrice,
-                value: subscription.priceLabel,
+                value: subscription.priceLabel(context.l10n),
               ),
               SizedBox(height: 16.h),
               CoachDetailRow(
@@ -124,7 +125,7 @@ class _SubscriptionDetailBody extends StatelessWidget {
                   Text(context.l10n.wsSubStatus, style: Styles.titleLg),
                   const Spacer(),
                   Text(
-                    subscription.status.name,
+                    subscription.status.label(context.l10n),
                     style: Styles.labelSm.copyWith(
                       color: pending
                           ? AppColors.primary
@@ -155,7 +156,9 @@ class _SubscriptionDetailBody extends StatelessWidget {
                 Text(
                   pending
                       ? context.l10n.wsSubAcceptPlan
-                      : context.l10n.wsSubPlanStatus(subscription.status.name),
+                      : context.l10n.wsSubPlanStatus(
+                          subscription.status.label(context.l10n),
+                        ),
                   style: Styles.bodyMd,
                 ),
               ],
@@ -228,8 +231,14 @@ class _SubscriptionActions extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         final message = subscription.type == SubscriptionType.monthly
-            ? context.l10n.wsSubAcceptPrompt(clientName, subscription.priceLabel)
-            : 'Assign ${subscription.displayTitle} to $clientName? This cancels their previous active plan.';
+            ? context.l10n.wsSubAcceptPrompt(
+                clientName,
+                subscription.priceLabel(context.l10n),
+              )
+            : context.l10n.wsSubAssignPrompt(
+                subscription.displayTitle(context.l10n),
+                clientName,
+              );
         return AlertDialog(
           backgroundColor: AppColors.surfaceContainerLowest,
           title: Text(context.l10n.wsSubAcceptTitle, style: Styles.titleLg),
@@ -277,7 +286,10 @@ class _SubscriptionActions extends StatelessWidget {
           backgroundColor: AppColors.surfaceContainerLowest,
           title: Text(context.l10n.wsSubRejectTitle, style: Styles.titleLg),
           content: Text(
-            context.l10n.wsSubRejectWillNot(clientName, subscription.displayTitle),
+            context.l10n.wsSubRejectWillNot(
+              clientName,
+              subscription.displayTitle(context.l10n),
+            ),
             style: Styles.bodyMd,
           ),
           actions: [
@@ -344,13 +356,13 @@ class _SubscriptionDetailSkeleton extends StatelessWidget {
                 CoachDetailRow(
                   icon: Icons.payments_outlined,
                   label: context.l10n.wsSubPrice,
-                  value: '350.00 EGP',
+                  value: '350.00 ${context.l10n.currencyEgp}',
                 ),
                 SizedBox(height: 16.h),
                 CoachDetailRow(
                   icon: Icons.person_outline_rounded,
                   label: context.l10n.wsSubClient,
-                  value: 'Client name',
+                  value: context.l10n.commonClient,
                 ),
               ],
             ),
@@ -364,7 +376,10 @@ class _SubscriptionDetailSkeleton extends StatelessWidget {
                   children: [
                     Text(context.l10n.wsSubStatus, style: Styles.titleLg),
                     const Spacer(),
-                    Text('pending', style: Styles.labelSm),
+                    Text(
+                      context.l10n.statusPending,
+                      style: Styles.labelSm,
+                    ),
                   ],
                 ),
                 SizedBox(height: 8.h),

@@ -1598,4 +1598,133 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cpAvailability => 'Availability';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get commonLoadingBrand => 'Loading FitLink…';
+
+  @override
+  String commonDays(Object count) {
+    return '$count days';
+  }
+
+  @override
+  String get commonTrainingPlan => 'Training plan';
+
+  @override
+  String get commonClient => 'Client';
+
+  @override
+  String get commonCertificate => 'Certificate';
+
+  @override
+  String get commonTransformation => 'Transformation';
+
+  @override
+  String get commonAvailable => 'Available';
+
+  @override
+  String get commonChat => 'Chat';
+
+  @override
+  String get commonStatusCompleted => 'Completed';
+
+  @override
+  String get commonStatusCancelled => 'Cancelled';
+
+  @override
+  String get commonStatusPending => 'Pending';
+
+  @override
+  String get homeMotivationLabel => 'TODAY\'S MOTIVATION';
+
+  @override
+  String get homeMotivationQuote =>
+      '\"Success isn\'t always about greatness. It\'s about consistency.\"';
+
+  @override
+  String get homeMotivationAttribution => '— Dwayne Johnson';
+
+  @override
+  String get ntAllCaughtUp => 'You\'re all caught up';
+
+  @override
+  String get cpNoPublicPlans =>
+      'This coach has no public plans yet. You can still subscribe for monthly online coaching below.';
+
+  @override
+  String get cpReadyPlansBody =>
+      'Purchase a published plan at its listed price. Meals and workouts unlock after the coach accepts.';
+
+  @override
+  String cpMonthlyOrHourly(Object price) {
+    return 'or $price/hr';
+  }
+
+  @override
+  String planPriceDuration(Object price, Object days) {
+    return '$price · $days days';
+  }
+
+  @override
+  String get pePriceRequired =>
+      'Price is required. Leave as draft until meals and exercises are ready, then set status to active.';
+
+  @override
+  String crAssignBody(Object plan, Object name) {
+    return 'This assigns $plan to $name and cancels their previous active assignment.';
+  }
+
+  @override
+  String crRejectBody(Object name, Object plan) {
+    return '$name will not be assigned $plan. This cannot be undone in the UI.';
+  }
+
+  @override
+  String wsSubAssignPrompt(Object title, Object name) {
+    return 'Assign $title to $name? This cancels their previous active plan.';
+  }
+
+  @override
+  String get profileSaved => 'Profile saved.';
+
+  @override
+  String get cpRatingSaved => 'Rating saved.';
+
+  @override
+  String get cpMonthlyRequested =>
+      'Monthly coaching requested. The coach will accept or decline.';
+
+  @override
+  String get cpPlanRequested =>
+      'Plan subscription requested. Track it under My Plans.';
+
+  @override
+  String get cpBioEmpty => 'This coach has not added a bio yet.';
+
+  @override
+  String get cpCertifiedCoach => 'Certified coach';
+
+  @override
+  String get bfOnlineAndInPerson => 'Online & In-Person';
+
+  @override
+  String get seGoalBuildMuscle => 'Build muscle';
+
+  @override
+  String get seGoalLoseWeight => 'Lose weight';
+
+  @override
+  String get seGoalStayFit => 'Stay fit';
+
+  @override
+  String get seGoalEndurance => 'Endurance';
+
+  @override
+  String get seGoalCalisthenics => 'Calisthenics';
+
+  @override
+  String get seGoalBoxing => 'Boxing';
 }
