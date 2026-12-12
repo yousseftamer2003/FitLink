@@ -2,10 +2,9 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/async_state_views.dart';
+import 'package:fitlink_user/core/widgets/band_header.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
-import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:fitlink_user/features/home/domain/models/coaches_browse_filter.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/coaches_cubit.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/coaches_filter_chips.dart';
 import 'package:fitlink_user/features/home/presentation/widgets/marketplace_coach_card.dart';
@@ -54,36 +53,53 @@ class CoachesScreen extends StatelessWidget {
                     physics: const AlwaysScrollableScrollPhysics(),
                     slivers: [
                       SliverToBoxAdapter(
-                        child: Padding(
-                          padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
+                        child: BandHeader(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                context.l10n.csFindCoach,
-                                style: Styles.sectionTitle,
+                              Padding(
+                                padding: EdgeInsets.fromLTRB(
+                                  16.w,
+                                  8.h,
+                                  16.w,
+                                  0,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      context.l10n.csFindCoach,
+                                      style: Styles.sectionTitle.copyWith(
+                                        color: AppColors.onBand,
+                                      ),
+                                    ),
+                                    SizedBox(height: 8.h),
+                                    Text(
+                                      coaches.isEmpty
+                                          ? context.l10n.csNoMatch
+                                          : context.l10n.csCount(
+                                              coaches.length,
+                                            ),
+                                      style: Styles.bodyMd.copyWith(
+                                        color: AppColors.onBandMuted,
+                                      ),
+                                    ),
+                                    SizedBox(height: 16.h),
+                                  ],
+                                ),
                               ),
-                              SizedBox(height: 8.h),
-                              Text(
-                                coaches.isEmpty
-                                    ? context.l10n.csNoMatch
-                                    : context.l10n.csCount(coaches.length),
-                                style: Styles.bodyMd,
+                              CoachesFilterChips(
+                                selected: state.filter,
+                                onSelected: cubit.setFilter,
+                                specializations: specializations,
+                                selectedSpecializationIds:
+                                    state.selectedSpecializationIds,
+                                onSpecializationToggled:
+                                    cubit.toggleSpecialization,
+                                onBand: true,
                               ),
-                              SizedBox(height: 16.h),
                             ],
                           ),
-                        ),
-                      ),
-                      SliverPersistentHeader(
-                        pinned: true,
-                        delegate: _FilterBarDelegate(
-                          selected: state.filter,
-                          onSelected: cubit.setFilter,
-                          specializations: specializations,
-                          selectedSpecializationIds:
-                              state.selectedSpecializationIds,
-                          onSpecializationToggled: cubit.toggleSpecialization,
                         ),
                       ),
                       if (coaches.isEmpty)
@@ -152,61 +168,11 @@ class _EmptyFilterState extends StatelessWidget {
           ),
           SizedBox(height: 24.h),
           PrimaryButton(
-      label: context.l10n.csShowAll,
-      onPressed: onReset,
-    ),
+            label: context.l10n.csShowAll,
+            onPressed: onReset,
+          ),
         ],
       ),
     );
-  }
-}
-
-class _FilterBarDelegate extends SliverPersistentHeaderDelegate {
-  _FilterBarDelegate({
-    required this.selected,
-    required this.onSelected,
-    required this.specializations,
-    required this.selectedSpecializationIds,
-    required this.onSpecializationToggled,
-  });
-
-  final CoachesBrowseFilter selected;
-  final ValueChanged<CoachesBrowseFilter> onSelected;
-  final List<SpecializationEntity> specializations;
-  final Set<int> selectedSpecializationIds;
-  final ValueChanged<int> onSpecializationToggled;
-
-  @override
-  double get minExtent => 64.h;
-
-  @override
-  double get maxExtent => 64.h;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return ColoredBox(
-      color: AppColors.background,
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: CoachesFilterChips(
-          selected: selected,
-          onSelected: onSelected,
-          specializations: specializations,
-          selectedSpecializationIds: selectedSpecializationIds,
-          onSpecializationToggled: onSpecializationToggled,
-        ),
-      ),
-    );
-  }
-
-  @override
-  bool shouldRebuild(covariant _FilterBarDelegate oldDelegate) {
-    return selected != oldDelegate.selected ||
-        specializations != oldDelegate.specializations ||
-        selectedSpecializationIds != oldDelegate.selectedSpecializationIds;
   }
 }

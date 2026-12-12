@@ -1,6 +1,7 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/app_card.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
 import 'package:fitlink_user/features/home/presentation/constants/home_assets.dart';
 import 'package:fitlink_user/features/notifications/domain/models/app_notification.dart';
@@ -29,113 +30,104 @@ class NotificationTile extends StatelessWidget {
     return Semantics(
       button: true,
       label: _semanticLabelFor(context.l10n),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(12.r),
-          child: Ink(
-            decoration: BoxDecoration(
-              color: unread
-                  ? AppColors.primaryContainer.withValues(alpha: 0.1)
-                  : AppColors.surfaceContainerLowest,
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(
-                color: unread
-                    ? AppColors.primary.withValues(alpha: 0.2)
-                    : AppColors.outlineVariant,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.onSurface.withValues(alpha: 0.05),
-                  blurRadius: 6,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(16.w),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 40.w,
-                    height: 40.w,
-                    decoration: BoxDecoration(
-                      color: visual.background,
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    alignment: Alignment.center,
-                    child: visual.icon,
-                  ),
-                  SizedBox(width: 16.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+      child: AppCard(
+        radius: 20,
+        padding: EdgeInsets.zero,
+        onTap: onTap,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (unread)
+                Container(width: 3.w, color: AppColors.primary)
+              else
+                SizedBox(width: 3.w),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.all(16.w),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 40.w,
+                        height: 40.w,
+                        decoration: BoxDecoration(
+                          color: visual.background,
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                        alignment: Alignment.center,
+                        child: visual.icon,
+                      ),
+                      SizedBox(width: 16.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(
-                              child: Text(
-                                visual.categoryLabel,
-                                style: Styles.labelSm.copyWith(
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w600,
-                                  letterSpacing: 0.7,
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    visual.categoryLabel,
+                                    style: Styles.labelSm.copyWith(
+                                      color: AppColors.primary,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: 0.7,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  formatNotificationTime(
+                                    notification.createdAt,
+                                    context.l10n,
+                                  ),
+                                  style: Styles.labelSm,
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 4.h),
+                            Text(
+                              notification.title,
+                              style: Styles.titleLg.copyWith(fontSize: 16.sp),
+                            ),
+                            SizedBox(height: 4.h),
+                            Text(notification.body, style: Styles.bodyMd),
+                            if (unread) ...[
+                              SizedBox(height: 8.h),
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                  vertical: 2.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.tertiaryContainer,
+                                  borderRadius: BorderRadius.circular(4.r),
+                                ),
+                                child: Text(
+                                  context.l10n.ntNew,
+                                  style: Styles.offerBadge,
                                 ),
                               ),
-                            ),
-                            Text(
-                              formatNotificationTime(
-                                notification.createdAt,
-                                context.l10n,
-                              ),
-                              style: Styles.labelSm,
-                            ),
+                            ],
                           ],
                         ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          notification.title,
-                          style: Styles.titleLg.copyWith(fontSize: 16.sp),
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(notification.body, style: Styles.bodyMd),
-                        if (unread) ...[
-                          SizedBox(height: 8.h),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical: 2.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.tertiaryContainer,
-                              borderRadius: BorderRadius.circular(4.r),
-                            ),
-                            child: Text(
-                              context.l10n.ntNew,
-                              style: Styles.offerBadge,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  if (unread) ...[
-                    SizedBox(width: 8.w),
-                    Container(
-                      width: 12.w,
-                      height: 12.w,
-                      margin: EdgeInsets.only(top: 4.h),
-                      decoration: const BoxDecoration(
-                        color: AppColors.primary,
-                        shape: BoxShape.circle,
                       ),
-                    ),
-                  ],
-                ],
+                      if (unread) ...[
+                        SizedBox(width: 8.w),
+                        Container(
+                          width: 12.w,
+                          height: 12.w,
+                          margin: EdgeInsets.only(top: 4.h),
+                          decoration: const BoxDecoration(
+                            color: AppColors.primary,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),

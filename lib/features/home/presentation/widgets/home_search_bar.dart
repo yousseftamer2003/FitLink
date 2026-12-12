@@ -11,12 +11,16 @@ class HomeSearchBar extends StatelessWidget {
     this.hint,
     this.showFilter = false,
     this.onFilterTap,
+    this.onBand = false,
   });
 
   final VoidCallback onTap;
   final String? hint;
   final bool showFilter;
   final VoidCallback? onFilterTap;
+
+  /// Glass treatment for a search bar that sits on the deep green band.
+  final bool onBand;
 
   @override
   Widget build(BuildContext context) {
@@ -32,28 +36,45 @@ class HomeSearchBar extends StatelessWidget {
               child: Ink(
                 height: 56.h,
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLowest,
+                  color: onBand
+                      ? AppColors.glassFill
+                      : AppColors.surfaceContainerLowest,
                   borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(color: AppColors.outlineVariant),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.onSurface.withValues(alpha: 0.05),
-                      blurRadius: 2,
-                      offset: const Offset(0, 1),
-                    ),
-                  ],
+                  border: Border.all(
+                    color: onBand
+                        ? AppColors.glassBorder
+                        : AppColors.outlineVariant,
+                  ),
+                  boxShadow: onBand
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: AppColors.onSurface.withValues(alpha: 0.05),
+                            blurRadius: 2,
+                            offset: const Offset(0, 1),
+                          ),
+                        ],
                 ),
                 child: Row(
                   children: [
                     SizedBox(width: 16.w),
                     Icon(
                       Icons.search_rounded,
-                      color: AppColors.outline,
+                      color: onBand ? AppColors.onBandMuted : AppColors.outline,
                       size: 20.sp,
                     ),
                     SizedBox(width: 12.w),
                     Expanded(
-                      child: Text(hintText, style: Styles.searchHint),
+                      child: Text(
+                        hintText,
+                        style: onBand
+                            ? Styles.searchHint.copyWith(
+                                color: AppColors.onBandMuted,
+                              )
+                            : Styles.searchHint,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ],
                 ),
@@ -63,7 +84,7 @@ class HomeSearchBar extends StatelessWidget {
         ),
         if (showFilter) ...[
           SizedBox(width: 12.w),
-          _FilterButton(onTap: onFilterTap),
+          _FilterButton(onTap: onFilterTap, onBand: onBand),
         ],
       ],
     );
@@ -71,9 +92,10 @@ class HomeSearchBar extends StatelessWidget {
 }
 
 class _FilterButton extends StatelessWidget {
-  const _FilterButton({this.onTap});
+  const _FilterButton({this.onTap, this.onBand = false});
 
   final VoidCallback? onTap;
+  final bool onBand;
 
   @override
   Widget build(BuildContext context) {
@@ -86,14 +108,22 @@ class _FilterButton extends StatelessWidget {
           width: 48.w,
           height: 48.w,
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLowest,
+            color: onBand
+                ? AppColors.glassFill
+                : AppColors.surfaceContainerLowest,
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: AppColors.outlineVariant),
+            border: Border.all(
+              color: onBand ? AppColors.glassBorder : AppColors.outlineVariant,
+            ),
           ),
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Icon(Icons.tune_rounded, color: AppColors.onSurface, size: 22.sp),
+              Icon(
+                Icons.tune_rounded,
+                color: onBand ? AppColors.onBand : AppColors.onSurface,
+                size: 22.sp,
+              ),
               Positioned(
                 top: 8.h,
                 right: 8.w,

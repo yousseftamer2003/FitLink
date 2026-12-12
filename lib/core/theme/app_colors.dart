@@ -11,6 +11,18 @@ class AppColors {
   static const Color onPrimaryContainer = Color(0xFF004B1E);
   static const Color inversePrimary = Color(0xFF4AE176);
 
+  // Band (deep green hero)
+  static const Color bandTop = Color(0xFF0B7C3C);
+  static const Color bandMid = Color(0xFF006E2F);
+  static const Color bandDeep = Color(0xFF07552C);
+  static const Color onBand = Color(0xFFFFFFFF);
+  static const Color onBandMuted = Color(0xCCFFFFFF); // 80% white
+  static const Color accentMint = Color(0xFF7BE39B);
+  static const Color mintTint = Color(0xFFEAF9E1); // pending-request card
+  static const Color glassFill = Color(0x29FFFFFF); // 16% white
+  static const Color glassBorder = Color(0x4DFFFFFF); // 30% white
+  static const Color cardShadow = Color(0x1A006E2F); // 10% primary
+
   // Secondary
   static const Color secondary = Color(0xFF555F6F);
   static const Color onSecondary = Color(0xFFFFFFFF);

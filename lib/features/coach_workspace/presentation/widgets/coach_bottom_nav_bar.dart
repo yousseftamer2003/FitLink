@@ -22,13 +22,13 @@ class CoachBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(12.r)),
-        boxShadow: [
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        boxShadow: const [
           BoxShadow(
-            color: AppColors.onSurface.withValues(alpha: 0.1),
-            blurRadius: 12,
-            offset: const Offset(0, -8),
+            color: Color(0x24006E2F),
+            blurRadius: 30,
+            offset: Offset(0, -12),
           ),
         ],
       ),
@@ -93,11 +93,17 @@ class _NavItem extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12.r),
+      borderRadius: BorderRadius.circular(14.r),
       child: ConstrainedBox(
         constraints: BoxConstraints(minWidth: 64.w, minHeight: 48.h),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+          decoration: BoxDecoration(
+            color: isActive
+                ? AppColors.primaryContainer.withValues(alpha: 0.16)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(14.r),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

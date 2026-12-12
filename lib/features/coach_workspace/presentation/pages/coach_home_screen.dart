@@ -2,6 +2,8 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/app_card.dart';
+import 'package:fitlink_user/core/widgets/band_header.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/widgets/coach_workspace_widgets.dart';
@@ -30,37 +32,48 @@ class CoachHomeScreen extends StatelessWidget {
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  SliverToBoxAdapter(child: _CoachHomeHeader(name: firstName)),
+                  SliverToBoxAdapter(
+                    child: BandHeader(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _CoachHomeHeader(name: firstName),
+                          Padding(
+                            padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 0),
+                            child: Text(
+                              context.l10n.chSubtitle,
+                              style: Styles.bodyMd.copyWith(
+                                color: AppColors.onBandMuted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
                     sliver: SliverList(
                       delegate: SliverChildListDelegate([
-                        Text(
-                          context.l10n.chSubtitle,
-                          style: Styles.bodyMd,
-                        ),
-                        SizedBox(height: 24.h),
                         if (state.pendingRequestCount > 0) ...[
-                          CoachSurfaceCard(
-                            color: AppColors.primaryContainer,
-                            borderColor: AppColors.inversePrimary
-                                .withValues(alpha: 0.35),
-                            onTap: () => context.pushNamed(Routes.coachRequests),
+                          AppCard(
+                            color: AppColors.mintTint,
                             padding: EdgeInsets.all(18.w),
+                            onTap: () => context.pushNamed(
+                              Routes.coachRequests,
+                            ),
                             child: Row(
                               children: [
                                 Container(
                                   width: 48.w,
                                   height: 48.w,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.primary.withValues(
-                                      alpha: 0.12,
-                                    ),
+                                  decoration: const BoxDecoration(
+                                    color: Colors.white,
                                     shape: BoxShape.circle,
                                   ),
                                   child: Icon(
                                     Icons.person_add_alt_1_rounded,
-                                    color: AppColors.onPrimaryContainer,
+                                    color: AppColors.primary,
                                     size: 22.sp,
                                   ),
                                 ),
@@ -84,7 +97,7 @@ class CoachHomeScreen extends StatelessWidget {
                                       Text(
                                         context.l10n.chEarningsSubtitle,
                                         style: Styles.labelLg.copyWith(
-                                          color: AppColors.onPrimaryContainer,
+                                          color: AppColors.onSurfaceVariant,
                                         ),
                                       ),
                                     ],
@@ -92,7 +105,7 @@ class CoachHomeScreen extends StatelessWidget {
                                 ),
                                 Icon(
                                   Icons.chevron_right_rounded,
-                                  color: AppColors.onPrimaryContainer,
+                                  color: AppColors.primary,
                                   size: 22.sp,
                                 ),
                               ],
@@ -185,17 +198,17 @@ class CoachHomeScreen extends StatelessWidget {
                           )
                         else
                           ...state.visibleRequests.take(2).map(
-                                (request) => Padding(
-                                  padding: EdgeInsets.only(bottom: 12.h),
-                                  child: CoachRequestCard(
-                                    request: request,
-                                    onTap: () => context.pushNamed(
-                                      Routes.coachRequestDetail,
-                                      arguments: request.id,
-                                    ),
-                                  ),
+                            (request) => Padding(
+                              padding: EdgeInsets.only(bottom: 12.h),
+                              child: CoachRequestCard(
+                                request: request,
+                                onTap: () => context.pushNamed(
+                                  Routes.coachRequestDetail,
+                                  arguments: request.id,
                                 ),
                               ),
+                            ),
+                          ),
                       ]),
                     ),
                   ),
@@ -225,12 +238,12 @@ class _CoachHomeHeader extends StatelessWidget {
             height: 40.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.primary, width: 2),
-              color: AppColors.surfaceContainerHigh,
+              border: Border.all(color: Colors.white, width: 2),
+              color: Colors.white.withValues(alpha: 0.16),
             ),
             child: Icon(
               Icons.sports_rounded,
-              color: AppColors.onSurfaceVariant,
+              color: AppColors.onBand,
               size: 22.sp,
             ),
           ),
@@ -239,10 +252,17 @@ class _CoachHomeHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('FitLink', style: Styles.brandLabel.copyWith(fontSize: 16.sp, height: 24 / 16)),
+                Text(
+                  'FitLink',
+                  style: Styles.brandLabel.copyWith(
+                    fontSize: 16.sp,
+                    height: 24 / 16,
+                    color: AppColors.accentMint,
+                  ),
+                ),
                 Text(
                   context.l10n.chHelloCoach(name),
-                  style: Styles.homeUserName,
+                  style: Styles.homeUserName.copyWith(color: AppColors.onBand),
                 ),
               ],
             ),
@@ -270,6 +290,10 @@ class _CoachHomeHeader extends StatelessWidget {
                             HomeAssets.notifications,
                             width: 22.w,
                             height: 22.w,
+                            colorFilter: const ColorFilter.mode(
+                              AppColors.onBand,
+                              BlendMode.srcIn,
+                            ),
                           ),
                           if (unread > 0)
                             Positioned(
@@ -279,7 +303,7 @@ class _CoachHomeHeader extends StatelessWidget {
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: const BoxDecoration(
-                                  color: AppColors.tertiaryContainer,
+                                  color: AppColors.accentMint,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -313,48 +337,56 @@ class _QuickAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20.r),
-        child: Ink(
-          height: 114.h,
-          decoration: BoxDecoration(
-            color: filled ? AppColors.primary : AppColors.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(20.r),
-            border: filled
-                ? null
-                : Border.all(color: AppColors.outlineVariant),
-            boxShadow: filled
-                ? [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.25),
-                      blurRadius: 16,
-                      offset: const Offset(0, 8),
-                    ),
-                  ]
-                : const [],
+    final content = SizedBox(
+      height: 114.h,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            icon,
+            color: filled ? AppColors.onPrimary : AppColors.onSurface,
+            size: 26.sp,
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
-                color: filled ? AppColors.onPrimary : AppColors.onSurface,
-                size: 26.sp,
-              ),
-              SizedBox(height: 8.h),
-              Text(
-                label,
-                style: Styles.bodyMd.copyWith(
-                  color: filled ? AppColors.onPrimary : AppColors.onSurface,
+          SizedBox(height: 8.h),
+          Text(
+            label,
+            style: Styles.bodyMd.copyWith(
+              color: filled ? AppColors.onPrimary : AppColors.onSurface,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (filled) {
+      return Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16.r),
+          child: Ink(
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(16.r),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primary.withValues(alpha: 0.25),
+                  blurRadius: 16,
+                  offset: const Offset(0, 8),
                 ),
-              ),
-            ],
+              ],
+            ),
+            child: content,
           ),
         ),
-      ),
+      );
+    }
+
+    return AppCard(
+      radius: 16,
+      padding: EdgeInsets.zero,
+      onTap: onTap,
+      child: content,
     );
   }
 }

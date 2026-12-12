@@ -1,6 +1,8 @@
 import 'package:fitlink_user/core/helpers/extensions.dart';
+import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/band_header.dart';
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
@@ -27,33 +29,49 @@ class CoachClientsScreen extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: EdgeInsets.fromLTRB(8.w, 8.h, 16.w, 8.h),
-                  child: Row(
+                BandHeader(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      IconButton(
-                        onPressed: context.pop,
-                        icon: const Icon(Icons.arrow_back_rounded),
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(8.w, 8.h, 16.w, 8.h),
+                        child: Row(
+                          children: [
+                            IconButton(
+                              onPressed: context.pop,
+                              color: AppColors.onBand,
+                              icon: const Icon(Icons.arrow_back_rounded),
+                            ),
+                            Expanded(
+                              child: Text(
+                                context.l10n.chClients,
+                                style: Styles.headlineMd.copyWith(
+                                  color: AppColors.onBand,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      Expanded(
-                        child: Text(context.l10n.chClients, style: Styles.headlineMd),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Text(
+                          context.l10n.ccSubtitle,
+                          style: Styles.bodyMd.copyWith(
+                            color: AppColors.onBandMuted,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 16.h),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: HomeSearchBar(
+                          hint: context.l10n.ccSearchHint,
+                          onTap: () => _openSearch(context, state.clientQuery),
+                          onBand: true,
+                        ),
                       ),
                     ],
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text(
-                    context.l10n.ccSubtitle,
-                    style: Styles.bodyMd,
-                  ),
-                ),
-                SizedBox(height: 16.h),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: HomeSearchBar(
-                    hint: context.l10n.ccSearchHint,
-                    onTap: () => _openSearch(context, state.clientQuery),
                   ),
                 ),
                 if (state.clientQuery.isNotEmpty) ...[
@@ -145,9 +163,9 @@ class CoachClientsScreen extends StatelessWidget {
                 child: TextButton(
                   onPressed: () => Navigator.pop(sheetContext, controller.text),
                   child: Text(
-                      context.l10n.ccSearch,
-                      style: Styles.sectionAction,
-                    ),
+                    context.l10n.ccSearch,
+                    style: Styles.sectionAction,
+                  ),
                 ),
               ),
             ],

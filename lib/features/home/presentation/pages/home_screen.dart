@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/async_state_views.dart';
+import 'package:fitlink_user/core/widgets/band_header.dart';
 import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/home/presentation/constants/home_assets.dart';
@@ -59,14 +60,26 @@ class HomeScreen extends StatelessWidget {
                   child: CustomScrollView(
                     slivers: [
                       SliverToBoxAdapter(
-                        child: _HomeHeader(userName: userName),
+                        child: BandHeader(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _HomeHeader(userName: userName),
+                              Padding(
+                                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 0),
+                                child: HomeSearchBar(
+                                  onTap: () => _openSearch(context),
+                                  onBand: true,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                       SliverPadding(
                         padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
                         sliver: SliverList(
                           delegate: SliverChildListDelegate([
-                            HomeSearchBar(onTap: () => _openSearch(context)),
-                            SizedBox(height: 16.h),
                             if (today != null) ...[
                               _TodayPlanCard(
                                 title: today.plan?.title ?? context.l10n.homeTodayPlan,
@@ -82,6 +95,7 @@ class HomeScreen extends StatelessWidget {
                             MarketplaceStatsStrip(
                               coachesCount: activeCoachesCount,
                               plansCount: activePlansCount,
+                              dark: true,
                             ),
                             SizedBox(height: 32.h),
                             SectionHeader(
@@ -317,12 +331,12 @@ class _HomeHeader extends StatelessWidget {
             height: 40.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.primary, width: 2),
-              color: AppColors.surfaceContainerHigh,
+              border: Border.all(color: Colors.white, width: 2),
+              color: Colors.white.withValues(alpha: 0.18),
             ),
             child: Icon(
               Icons.person_rounded,
-              color: AppColors.onSurfaceVariant,
+              color: AppColors.onBand,
               size: 22.sp,
             ),
           ),
@@ -331,8 +345,16 @@ class _HomeHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(context.l10n.homeGoodMorning, style: Styles.homeGreeting),
-                Text(userName, style: Styles.homeUserName),
+                Text(
+                  context.l10n.homeGoodMorning,
+                  style: Styles.homeGreeting.copyWith(
+                    color: AppColors.onBandMuted,
+                  ),
+                ),
+                Text(
+                  userName,
+                  style: Styles.homeUserName.copyWith(color: AppColors.onBand),
+                ),
               ],
             ),
           ),
@@ -359,6 +381,10 @@ class _HomeHeader extends StatelessWidget {
                             HomeAssets.notifications,
                             width: 22.w,
                             height: 22.w,
+                            colorFilter: const ColorFilter.mode(
+                              AppColors.onBand,
+                              BlendMode.srcIn,
+                            ),
                           ),
                           if (unread > 0)
                             Positioned(
@@ -368,7 +394,7 @@ class _HomeHeader extends StatelessWidget {
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: const BoxDecoration(
-                                  color: AppColors.tertiaryContainer,
+                                  color: AppColors.accentMint,
                                   shape: BoxShape.circle,
                                 ),
                               ),

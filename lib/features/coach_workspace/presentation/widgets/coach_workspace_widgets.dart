@@ -1,5 +1,7 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/app_card.dart';
+import 'package:fitlink_user/core/widgets/app_chip.dart';
 import 'package:fitlink_user/core/widgets/primary_button.dart';
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,7 @@ class CoachSurfaceCard extends StatelessWidget {
     this.onTap,
     this.color,
     this.borderColor,
+    this.radius = 20,
   });
 
   final Widget child;
@@ -22,34 +25,17 @@ class CoachSurfaceCard extends StatelessWidget {
   final VoidCallback? onTap;
   final Color? color;
   final Color? borderColor;
+  final double radius;
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(20.r);
-    final content = Ink(
+    return AppCard(
       padding: padding ?? EdgeInsets.all(20.w),
-      decoration: BoxDecoration(
-        color: color ?? AppColors.surfaceContainerLowest,
-        borderRadius: radius,
-        border: Border.all(
-          color: borderColor ?? AppColors.outlineVariant.withValues(alpha: 0.5),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.onSurface.withValues(alpha: 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+      radius: radius,
+      color: color ?? AppColors.surfaceContainerLowest,
+      borderColor: borderColor,
+      onTap: onTap,
       child: child,
-    );
-
-    if (onTap == null) return content;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(onTap: onTap, borderRadius: radius, child: content),
     );
   }
 }
@@ -82,8 +68,8 @@ class CoachStatTile extends StatelessWidget {
             width: 48.w,
             height: 48.w,
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12.r),
+              color: AppColors.primaryContainer.withValues(alpha: 0.16),
+              shape: BoxShape.circle,
             ),
             child: Icon(icon, color: color, size: 22.sp),
           ),
@@ -116,6 +102,7 @@ class CoachFilterChips<T> extends StatelessWidget {
     required this.selected,
     required this.labelOf,
     required this.onSelected,
+    this.onBand = false,
   });
 
   final List<T> options;
@@ -123,50 +110,22 @@ class CoachFilterChips<T> extends StatelessWidget {
   final String Function(T) labelOf;
   final ValueChanged<T> onSelected;
 
+  /// True when the row sits on the deep green band.
+  final bool onBand;
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: options.map((option) {
-          final isSelected = option == selected;
           return Padding(
             padding: EdgeInsets.only(right: 8.w),
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () => onSelected(option),
-                borderRadius: BorderRadius.circular(999.r),
-                child: Semantics(
-                  button: true,
-                  selected: isSelected,
-                  label: labelOf(option),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: 48.h),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 8.h,
-                      ),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.primary
-                            : AppColors.surfaceContainerHigh,
-                        borderRadius: BorderRadius.circular(999.r),
-                      ),
-                      child: Text(
-                        labelOf(option),
-                        style: Styles.labelLg.copyWith(
-                          color: isSelected
-                              ? AppColors.onPrimary
-                              : AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+            child: AppChip(
+              label: labelOf(option),
+              selected: option == selected,
+              onTap: () => onSelected(option),
+              onBand: onBand,
             ),
           );
         }).toList(),
@@ -240,6 +199,7 @@ class CoachPlanCard extends StatelessWidget {
 
     return CoachSurfaceCard(
       onTap: onTap,
+      radius: 22,
       padding: EdgeInsets.all(17.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -365,6 +325,7 @@ class CoachClientCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return CoachSurfaceCard(
       padding: EdgeInsets.all(17.w),
+      radius: 22,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -437,11 +398,31 @@ class CoachClientCard extends StatelessWidget {
           SizedBox(height: 12.h),
           ClipRRect(
             borderRadius: BorderRadius.circular(999.r),
-            child: LinearProgressIndicator(
-              value: client.progress,
-              minHeight: 8.h,
-              backgroundColor: AppColors.surfaceVariant,
-              color: AppColors.primaryContainer,
+            child: SizedBox(
+              height: 8.h,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  const ColoredBox(color: AppColors.surfaceVariant),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: FractionallySizedBox(
+                      widthFactor: client.progress.clamp(0.0, 1.0),
+                      heightFactor: 1,
+                      child: const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              AppColors.primaryContainer,
+                              AppColors.inversePrimary,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

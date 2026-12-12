@@ -3,6 +3,7 @@ import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
 import 'package:fitlink_user/core/widgets/async_state_views.dart';
+import 'package:fitlink_user/core/widgets/band_header.dart';
 import 'package:fitlink_user/core/widgets/rtl_mirror.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_icon.dart';
@@ -49,11 +50,38 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             final cubit = context.read<NotificationsCubit>();
             return Column(
               children: [
-                _NotificationsHeader(
-                  unreadCount: state.unreadCount,
-                  onMarkAllRead: state.hasUnread && !state.isMarkingAllRead
-                      ? cubit.markAllAsRead
-                      : null,
+                BandHeader(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _NotificationsHeader(
+                        unreadCount: state.unreadCount,
+                        onMarkAllRead: state.hasUnread && !state.isMarkingAllRead
+                            ? cubit.markAllAsRead
+                            : null,
+                      ),
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 0),
+                        child: Text(
+                          state.hasUnread
+                              ? context.l10n.ntUnreadUpdates(state.unreadCount)
+                              : context.l10n.ntSubtitle,
+                          style: Styles.bodyMd.copyWith(
+                            color: AppColors.onBandMuted,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 16.h),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: NotificationFilterChips(
+                          selected: state.filter,
+                          onSelected: cubit.setFilter,
+                          onBand: true,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 Expanded(
                   child: RefreshIndicator(
@@ -62,30 +90,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     child: CustomScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  state.hasUnread
-                                      ? context.l10n.ntUnreadUpdates(
-                                          state.unreadCount,
-                                        )
-                                      : context.l10n.ntSubtitle,
-                                  style: Styles.bodyMd,
-                                ),
-                                SizedBox(height: 16.h),
-                                NotificationFilterChips(
-                                  selected: state.filter,
-                                  onSelected: cubit.setFilter,
-                                ),
-                                SizedBox(height: 24.h),
-                              ],
-                            ),
-                          ),
-                        ),
+                        SliverToBoxAdapter(child: SizedBox(height: 16.h)),
                         if (state.isLoading)
                           const SliverFillRemaining(
                             hasScrollBody: false,
@@ -214,14 +219,14 @@ class _NotificationsHeader extends StatelessWidget {
                 assetPath: AuthAssets.back,
                 width: 16.w,
                 height: 16.w,
-                color: AppColors.primary,
+                color: AppColors.onBand,
               ),
             ),
           ),
           Expanded(
             child: Text(
               context.l10n.commonNotifications,
-              style: Styles.brandLabel,
+              style: Styles.brandLabel.copyWith(color: AppColors.onBand),
             ),
           ),
           if (onMarkAllRead != null)
@@ -235,7 +240,9 @@ class _NotificationsHeader extends StatelessWidget {
                 unreadCount > 1
                     ? context.l10n.ntMarkAllRead
                     : context.l10n.ntMarkAsRead,
-                style: Styles.sectionAction,
+                style: Styles.sectionAction.copyWith(
+                  color: AppColors.accentMint,
+                ),
               ),
             ),
         ],

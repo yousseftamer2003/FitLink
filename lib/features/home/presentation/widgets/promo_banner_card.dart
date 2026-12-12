@@ -15,12 +15,12 @@ class PromoBannerCard extends StatelessWidget {
       height: 256.h,
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24.r),
+        borderRadius: BorderRadius.circular(26.r),
         boxShadow: [
           BoxShadow(
-            color: AppColors.onSurface.withValues(alpha: 0.1),
-            blurRadius: 15,
-            offset: const Offset(0, 10),
+            color: const Color(0xFF032A16).withValues(alpha: 0.34),
+            blurRadius: 44,
+            offset: const Offset(0, 22),
           ),
         ],
       ),

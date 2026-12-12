@@ -1,5 +1,5 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
-import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/app_chip.dart';
 import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
 import 'package:fitlink_user/features/home/domain/models/coaches_browse_filter.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +15,7 @@ class CoachesFilterChips extends StatelessWidget {
     required this.specializations,
     required this.selectedSpecializationIds,
     required this.onSpecializationToggled,
+    this.onBand = false,
   });
 
   final CoachesBrowseFilter selected;
@@ -22,6 +23,9 @@ class CoachesFilterChips extends StatelessWidget {
   final List<SpecializationEntity> specializations;
   final Set<int> selectedSpecializationIds;
   final ValueChanged<int> onSpecializationToggled;
+
+  /// True when the row sits on the deep green band.
+  final bool onBand;
 
   @override
   Widget build(BuildContext context) {
@@ -33,74 +37,26 @@ class CoachesFilterChips extends StatelessWidget {
           ...CoachesBrowseFilter.values.map((option) {
             return Padding(
               padding: EdgeInsets.only(right: 8.w),
-              child: _Chip(
+              child: AppChip(
                 label: option.label(context.l10n),
-                isSelected: option == selected,
+                selected: option == selected,
                 onTap: () => onSelected(option),
+                onBand: onBand,
               ),
             );
           }),
           ...specializations.map((item) {
             return Padding(
               padding: EdgeInsets.only(right: 8.w),
-              child: _Chip(
+              child: AppChip(
                 label: context.specializationLabel(item),
-                isSelected: selectedSpecializationIds.contains(item.id),
+                selected: selectedSpecializationIds.contains(item.id),
                 onTap: () => onSpecializationToggled(item.id),
+                onBand: onBand,
               ),
             );
           }),
         ],
-      ),
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(999.r),
-        child: Semantics(
-          button: true,
-          selected: isSelected,
-          label: label,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: 48.h),
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.primaryContainer
-                    : AppColors.surfaceVariant,
-                borderRadius: BorderRadius.circular(999.r),
-              ),
-              child: Text(
-                label,
-                style: Styles.bodyMd.copyWith(
-                  color: isSelected
-                      ? AppColors.onPrimaryContainer
-                      : AppColors.onSurfaceVariant,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                ),
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

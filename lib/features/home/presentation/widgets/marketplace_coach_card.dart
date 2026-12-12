@@ -1,5 +1,6 @@
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
+import 'package:fitlink_user/core/widgets/app_card.dart';
 import 'package:fitlink_user/features/home/domain/models/coach_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,27 +23,13 @@ class MarketplaceCoachCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20.r),
-        child: Ink(
-          decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: AppColors.outlineVariant),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.onSurface.withValues(alpha: 0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(20.r),
-            child: Column(
+    return AppCard(
+      radius: 24,
+      padding: EdgeInsets.zero,
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24.r),
+        child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _Hero(
@@ -67,21 +54,34 @@ class MarketplaceCoachCard extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: 12.w),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: '\$${coach.pricePerHour.toInt()}',
-                                style: Styles.coachPrice.copyWith(
-                                  fontSize: 18.sp,
-                                  height: 1.2,
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 10.w,
+                            vertical: 6.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.mintTint,
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                          child: Text.rich(
+                            textDirection: TextDirection.ltr,
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '\$${coach.pricePerHour.toInt()}',
+                                  style: Styles.coachPrice.copyWith(
+                                    fontSize: 16.sp,
+                                    height: 1.2,
+                                  ),
                                 ),
-                              ),
-                              TextSpan(
-                                text: '/hr',
-                                style: Styles.coachPriceUnit,
-                              ),
-                            ],
+                                TextSpan(
+                                  text: '/hr',
+                                  style: Styles.coachPriceUnit.copyWith(
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -156,7 +156,9 @@ class MarketplaceCoachCard extends StatelessWidget {
                         SizedBox(width: 4.w),
                         Flexible(
                           child: Text(
-                            coach.serviceType,
+                            coach.isOnline
+                                ? context.l10n.bfOnlineAndInPerson
+                                : context.l10n.bfInPerson,
                             style: Styles.labelSm,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -227,8 +229,6 @@ class MarketplaceCoachCard extends StatelessWidget {
               ),
             ],
           ),
-          ),
-        ),
       ),
     );
   }
