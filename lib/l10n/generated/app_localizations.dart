@@ -3286,6 +3286,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse coaches'**
   String get seBrowseCoaches;
+
+  /// No description provided for @authOrFillDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'OR FILL IN YOUR DETAILS'**
+  String get authOrFillDetails;
+
+  /// No description provided for @profileCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get profileCompleteTitle;
+
+  /// No description provided for @profileCompleteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A few details and we can set up your plan.'**
+  String get profileCompleteSubtitle;
+
+  /// No description provided for @profileCompleteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get profileCompleteSave;
 }
 
 class _AppLocalizationsDelegate

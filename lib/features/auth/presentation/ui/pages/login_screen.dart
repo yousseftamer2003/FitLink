@@ -2,12 +2,12 @@ import 'package:fitlink_user/core/helpers/extensions.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/core/theme/app_colors.dart';
 import 'package:fitlink_user/core/theme/styles.dart';
-import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/constants/auth_assets.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_background.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_text_field.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/post_auth_navigation.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -67,9 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
       listener: (context, state) {
         state.whenOrNull(
           loginSuccess: (user) {
-            context.pushNamedAndRemoveUntil(
-              user.role == UserRole.coach ? Routes.coachHome : Routes.home,
-            );
+            continueAfterAuthentication(context, user);
           },
           loginFailure: _showMessage,
         );

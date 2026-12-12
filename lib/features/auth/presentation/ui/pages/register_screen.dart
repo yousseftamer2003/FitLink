@@ -6,9 +6,11 @@ import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_background.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_shared_widgets.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_text_field.dart';
+import 'package:fitlink_user/features/auth/presentation/constants/profile_options.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/post_auth_navigation.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/widgets/auth_top_bar.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/widgets/profile_option_sheet.dart';
 import 'package:flutter/gestures.dart';
-import 'package:fitlink_user/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,28 +24,6 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  // Values stay in English because they are sent to the API.
-  List<_RegisterOption> _genderOptions(AppLocalizations l10n) => [
-        _RegisterOption(value: 'male', label: l10n.authMale),
-        _RegisterOption(value: 'female', label: l10n.authFemale),
-      ];
-
-  List<_RegisterOption> _goalOptions(AppLocalizations l10n) => [
-        _RegisterOption(value: 'Lose Weight', label: l10n.authGoalLoseWeight),
-        _RegisterOption(value: 'Build muscle', label: l10n.authGoalBuildMuscle),
-        _RegisterOption(value: 'Stay Fit', label: l10n.authGoalStayFit),
-        _RegisterOption(value: 'Endurance', label: l10n.authGoalEndurance),
-      ];
-
-  List<_RegisterOption> _experienceLevelOptions(AppLocalizations l10n) => [
-        _RegisterOption(value: 'beginner', label: l10n.authLevelBeginner),
-        _RegisterOption(
-          value: 'intermediate',
-          label: l10n.authLevelIntermediate,
-        ),
-        _RegisterOption(value: 'advanced', label: l10n.authLevelAdvanced),
-      ];
-
   late final TextEditingController _nameController;
   late final TextEditingController _emailController;
   late final TextEditingController _phoneController;
@@ -106,44 +86,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _pickOption({
     required String title,
-    required List<_RegisterOption> options,
+    required List<ProfileOption> options,
     required String? selectedValue,
     required ValueChanged<String> onSelected,
   }) async {
-    final selected = await showModalBottomSheet<String>(
+    final selected = await showProfileOptionSheet(
       context: context,
-      backgroundColor: AppColors.surfaceContainerLowest,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-      ),
-      builder: (context) {
-        return SafeArea(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: Styles.titleLg),
-                SizedBox(height: 12.h),
-                ...options.map(
-                  (option) => ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(option.label, style: Styles.bodyMd),
-                    trailing: selectedValue == option.value
-                        ? const Icon(
-                            Icons.check_rounded,
-                            color: AppColors.primary,
-                          )
-                        : null,
-                    onTap: () => Navigator.of(context).pop(option.value),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+      title: title,
+      options: options,
+      selectedValue: selectedValue,
     );
     if (selected != null) {
       onSelected(selected);
@@ -204,6 +155,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
     AppSnackbar.error(context, message);
   }
 
+  void _onGoogleLogin() {
+    FocusScope.of(context).unfocus();
+    context.read<AuthCubit>().signInWithGoogle();
+  }
+
   void _onRegister() {
     final name = _nameController.text.trim();
     final email = _emailController.text.trim();
@@ -260,15 +216,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         state.whenOrNull(
-          registerSuccess: (_) {
-            context.pushNamedAndRemoveUntil(Routes.home);
+          registerSuccess: (user) {
+            continueAfterAuthentication(context, user);
           },
           registerFailure: _showMessage,
+          // "Continue with Google" on this screen runs through the same cubit
+          // state as the login screen, so it lands the same way.
+          loginSuccess: (user) {
+            continueAfterAuthentication(context, user);
+          },
+          loginFailure: _showMessage,
         );
       },
       builder: (context, state) {
         final isLoading = state.maybeWhen(
           registerLoading: () => true,
+          loginLoading: () => true,
           orElse: () => false,
         );
 
@@ -300,6 +263,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         context.l10n.authCreateAccountSubtitle,
                         style: Styles.authScreenSubtitle,
                       ),
+                      SizedBox(height: 24.h),
+                      // A new member must not have to claim they already have an
+                      // account to reach Google, so the button sits above the
+                      // form with the same treatment as on the login screen.
+                      SocialLoginButton(
+                        isLoading: isLoading,
+                        onPressed: isLoading ? null : _onGoogleLogin,
+                      ),
+                      SizedBox(height: 24.h),
+                      AuthDivider(label: context.l10n.authOrFillDetails),
                       SizedBox(height: 24.h),
                       AuthTextField(
                         label: context.l10n.authFullName,
@@ -353,11 +326,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       SizedBox(height: 16.h),
                       AuthDropdownField(
                         label: context.l10n.authGender,
-                        value: _labelFor(_genderOptions(context.l10n), _gender),
+                        value: labelForProfileValue(
+                          genderOptions(context.l10n),
+                          _gender,
+                        ),
                         hint: context.l10n.authSelectGender,
                         onTap: () => _pickOption(
                           title: context.l10n.authGender,
-                          options: _genderOptions(context.l10n),
+                          options: genderOptions(context.l10n),
                           selectedValue: _gender,
                           onSelected: (value) =>
                               setState(() => _gender = value),
@@ -405,11 +381,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       SizedBox(height: 16.h),
                       AuthDropdownField(
                         label: context.l10n.authGoal,
-                        value: _labelFor(_goalOptions(context.l10n), _goal),
+                        value: labelForProfileValue(
+                          goalOptions(context.l10n),
+                          _goal,
+                        ),
                         hint: context.l10n.authSelectGoal,
                         onTap: () => _pickOption(
                           title: context.l10n.authGoal,
-                          options: _goalOptions(context.l10n),
+                          options: goalOptions(context.l10n),
                           selectedValue: _goal,
                           onSelected: (value) => setState(() => _goal = value),
                         ),
@@ -417,11 +396,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       SizedBox(height: 16.h),
                       AuthDropdownField(
                         label: context.l10n.authExperienceLevel,
-                        value: _labelFor(_experienceLevelOptions(context.l10n), _experienceLevel),
+                        value: labelForProfileValue(
+                          experienceLevelOptions(context.l10n),
+                          _experienceLevel,
+                        ),
                         hint: context.l10n.authSelectExperience,
                         onTap: () => _pickOption(
                           title: context.l10n.authExperienceLevel,
-                          options: _experienceLevelOptions(context.l10n),
+                          options: experienceLevelOptions(context.l10n),
                           selectedValue: _experienceLevel,
                           onSelected: (value) =>
                               setState(() => _experienceLevel = value),
@@ -464,21 +446,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       },
     );
   }
-
-  String? _labelFor(List<_RegisterOption> options, String? value) {
-    if (value == null) return null;
-    for (final option in options) {
-      if (option.value == value) return option.label;
-    }
-    return value;
-  }
-}
-
-class _RegisterOption {
-  const _RegisterOption({required this.value, required this.label});
-
-  final String value;
-  final String label;
 }
 
 /* class _PhoneNumberRow extends StatelessWidget {

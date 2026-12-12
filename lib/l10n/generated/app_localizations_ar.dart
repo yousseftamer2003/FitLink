@@ -1756,4 +1756,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seBrowseCoaches => 'تصفح الكباتن';
+
+  @override
+  String get authOrFillDetails => 'أو كمّل بياناتك بنفسك';
+
+  @override
+  String get profileCompleteTitle => 'كمّل بياناتك';
+
+  @override
+  String get profileCompleteSubtitle => 'شوية بيانات ونقدر نجهزلك خطتك.';
+
+  @override
+  String get profileCompleteSave => 'احفظ وكمّل';
 }

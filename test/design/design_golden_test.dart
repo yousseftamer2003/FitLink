@@ -10,8 +10,10 @@ import 'dart:ui' as ui;
 import 'package:fitlink_user/core/localization/app_locale.dart';
 import 'package:fitlink_user/core/theme/app_theme.dart';
 import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
+import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/domain/repositories/auth_repository.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:fitlink_user/features/auth/presentation/ui/pages/register_screen.dart';
 import 'package:fitlink_user/features/coach_workspace/domain/models/coach_workspace_models.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_cubit.dart';
 import 'package:fitlink_user/features/coach_workspace/presentation/cubit/coach_workspace_state.dart';
@@ -31,6 +33,8 @@ import 'package:fitlink_user/features/notifications/presentation/cubit/notificat
 import 'package:fitlink_user/features/notifications/presentation/pages/notifications_screen.dart';
 import 'package:fitlink_user/features/plans/domain/repositories/plans_repository.dart';
 import 'package:fitlink_user/features/profile/domain/repositories/profile_repository.dart';
+import 'package:fitlink_user/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:fitlink_user/features/profile/presentation/pages/complete_profile_screen.dart';
 import 'package:fitlink_user/features/subscriptions/domain/entities/subscription_entity.dart';
 import 'package:fitlink_user/features/subscriptions/domain/repositories/subscriptions_repository.dart';
 import 'package:fitlink_user/l10n/generated/app_localizations.dart';
@@ -592,5 +596,43 @@ void main() {
       ),
     );
     await _capture(tester, 'coach-plans');
+  });
+
+  testWidgets('member sign-up with Continue with Google', (tester) async {
+    final auth = AuthCubit(authRepository: _NoAuthRepo());
+
+    await _pump(
+      tester,
+      _app(
+        providers: [BlocProvider<AuthCubit>.value(value: auth)],
+        home: const RegisterScreen(),
+      ),
+    );
+    await _capture(tester, 'register');
+  });
+
+  testWidgets('profile completion after Google sign-in', (tester) async {
+    final auth = AuthCubit(authRepository: _NoAuthRepo());
+    final profile = ProfileCubit(profileRepository: _NoProfileRepo());
+    // What the API returns for a brand new Google account.
+    final googleUser = UserEntity(
+      id: 'u9',
+      name: 'جابر رمضان',
+      phone: '',
+      role: UserRole.user,
+      email: 'gaber@gmail.com',
+    );
+
+    await _pump(
+      tester,
+      _app(
+        providers: [
+          BlocProvider<AuthCubit>.value(value: auth),
+          BlocProvider<ProfileCubit>.value(value: profile),
+        ],
+        home: CompleteProfileScreen(user: googleUser),
+      ),
+    );
+    await _capture(tester, 'complete-profile');
   });
 }

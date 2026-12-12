@@ -14,6 +14,7 @@ class Routes {
   static const String searchResults = '/search-results';
   static const String coachProfile = '/coach-profile';
   static const String editProfile = '/edit-profile';
+  static const String completeProfile = '/complete-profile';
   static const String notifications = '/notifications';
   static const String coachHome = '/coach-home';
   static const String coachPlans = '/coach-plans';

@@ -1017,5 +1017,9 @@
   "profileMember": "Member",
   "seEmptyTitle": "Find the coach that fits you",
   "seEmptyBody": "Type a coach name or pick a goal above, and we'll match you with the right coach.",
-  "seBrowseCoaches": "Browse coaches"
+  "seBrowseCoaches": "Browse coaches",
+  "authOrFillDetails": "OR FILL IN YOUR DETAILS",
+  "profileCompleteTitle": "Complete your profile",
+  "profileCompleteSubtitle": "A few details and we can set up your plan.",
+  "profileCompleteSave": "Save and continue"
 }

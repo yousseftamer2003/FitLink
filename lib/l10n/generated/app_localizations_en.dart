@@ -1774,4 +1774,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seBrowseCoaches => 'Browse coaches';
+
+  @override
+  String get authOrFillDetails => 'OR FILL IN YOUR DETAILS';
+
+  @override
+  String get profileCompleteTitle => 'Complete your profile';
+
+  @override
+  String get profileCompleteSubtitle =>
+      'A few details and we can set up your plan.';
+
+  @override
+  String get profileCompleteSave => 'Save and continue';
 }

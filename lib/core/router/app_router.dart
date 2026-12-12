@@ -1,6 +1,7 @@
 import 'package:fitlink_user/core/di/dependency_injection.dart';
 import 'package:fitlink_user/core/router/routes.dart';
 import 'package:fitlink_user/features/auth/domain/entities/specialization_entity.dart';
+import 'package:fitlink_user/features/auth/domain/entities/user_entity.dart';
 import 'package:fitlink_user/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/coach_register_screen.dart';
 import 'package:fitlink_user/features/auth/presentation/ui/pages/forgot_password_screen.dart';
@@ -28,6 +29,7 @@ import 'package:fitlink_user/features/coach_workspace/presentation/pages/coach_r
 import 'package:fitlink_user/features/plans/presentation/cubit/user_plans_cubit.dart';
 import 'package:fitlink_user/features/plans/presentation/pages/user_plans_screen.dart';
 import 'package:fitlink_user/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:fitlink_user/features/profile/presentation/pages/complete_profile_screen.dart';
 import 'package:fitlink_user/features/profile/presentation/pages/edit_profile_screen.dart';
 import 'package:fitlink_user/features/home/presentation/cubit/search_cubit.dart';
 import 'package:fitlink_user/features/notifications/presentation/cubit/notifications_cubit.dart';
@@ -270,6 +272,19 @@ class AppRouter {
               child: const EditProfileScreen(),
             );
           },
+        );
+      case Routes.completeProfile:
+        final incompleteUser = settings.arguments is UserEntity
+            ? settings.arguments as UserEntity
+            : null;
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<ProfileCubit>()),
+              BlocProvider(create: (_) => getIt<AuthCubit>()),
+            ],
+            child: CompleteProfileScreen(user: incompleteUser),
+          ),
         );
       case Routes.notifications:
         return MaterialPageRoute(
