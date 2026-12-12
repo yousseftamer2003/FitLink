@@ -340,6 +340,10 @@ Widget _app({
 }
 
 Future<void> _pump(WidgetTester tester, Widget app) async {
+  // Real shadows instead of the solid-black rectangles flutter_test paints.
+  // Reset inside _capture, because the framework verifies painting debug
+  // variables are unset before a test finishes.
+  debugDisableShadows = false;
   tester.view.physicalSize = const Size(786, 1704);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
@@ -373,17 +377,12 @@ Future<void> _capture(WidgetTester tester, String name) async {
     File('test/design/goldens/$name.png').writeAsBytesSync(bytes);
     image.dispose();
   });
+  debugDisableShadows = true;
 }
 
 void main() {
   setUpAll(() async {
-    // Real shadows instead of the solid-black rectangles flutter_test paints.
-    debugDisableShadows = false;
     await _loadFonts();
-  });
-
-  tearDownAll(() {
-    debugDisableShadows = true;
   });
 
   testWidgets('member home', (tester) async {
